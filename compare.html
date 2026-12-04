@@ -1156,8 +1156,9 @@ body :is(a,button,input,select,summary,[tabindex]):focus-visible { outline: 2px 
 #compare-grid td:first-child small { display: flex; flex-wrap: wrap; gap: 0 5px; margin: 3px 0 0; color: var(--studio-muted); font-size: 12px; }
 #compare-grid td:first-child small span { white-space: nowrap; }
 .compare-credits-detail::before { content: "·"; margin-right: 5px; }
-.compare-credit-rate { color: var(--studio-text); font-weight: 660; }
-.compare-unit-detail { display: block; margin-top: 4px; color: var(--studio-muted); font-size: 11px; line-height: 1.35; }
+#compare-grid td.compare-rate-cell { color: var(--studio-muted); font-size: var(--type-label); }
+.compare-task-detail summary { cursor: pointer; color: var(--studio-muted); }
+#compare-grid tbody td { padding-block: 17px; }
 .compare-credit-usage {
   display: flex;
   flex-wrap: wrap;
@@ -1924,8 +1925,7 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   .compare-unit-label { display: none; }
   .compare-unit-short { display: inline; }
   #compare-grid th button { gap: 3px; }
-  #compare-grid th:nth-child(2) { width: 20%; }
-  #compare-grid th:nth-child(3) { width: 16%; }
+  #compare-grid th:nth-child(2) { width: 16%; }
   #compare-grid .compare-pick-column { width: 34px; padding-inline: 0; }
   #compare-grid td:first-child small { font-size: 11px; margin-left: 0; }
   .compare-credits-detail::before { content: none; }
@@ -2066,13 +2066,14 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   #compare-grid { --table-number-size: 1rem; }
   #compare-grid .compare-metric:not(.compare-metric-primary) { font-size: var(--type-caption); }
   #compare-grid :is(thead,tbody,table) { display: block; }
-  #compare-grid tr { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) 34px; border-bottom: 1px solid var(--studio-line); }
+  #compare-grid tr { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)) 34px; border-bottom: 1px solid var(--studio-line); }
   #compare-grid :is(th,td), #compare-grid tbody td { width: auto !important; min-width: 0; border: 0; padding-block: 4px; }
-  #compare-grid :is(th,td):first-child { grid-column: 1 / 4; }
+  #compare-grid :is(th,td):first-child { grid-column: 1 / 5; }
+  #compare-grid td.compare-rate-cell { font-size: 12px; }
   #compare-grid .compare-tier-expansion > td:first-child { grid-column: 1 / -1; }
   #compare-grid td:first-child small { display: inline-flex; margin: 0 0 0 5px; }
   .compare-credits-detail { flex-basis: auto; }
-  #compare-grid .compare-pick-column { grid-area: 1 / 4 / 3 / 5; align-self: center; }
+  #compare-grid .compare-pick-column { grid-area: 1 / 5 / 3 / 6; align-self: center; }
   #compare-grid tbody tr:last-child td { border-bottom: 0; }
 }
 @media print {
@@ -3634,7 +3635,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
     detailRow.className = 'compare-tier-expansion';
     detailRow.hidden = expandedTierPlatform !== current.plan.platform;
     const cell = detailRow.insertCell();
-    cell.colSpan = 5;
+    cell.colSpan = 6;
     const panel = document.createElement('section');
     panel.className = 'compare-tier-panel';
     const header = document.createElement('header');
@@ -3663,7 +3664,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
     list.append(labels);
     for (const offer of alternatives) {
       const active = current.plan.id === offer.plan.id;
-      const credits = allowanceText(offer) + ' · ' + minuteCreditsText(offer.creditsPerClip);
+      const credits = allowanceText(offer) + ' · ' + data.clipSeconds + ' 秒扣 ' + pointsText(offer.creditsPerClip);
       const line = document.createElement('div');
       line.className = 'compare-tier-line';
       line.classList.toggle('is-current', active);
@@ -4062,9 +4063,10 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
       name.setAttribute('aria-label', '查看 ' + name.textContent + ' 的会员价格');
       const detail = document.createElement('small');
       const alternatives = platformOffers.get(offer.plan.platform);
-      const hasChoices = !includeAll && !byChart && alternatives.length > 1;
+      const related = includeAll || byChart ? [offer] : alternatives;
+      const hasChoices = related.length > 1;
       const tier = document.createElement(hasChoices ? 'button' : 'span');
-      const panelId = 'compare-tier-' + alternatives[0].plan.id;
+      const panelId = 'compare-tier-' + offer.plan.id;
       tier.textContent = offer.plan.tier;
       if (hasChoices) {
         const expanded = expandedTierPlatform === offer.plan.platform;
@@ -4080,13 +4082,18 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
         count.textContent = '· ' + alternatives.length + ' 个档位';
         tier.append(count);
       }
-      const credits = document.createElement('span');
-      credits.className = 'compare-credits-detail';
-      credits.textContent = allowanceText(offer);
-      const perVideo = document.createElement('span');
-      perVideo.className = 'compare-credit-rate';
-      perVideo.textContent = minuteCreditsText(offer.creditsPerClip);
-      detail.append(tier, credits, perVideo);
+      detail.append(tier);
+      if (!hasChoices) {
+        const breakdown = document.createElement('details');
+        breakdown.className = 'compare-task-detail';
+        const summary = document.createElement('summary');
+        summary.textContent = '积分明细';
+        const value = document.createElement('small');
+        value.textContent = allowanceText(offer) + ' · ' + data.clipSeconds + ' 秒扣 '
+          + pointsText(offer.creditsPerClip) + ' · 满产用 ' + pointsText(offer.spent) + ' · 余 ' + pointsText(offer.remaining);
+        breakdown.append(summary, value);
+        detail.append(breakdown);
+      }
       provider.append(name);
       if (offer.sourceDate) {
         const archive = document.createElement('span');
@@ -4103,24 +4110,19 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
       identity.append(rank, brand, provider);
       title.append(identity);
       const matchedOffer = index < ranked.length;
-      addMetric(tr, 'pay', money.format(offer.pay), offer.pay, payMax, matchedOffer && sortKey === 'pay');
-      const capacityCell = addMetric(tr, 'capacity', minutesText(offer.capacity), offer.capacity,
-        volumeMax, matchedOffer && sortKey === 'capacity');
-      appendCapacityUsage(capacityCell, offer);
       const unit = matchedOffer ? minuteCost(offer) : null;
-      const costCell = addMetric(tr, 'unit', matchedOffer ? perClip.format(unit) : reasonFor(offer),
-        unit, unitMax, matchedOffer && sortKey === 'unit');
-      if (matchedOffer) {
-        const taskCost = document.createElement('small');
-        taskCost.className = 'compare-unit-detail';
-        taskCost.textContent = data.clipSeconds + ' 秒 ' + perClip.format(unit / minuteScale);
-        costCell.append(taskCost);
-      }
+      addMetric(tr, 'pay', money.format(offer.pay), offer.pay, payMax, true);
+      addMetric(tr, 'capacity', minutesText(offer.capacity), offer.capacity, volumeMax, false);
+      const rateCell = tr.insertCell();
+      rateCell.className = 'compare-rate-cell';
+      rateCell.textContent = countText(perMinute(offer.creditsPerClip));
+      addMetric(tr, 'unit', matchedOffer ? perClip.format(unit) : reasonFor(offer),
+        unit, unitMax, false);
       const pickCell = tr.insertCell();
       pickCell.className = 'compare-pick-column';
       pickCell.append(planPick(offer));
       if (hasChoices) {
-        appendTierPanel(offer, alternatives, panelId, option => fits(option) ? perClip.format(minuteCost(option)) : reasonFor(option));
+        appendTierPanel(offer, related, panelId, option => fits(option) ? perClip.format(minuteCost(option)) : reasonFor(option));
       }
     });
     table.hidden = byChart || !displayed.length;

@@ -1143,8 +1143,9 @@ body :is(a,button,input,select,summary,[tabindex]):focus-visible { outline: 2px 
 #compare-grid td:first-child small { display: flex; flex-wrap: wrap; gap: 0 5px; margin: 3px 0 0; color: var(--studio-muted); font-size: 12px; }
 #compare-grid td:first-child small span { white-space: nowrap; }
 .compare-credits-detail::before { content: "·"; margin-right: 5px; }
-.compare-credit-rate { color: var(--studio-text); font-weight: 660; }
-.compare-unit-detail { display: block; margin-top: 4px; color: var(--studio-muted); font-size: 11px; line-height: 1.35; }
+#compare-grid td.compare-rate-cell { color: var(--studio-muted); font-size: var(--type-label); }
+.compare-task-detail summary { cursor: pointer; color: var(--studio-muted); }
+#compare-grid tbody td { padding-block: 17px; }
 .compare-credit-usage {
   display: flex;
   flex-wrap: wrap;
@@ -1911,8 +1912,7 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   .compare-unit-label { display: none; }
   .compare-unit-short { display: inline; }
   #compare-grid th button { gap: 3px; }
-  #compare-grid th:nth-child(2) { width: 20%; }
-  #compare-grid th:nth-child(3) { width: 16%; }
+  #compare-grid th:nth-child(2) { width: 16%; }
   #compare-grid .compare-pick-column { width: 34px; padding-inline: 0; }
   #compare-grid td:first-child small { font-size: 11px; margin-left: 0; }
   .compare-credits-detail::before { content: none; }
@@ -2053,13 +2053,14 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   #compare-grid { --table-number-size: 1rem; }
   #compare-grid .compare-metric:not(.compare-metric-primary) { font-size: var(--type-caption); }
   #compare-grid :is(thead,tbody,table) { display: block; }
-  #compare-grid tr { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) 34px; border-bottom: 1px solid var(--studio-line); }
+  #compare-grid tr { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)) 34px; border-bottom: 1px solid var(--studio-line); }
   #compare-grid :is(th,td), #compare-grid tbody td { width: auto !important; min-width: 0; border: 0; padding-block: 4px; }
-  #compare-grid :is(th,td):first-child { grid-column: 1 / 4; }
+  #compare-grid :is(th,td):first-child { grid-column: 1 / 5; }
+  #compare-grid td.compare-rate-cell { font-size: 12px; }
   #compare-grid .compare-tier-expansion > td:first-child { grid-column: 1 / -1; }
   #compare-grid td:first-child small { display: inline-flex; margin: 0 0 0 5px; }
   .compare-credits-detail { flex-basis: auto; }
-  #compare-grid .compare-pick-column { grid-area: 1 / 4 / 3 / 5; align-self: center; }
+  #compare-grid .compare-pick-column { grid-area: 1 / 5 / 3 / 6; align-self: center; }
   #compare-grid tbody tr:last-child td { border-bottom: 0; }
 }
 @media print {

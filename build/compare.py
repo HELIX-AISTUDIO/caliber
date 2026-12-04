@@ -336,6 +336,7 @@ def compare_view(rows, readings, updated, periods, colors, logos, upfront_period
           <th scope="col"><span class="compare-identity-head"><span>排名</span><span>平台与档位</span></span></th>
           <th scope="col"><button type="button" data-sort="pay" aria-label="按首期实付排序">首期实付</button></th>
           <th scope="col"><button type="button" data-sort="capacity" aria-label="按月产能排序">月产能</button></th>
+          <th scope="col">积分/分钟</th>
           <th scope="col"><button type="button" data-sort="unit" aria-label="按每分钟成本排序"><span class="compare-unit-label">每分钟成本</span><span class="compare-unit-short" aria-hidden="true">¥/分钟</span></button></th>
           <th scope="col" class="compare-pick-column">对比</th>
         </tr></thead>
@@ -797,7 +798,7 @@ COMPARE_JS = r"""
     detailRow.className = 'compare-tier-expansion';
     detailRow.hidden = expandedTierPlatform !== current.plan.platform;
     const cell = detailRow.insertCell();
-    cell.colSpan = 5;
+    cell.colSpan = 6;
     const panel = document.createElement('section');
     panel.className = 'compare-tier-panel';
     const header = document.createElement('header');
@@ -826,7 +827,7 @@ COMPARE_JS = r"""
     list.append(labels);
     for (const offer of alternatives) {
       const active = current.plan.id === offer.plan.id;
-      const credits = allowanceText(offer) + ' · ' + minuteCreditsText(offer.creditsPerClip);
+      const credits = allowanceText(offer) + ' · ' + data.clipSeconds + ' 秒扣 ' + pointsText(offer.creditsPerClip);
       const line = document.createElement('div');
       line.className = 'compare-tier-line';
       line.classList.toggle('is-current', active);
@@ -1225,9 +1226,10 @@ COMPARE_JS = r"""
       name.setAttribute('aria-label', '查看 ' + name.textContent + ' 的会员价格');
       const detail = document.createElement('small');
       const alternatives = platformOffers.get(offer.plan.platform);
-      const hasChoices = !includeAll && !byChart && alternatives.length > 1;
+      const related = includeAll || byChart ? [offer] : alternatives;
+      const hasChoices = related.length > 1;
       const tier = document.createElement(hasChoices ? 'button' : 'span');
-      const panelId = 'compare-tier-' + alternatives[0].plan.id;
+      const panelId = 'compare-tier-' + offer.plan.id;
       tier.textContent = offer.plan.tier;
       if (hasChoices) {
         const expanded = expandedTierPlatform === offer.plan.platform;
@@ -1243,13 +1245,18 @@ COMPARE_JS = r"""
         count.textContent = '· ' + alternatives.length + ' 个档位';
         tier.append(count);
       }
-      const credits = document.createElement('span');
-      credits.className = 'compare-credits-detail';
-      credits.textContent = allowanceText(offer);
-      const perVideo = document.createElement('span');
-      perVideo.className = 'compare-credit-rate';
-      perVideo.textContent = minuteCreditsText(offer.creditsPerClip);
-      detail.append(tier, credits, perVideo);
+      detail.append(tier);
+      if (!hasChoices) {
+        const breakdown = document.createElement('details');
+        breakdown.className = 'compare-task-detail';
+        const summary = document.createElement('summary');
+        summary.textContent = '积分明细';
+        const value = document.createElement('small');
+        value.textContent = allowanceText(offer) + ' · ' + data.clipSeconds + ' 秒扣 '
+          + pointsText(offer.creditsPerClip) + ' · 满产用 ' + pointsText(offer.spent) + ' · 余 ' + pointsText(offer.remaining);
+        breakdown.append(summary, value);
+        detail.append(breakdown);
+      }
       provider.append(name);
       if (offer.sourceDate) {
         const archive = document.createElement('span');
@@ -1266,24 +1273,19 @@ COMPARE_JS = r"""
       identity.append(rank, brand, provider);
       title.append(identity);
       const matchedOffer = index < ranked.length;
-      addMetric(tr, 'pay', money.format(offer.pay), offer.pay, payMax, matchedOffer && sortKey === 'pay');
-      const capacityCell = addMetric(tr, 'capacity', minutesText(offer.capacity), offer.capacity,
-        volumeMax, matchedOffer && sortKey === 'capacity');
-      appendCapacityUsage(capacityCell, offer);
       const unit = matchedOffer ? minuteCost(offer) : null;
-      const costCell = addMetric(tr, 'unit', matchedOffer ? perClip.format(unit) : reasonFor(offer),
-        unit, unitMax, matchedOffer && sortKey === 'unit');
-      if (matchedOffer) {
-        const taskCost = document.createElement('small');
-        taskCost.className = 'compare-unit-detail';
-        taskCost.textContent = data.clipSeconds + ' 秒 ' + perClip.format(unit / minuteScale);
-        costCell.append(taskCost);
-      }
+      addMetric(tr, 'pay', money.format(offer.pay), offer.pay, payMax, true);
+      addMetric(tr, 'capacity', minutesText(offer.capacity), offer.capacity, volumeMax, false);
+      const rateCell = tr.insertCell();
+      rateCell.className = 'compare-rate-cell';
+      rateCell.textContent = countText(perMinute(offer.creditsPerClip));
+      addMetric(tr, 'unit', matchedOffer ? perClip.format(unit) : reasonFor(offer),
+        unit, unitMax, false);
       const pickCell = tr.insertCell();
       pickCell.className = 'compare-pick-column';
       pickCell.append(planPick(offer));
       if (hasChoices) {
-        appendTierPanel(offer, alternatives, panelId, option => fits(option) ? perClip.format(minuteCost(option)) : reasonFor(option));
+        appendTierPanel(offer, related, panelId, option => fits(option) ? perClip.format(minuteCost(option)) : reasonFor(option));
       }
     });
     table.hidden = byChart || !displayed.length;
