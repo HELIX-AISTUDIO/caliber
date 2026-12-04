@@ -23,6 +23,7 @@ import shutil
 import subprocess
 from decimal import Decimal, ROUND_HALF_UP
 from html import escape
+from urllib.parse import quote
 
 from compare import (COMPARE_CSS, DEFAULT_RESOLUTION, DISCLOSURE_JS, DISPLAY_NAMES, RECORD_CHOICES_JS, RESOLUTIONS,
                      compare_dataset, compare_view, membership_anchor, membership_budget_view,
@@ -69,6 +70,13 @@ def T(key, label=None):
     return f'<span class="tm" data-t="{key}">{label or x["t"]}</span>'
 
 BRAND, BRAND_CN = SITE["brand"], SITE["brandCn"]
+BRAND_MARK_PATH = "M7 18.5 11 16v8H7zm7-4.5 4-2.5V24h-4zm7-4.5L25 7v17h-4z"
+FAVICON_URL = "data:image/svg+xml," + quote(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
+    '<rect width="32" height="32" rx="9" fill="#171717"/>'
+    f'<path fill="#fff" d="{BRAND_MARK_PATH}"/></svg>',
+    safe="",
+)
 STUDIO, OWNER, YEAR = SITE["studio"], SITE["owner"], SITE["year"]
 NAV_OVERRIDES = {
     "home": {"label": "成本榜"},
@@ -2597,7 +2605,7 @@ def nav(active):
     return (f'<header class="nav"><div class="inner">'
             f'<a class="brand" href="index.html">'
             f'<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">'
-            f'<path fill="currentColor" d="M7 18.5 11 16v8H7zm7-4.5 4-2.5V24h-4zm7-4.5L25 7v17h-4z"/></svg>'
+            f'<path fill="currentColor" d="{BRAND_MARK_PATH}"/></svg>'
             f'<span class="bw"><b>{BRAND}</b><span class="brand-studio">{STUDIO}</span></span></a>'
             f'<nav class="menu" aria-label="主导航">{desktop}</nav>'
             f'<span class="spec">{SPEC}</span>'
@@ -3328,8 +3336,8 @@ def page(title, desc, nav_html, body, cost_js=False, canon=None, extra_css="", e
 <meta property="og:title" content="{BRAND} · {title}">
 <meta property="og:description" content="{desc}">
 {og_extra}<title>{BRAND} · {title}</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23293351'/%3E%3Cpath d='M9 22v-5m7 5V13m7 9V9' stroke='%23bcc8ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23293351'/%3E%3Cpath d='M9 22v-5m7 5V13m7 9V9' stroke='%23bcc8ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" sizes="any" href="{FAVICON_URL}">
+<link rel="apple-touch-icon" href="{FAVICON_URL}">
 <!-- ============================================================
      {FP_WORK}　|　{FP_EDITION}
      {COPY}
