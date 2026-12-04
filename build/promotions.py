@@ -6,7 +6,10 @@ from decimal import Decimal, ROUND_HALF_UP
 from html import escape
 from pathlib import Path
 
-from compare import DISPLAY_NAMES
+from compare import (
+    DEFAULT_RESOLUTION, DISPLAY_NAMES, RESOLUTIONS, ranking_filter_option,
+    ranking_sort_menu, ranking_table_head, ranking_view_choices,
+)
 
 
 BEIJING = timezone(timedelta(hours=8))
@@ -25,7 +28,27 @@ def campaign_end(campaign):
     return local.strftime("%Y-%m-%d %H:%M"), "按官网倒计时换算"
 
 
-def quote_card(quote, currency, cash, credits, clip_seconds):
+def campaign_credits(reading, tier, period):
+    if isinstance(reading, str):
+        return None
+    if isinstance(reading, dict):
+        if reading.get("tier", tier) != tier or reading.get("period", period) != period:
+            return None
+        return reading["credits"]
+    return reading
+
+
+def campaign_capacity(monthly_credits, credits, months, double_months=0):
+    monthly_clips = monthly_credits // credits
+    doubled_clips = (2 * monthly_credits) // credits
+    return monthly_clips, (months - double_months) * monthly_clips + double_months * doubled_clips
+
+
+def minute_cost(pay, period_clips, clip_seconds):
+    return Decimal(str(pay)) * 60 / (period_clips * clip_seconds)
+
+
+def quote_card(quote, currency, cash, credits, clip_seconds, double_months):
     annual = quote["annual"]
     tier = escape(quote["tier"])
     discount = (
@@ -41,12 +64,14 @@ def quote_card(quote, currency, cash, credits, clip_seconds):
     facts = []
     usage = ""
     if credits is not None:
-        clips, rest = divmod(quote["monthlyCredits"], credits)
+        monthly_credits = quote["monthlyCredits"]
+        clips, period_clips = campaign_capacity(monthly_credits, credits, 12, double_months)
+        rest = monthly_credits - clips * credits
         monthly_capacity = f"{clips * clip_seconds / 60:g} 分钟"
         usage = f'<li><b>{tier}</b><span>每月 {clips:,} 次 · 用 {clips * credits:,} 分 · 余 {rest:,} 分</span></li>'
-        if clips:
-            minute_cost = Decimal(str(annual)) * 60 / (12 * clips * clip_seconds)
-            amount = cash(minute_cost.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP), currency)
+        if period_clips:
+            unit_cost = minute_cost(annual, period_clips, clip_seconds)
+            amount = cash(unit_cost.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP), currency)
             price = f'<strong>{amount}</strong><span>/ 分钟</span>'
             facts.append(("首年实付", annual_price))
     facts.extend([("月产能", monthly_capacity), ("每月积分", f'{quote["monthlyCredits"]:,}'), extra])
@@ -73,11 +98,11 @@ def campaign_card(campaign, platform, canvas, plogo, cash, source_link, clip_sec
     quotes = campaign.get("quotes", [])
     col = campaign.get("creditColumn", 0)
     reading = canvas["rows"][campaign["platform"]][col]
-    scoped = isinstance(reading, dict) and any(k in reading for k in ("tier", "period"))
-    credits = None if isinstance(reading, str) or scoped else (reading["credits"] if isinstance(reading, dict) else reading)
+    credits = campaign_credits(reading, "", "y")
+    double_months = campaign.get("doubleCreditsMonths", 0)
     quote_cards, usage_rows = [], []
     for quote in quotes:
-        card, usage = quote_card(quote, platform["currency"], cash, credits, clip_seconds)
+        card, usage = quote_card(quote, platform["currency"], cash, credits, clip_seconds, double_months)
         quote_cards.append(card)
         if usage:
             usage_rows.append(usage)
@@ -92,9 +117,10 @@ def campaign_card(campaign, platform, canvas, plogo, cash, source_link, clip_sec
             f'<span class="campaign-basis-meta"><small>单价按年付折算</small>'
             f'<strong>{approximate}{credits * 60 / clip_seconds:,.0f} 积分/分钟</strong></span></div>'
         )
+        allocation = f"含前 {double_months} 个月翻倍额度" if double_months else "使用基础积分"
         usage_detail = (
             f'<div class="campaign-usage-detail"><p>{resolution} · {clip_seconds} 秒扣 {approximate}{credits:,} 分。'
-            f'每分钟成本按首年实付与 12 个月基础积分折算。</p>'
+            f'每分钟成本按首年实付除以 12 个月可生成时长（{allocation}）。</p>'
             f'<ul class="campaign-usage-list">{"".join(usage_rows)}</ul></div>'
         )
     terms = "".join(f"<li>{escape(term)}</li>" for term in campaign.get("terms", []))
@@ -174,7 +200,177 @@ def november_archive(archive, cash, source_link, table, periods):
     """
 
 
-def promotions_view(data, platforms, canvas, plogo, cash, source_link, table, periods, clip_seconds):
+def campaign_ranking(campaigns, platforms, canvas, plogo, cash, periods, clip_seconds, fx):
+    records = []
+    ranked_platforms = {}
+    fx_rate = Decimal(str(fx["rate"]))
+    period_info = {key: (label, months) for key, label, months, _ in periods}
+    for campaign in campaigns:
+        if not campaign.get("endsAt") or campaign.get("quoteDeadlineUnconfirmed") or not campaign.get("quotes"):
+            continue
+        platform = campaign["platform"]
+        currency = platforms[platform]["currency"]
+        deadline, _ = campaign_end(campaign)
+        deadline_time = deadline if campaign["deadlineBasis"] == "day" else campaign["endsAt"]
+        for resolution in RESOLUTIONS:
+            column = canvas["columns"].index(f"标准版 {resolution}")
+            reading = canvas["rows"][platform][column]
+            for quote in campaign["quotes"]:
+                for period, price_key in (("y", "annual"), ("q", "quarterly")):
+                    credits = campaign_credits(reading, quote["tier"], period)
+                    if price_key not in quote or not credits:
+                        continue
+                    label, months = period_info[period]
+                    pay = Decimal(str(quote[price_key]))
+                    pay_cny = pay * fx_rate if currency == "USD" else pay
+                    double_months = campaign.get("doubleCreditsMonths", 0) if period == "y" else 0
+                    monthly_clips, total_clips = campaign_capacity(quote["monthlyCredits"], credits, months, double_months)
+                    if not total_clips:
+                        continue
+                    unit = minute_cost(pay_cny, total_clips, clip_seconds)
+                    evidence = (reading.get("label") or ("扣分留档" if reading.get("sourceDate") else "")
+                                if isinstance(reading, dict) else "")
+                    meta = " · ".join(filter(None, (label, evidence)))
+                    bonus = f"<small>前 {double_months} 月积分翻倍已计入</small>" if double_months else ""
+                    original_pay = f"<small>{cash(pay, currency)}</small>" if currency == "USD" else ""
+                    platform_name = escape(DISPLAY_NAMES.get(platform, platform))
+                    key = escape(campaign["id"])
+                    upfront = cash(pay_cny.quantize(Decimal("1"), rounding=ROUND_HALF_UP), "CNY")
+                    rounded_unit = cash(unit.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP), "CNY")
+                    duration = Decimal(monthly_clips * clip_seconds) / 60
+                    total_credits = quote["monthlyCredits"] * (months + double_months)
+                    ranked_platforms[platform] = DISPLAY_NAMES.get(platform, platform)
+                    row = f"""
+        <tr data-promotion-offer="{key}" data-resolution="{resolution}" data-billing="{period}" data-tier="{escape(quote["tier"])}"
+            data-period-clips="{total_clips}" data-monthly-clips="{monthly_clips}"
+            data-platform="{escape(platform)}" data-platform-name="{platform_name}"
+            data-pay="{pay_cny}" data-capacity="{duration}" data-unit="{unit}" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap">{plogo(platform, "comparison-mark")}</span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#{key}">{platform_name}</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  {escape(quote["tier"])}<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">{escape(quote["tier"])}</span><span>{escape(meta)}</span></small>
+                <small>截至 <time datetime="{escape(deadline_time)}">{deadline}</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>{upfront}</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>{original_pay}
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>{monthly_clips * clip_seconds / 60:g} 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>{bonus}
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>{credits * 60 / clip_seconds:,.0f}
+            <small class="compare-membership-total">{label}共 {total_credits:,} 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>{rounded_unit}</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#{key}" aria-label="查看 {platform_name} {escape(quote["tier"])} 活动详情">详情</a></td>
+        </tr>"""
+                    records.append((unit, pay_cny, row))
+    rows = "".join(row for _, _, row in sorted(records, key=lambda record: record[:2]))
+    options = "".join(
+        f'<label><input type="radio" name="promotion-resolution" value="{resolution}"'
+        f'{" checked" if resolution == DEFAULT_RESOLUTION else ""}><span>{resolution}</span></label>'
+        for resolution in RESOLUTIONS
+    )
+    platform_options = ranking_filter_option("promotion-provider", "", "全部平台", "看所有符合条件的活动档位。", checked=True)
+    platform_options += "".join(
+        ranking_filter_option("promotion-provider", key, name, f"仅显示 {name} 的活动。")
+        for key, name in ranked_platforms.items()
+    )
+    return f"""
+  <section class="benchmark-page promotion-ranking" id="promotion-ranking" aria-labelledby="promotion-ranking-title">
+    <header class="benchmark-board-title">
+      <div><h2 id="promotion-ranking-title">限时活动性价比榜</h2>
+        <p class="compare-reference"><strong>参考规格</strong><span id="promotion-reference">Seedance 2.5 · 标准版 · {DEFAULT_RESOLUTION} · 16:9 · 全能参考 · {clip_seconds} 秒/次</span></p></div>
+      <div class="compare-jump-links"><a href="#campaign-current">查看活动详情</a><button type="button" data-share="promotion">复制榜单链接</button></div>
+    </header>
+    <form id="promotion-rank-controls" class="compare-form">
+      <div class="benchmark-controls">
+        <div class="compare-specs">
+          <fieldset class="compare-choice compare-axis">
+            <legend>会员周期</legend><div>
+              <label><input name="promotion-period" type="radio" value="" checked><span>全部周期</span></label>
+              <label><input name="promotion-period" type="radio" value="q"><span>季付</span></label>
+              <label><input name="promotion-period" type="radio" value="y"><span>年付</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="compare-choice compare-resolution">
+            <legend>分辨率</legend><div>{options}</div>
+          </fieldset>
+        </div>
+        <div class="board-guide"><span>每家平台默认展示一档，展开可查看该平台的活动档位。</span>
+          <a href="#promotion-rank-method">计算口径说明 <span aria-hidden="true">→</span></a></div>
+        <div class="compare-toolbar">
+          {ranking_view_choices()}
+          <label class="compare-search"><input id="promotion-search" type="search" placeholder="搜索平台或档位" aria-label="搜索平台或档位" autocomplete="off"></label>
+          <details id="compare-options" class="compare-options">
+            <summary aria-controls="promotion-filter-panel"><span class="compare-filter-mark" aria-hidden="true"></span>筛选<span id="compare-filter-scope">全部平台</span></summary>
+            <div class="filter-popover" id="promotion-filter-panel" role="region" aria-labelledby="promotion-filter-title">
+              <header class="filter-popover-heading"><h2 id="promotion-filter-title">筛选活动档位</h2>
+                <button type="button" class="filter-popover-close" aria-label="关闭筛选"></button></header>
+              <div class="compare-option-fields">{platform_options}</div>
+              <div class="filter-popover-footer"><button type="button" id="promotion-reset">重置条件</button></div>
+            </div>
+          </details>
+          {ranking_sort_menu("按每分钟成本")}
+        </div>
+      </div>
+      <div class="benchmark-summary" id="promotion-summary" hidden>
+        <div class="compare-result-status"><div class="compare-answer"><span>最低每分钟成本</span><strong id="promotion-best-price"></strong></div>
+          <div class="compare-answer-context"><b id="promotion-best-plan"></b><small id="promotion-best-context"></small></div></div>
+        <a class="benchmark-summary-link" id="promotion-best-link">查看活动详情</a>
+      </div>
+    </form>
+    <div class="compare-results">
+      <header class="compare-table-head">
+        <span class="compare-table-count" id="promotion-ranking-status" role="status"></span>
+        <p class="compare-order" id="promotion-order"></p>
+        <button id="compare-all" type="button" aria-expanded="false" aria-controls="compare-grid" hidden>查看全部档位</button>
+      </header>
+      <div id="compare-grid">
+        <table id="promotion-rank-table" aria-label="当前活动会员档位榜" hidden>
+          {ranking_table_head("详情")}
+          <tbody>{rows}</tbody>
+        </table>
+      </div>
+      <figure class="compare-bar-figure" id="promotion-chart" hidden>
+        <figcaption id="promotion-chart-title"></figcaption>
+        <fieldset class="compare-choice compare-frontier-mode">
+          <legend>图表指标</legend><div>
+            <label><input name="promotion-chart-metric" type="radio" value="pay" checked><span>首期实付</span></label>
+            <label><input name="promotion-chart-metric" type="radio" value="capacity"><span>月产能</span></label>
+          </div>
+        </fieldset>
+        <div class="compare-bars-scroll" role="region" aria-label="档位柱形图，窄屏可横向滚动" tabindex="0">
+          <div class="compare-bars" id="promotion-chart-bars"></div>
+        </div>
+        <p class="chart-feedback">点击柱条查看对应套餐的活动详情。</p>
+      </figure>
+    </div>
+    <p class="campaign-empty" id="promotion-rank-empty" hidden>当前没有这个规格下可核算的有效活动。可切换分辨率或查看下方的活动明细。</p>
+    <noscript><p>启用 JavaScript 后可根据活动截止时间查看榜单。</p></noscript>
+    <div class="compare-sr-only" id="promotion-share-status" role="status"></div>
+    <details class="promotion-rank-method" id="promotion-rank-method">
+      <summary>计算口径与上榜条件</summary>
+      <p>以整期实付除以整期可生成分钟数。积分按每个月可完成的任务数向下取整，updream 前 3 个月的翻倍额度已计入。基础月产能展示平常月份的额度。</p>
+      <p>含报价、明确有效期及所选规格扣分依据的档位方可上榜。留档费率与会员示例会单独标明。小云雀的年付首购价有效期待确认，价格、返积分、邀请码赠分和宣传最低秒价均可在下方活动明细查看。</p>
+      <p>美元按 {escape(fx["asOf"])} 的快照汇率折算（1 美元 = {fx_rate} 元人民币）。首期实付显示到整元，排序使用原始精度。</p>
+    </details>
+  </section>
+"""
+
+
+def promotions_view(data, platforms, canvas, plogo, cash, source_link, table, periods, clip_seconds, fx):
     seen = set()
     cards = []
     for campaign in data["campaigns"]:
@@ -188,6 +384,7 @@ def promotions_view(data, platforms, canvas, plogo, cash, source_link, table, pe
         {key: (label, months) for key, label, months, _ in periods},
     )
     checked = escape(data["checkedAt"])
+    ranking = campaign_ranking(data["campaigns"], platforms, canvas, plogo, cash, periods, clip_seconds, fx)
     html = f"""
 <main class="compare-page campaign-page" data-skip-intro>
   <header class="compare-heading">
@@ -203,6 +400,7 @@ def promotions_view(data, platforms, canvas, plogo, cash, source_link, table, pe
     <a href="#campaign-unconfirmed" data-campaign-unconfirmed hidden>截止待确认 <span data-campaign-count="unconfirmed"></span></a>
     <a href="#campaign-history">活动归档</a>
   </nav>
+  {ranking}
   <section id="campaign-current" aria-labelledby="campaign-live-title">
     <div class="campaign-section-head">
       <h2 id="campaign-live-title">已核对的活动</h2>

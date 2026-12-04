@@ -14,6 +14,69 @@ RESOLUTIONS = ("480p", "720p")
 DEFAULT_RESOLUTION = RESOLUTIONS[0]
 
 
+def leaderboard_cta(href, label):
+    return (
+        f'<a class="benchmark-primary" href="{escape(href)}">{escape(label)}'
+        '<i aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" '
+        'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></i></a>'
+    )
+
+
+def ranking_filter_option(group, value, title, description, *, checked=False, mark=""):
+    icon = f'<i class="comparison-mark {escape(mark)}" aria-hidden="true"></i>' if mark else ""
+    return (f'<label class="filter-option"><input type="radio" name="{group}" value="{escape(value)}"'
+            f'{" checked" if checked else ""}><span class="filter-option-face">{icon}'
+            f'<span class="filter-option-copy"><strong>{escape(title)}</strong><small>{escape(description)}</small></span>'
+            f'<i class="filter-check" aria-hidden="true"></i></span></label>')
+
+
+def ranking_view_choices():
+    return """<fieldset class="compare-choice compare-rank-view" id="compare-rank-view">
+        <legend>榜单视图</legend>
+        <div>
+          <label><input type="radio" name="rank-view" value="table" checked><span>榜单</span></label>
+          <label><input type="radio" name="rank-view" value="chart"><span>价格与产能</span></label>
+        </div>
+      </fieldset>"""
+
+
+def ranking_sort_menu(label):
+    options = "".join(
+        f'<button type="button" data-order="{key}" data-direction="{direction}" aria-pressed="false">'
+        f'<span class="filter-option-copy"><strong>{title}</strong><small>{description}</small></span>'
+        f'<i class="filter-check" aria-hidden="true"></i></button>'
+        for key, direction, title, description in (
+            ("pay", "asc", "首期实付最低", "优先查看本周期付款最少的方案。"),
+            ("pay", "desc", "首期实付最高", "优先查看本周期付款最多的方案。"),
+            ("capacity", "desc", "月产能最高", "每月可生成时长最多的方案排在前面。"),
+            ("capacity", "asc", "月产能最低", "每月可生成时长最少的方案排在前面。"),
+            ("unit", "asc", "每分钟成本最低", "优先查看每分钟生成成本最低的方案。"),
+            ("unit", "desc", "每分钟成本最高", "优先查看每分钟生成成本最高的方案。"),
+        )
+    )
+    return f"""
+      <details class="compare-options board-sort" id="board-sort">
+        <summary aria-controls="board-sort-panel">排名 <b id="board-sort-label">{escape(label)}</b></summary>
+        <div class="filter-popover" id="board-sort-panel" role="region" aria-labelledby="board-sort-title">
+          <header class="filter-popover-heading"><h2 id="board-sort-title">排名方式</h2>
+            <button class="filter-popover-close" type="button" aria-label="关闭排名方式"></button></header>
+          <div class="board-sort-options">{options}</div>
+          <div class="filter-popover-footer"><small>排序适用于当前条件下符合要求的档位。</small></div>
+        </div>
+      </details>"""
+
+
+def ranking_table_head(action):
+    return f"""<thead><tr>
+          <th scope="col"><span class="compare-identity-head"><span>排名</span><span>平台与档位</span></span></th>
+          <th scope="col"><button type="button" data-sort="pay" aria-label="按首期实付排序">首期实付</button></th>
+          <th scope="col"><button type="button" data-sort="capacity" aria-label="按月产能排序">月产能</button></th>
+          <th scope="col">积分/分钟</th>
+          <th scope="col"><button type="button" data-sort="unit" aria-label="按每分钟成本排序"><span class="compare-unit-label">每分钟成本</span><span class="compare-unit-short" aria-hidden="true">¥/分钟</span></button></th>
+          <th scope="col" class="compare-pick-column">{escape(action)}</th>
+        </tr></thead>"""
+
+
 def compare_dataset(rows, readings, periods, colors, logos, records_page, upfront_periods, clip_seconds):
     plans = []
     for index, row in enumerate(rows):
@@ -43,20 +106,13 @@ def compare_view(rows, readings, updated, periods, colors, logos, upfront_period
     reference = (f'<p class="compare-reference"><strong>参考规格</strong>'
                  f'<span data-video-reference>Seedance 2.5 · 标准版 · {DEFAULT_RESOLUTION} · '
                  f'16:9 · 全能参考 · {clip_seconds} 秒/次</span></p>')
-    def option_row(group, value, title, description, *, checked=False, mark=""):
-        icon = f'<i class="comparison-mark {escape(mark)}" aria-hidden="true"></i>' if mark else ""
-        return (f'<label class="filter-option"><input type="radio" name="{group}" value="{escape(value)}"'
-                f'{" checked" if checked else ""}><span class="filter-option-face">{icon}'
-                f'<span class="filter-option-copy"><strong>{escape(title)}</strong><small>{escape(description)}</small></span>'
-                f'<i class="filter-check" aria-hidden="true"></i></span></label>')
-
     resolution_options = "".join(
         f'<label><input type="radio" name="resolution" value="{index}"'
         f'{" checked" if label == DEFAULT_RESOLUTION else ""}><span>{label}</span></label>'
         for index, label in enumerate(RESOLUTIONS)
     )
     period_options = "".join(
-        option_row("period", key, label, f"比较 {months} 个月的首期实付。", checked=key == "m")
+        ranking_filter_option("period", key, label, f"比较 {months} 个月的首期实付。", checked=key == "m")
         for key, label, months, _ in periods
     )
     # Icons belong to the comparison criteria. View tabs use text alone.
@@ -107,7 +163,8 @@ def compare_view(rows, readings, updated, periods, colors, logos, upfront_period
       <p class="benchmark-intro-copy">按月用量或预算，<span>比较每分钟成本和可生成时长。</span></p>
       {reference}
       <nav class="benchmark-intro-links" aria-label="开始比较">
-        <a class="benchmark-primary" href="#benchmark-board">查看完整榜单<i aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></i></a>
+        {leaderboard_cta("#benchmark-board", "查看完整榜单")}
+        {leaderboard_cta("promotions.html#promotion-ranking", "限时活动榜单")}
         <a href="?mode=budget#benchmark-board" data-start-budget>按预算选会员</a>
         <a href="glossary.html#scope">计算口径</a>
       </nav>
@@ -164,14 +221,8 @@ def compare_view(rows, readings, updated, periods, colors, logos, upfront_period
       <a class="benchmark-summary-link" id="compare-answer-link" hidden>查看会员报价</a>
     </div>
 """
-    rank_toolbar = "" if workspace else """
-      <fieldset class="compare-choice compare-rank-view" id="compare-rank-view">
-        <legend>榜单视图</legend>
-        <div>
-          <label><input type="radio" name="rank-view" value="table" checked><span>榜单</span></label>
-          <label><input type="radio" name="rank-view" value="chart"><span>价格与产能</span></label>
-        </div>
-      </fieldset>
+    rank_toolbar = "" if workspace else f"""
+      {ranking_view_choices()}
       <label class="compare-search">
         <input type="search" id="compare-search" aria-label="搜索平台" placeholder="搜索平台" autocomplete="off">
       </label>
@@ -179,38 +230,16 @@ def compare_view(rows, readings, updated, periods, colors, logos, upfront_period
     board_note = "" if workspace else """
       <div class="board-guide"><span>选生成规格和用量，查看达标档位。选中两档即可并排对比。</span>
         <a href="glossary.html#scope">计算口径说明 <span aria-hidden="true">→</span></a></div>"""
-    sort_options = "".join(
-        f'<button type="button" data-order="{key}" data-direction="{direction}" aria-pressed="false">'
-        f'<span class="filter-option-copy"><strong>{title}</strong><small>{description}</small></span>'
-        f'<i class="filter-check" aria-hidden="true"></i></button>'
-        for key, direction, title, description in (
-            ("pay", "asc", "首期实付最低", "优先查看本周期付款最少的方案。"),
-            ("pay", "desc", "首期实付最高", "优先查看本周期付款最多的方案。"),
-            ("capacity", "desc", "月产能最高", "每月可生成时长最多的方案排在前面。"),
-            ("capacity", "asc", "月产能最低", "每月可生成时长最少的方案排在前面。"),
-            ("unit", "asc", "每分钟成本最低", "优先查看每分钟生成成本最低的方案。"),
-            ("unit", "desc", "每分钟成本最高", "优先查看每分钟生成成本最高的方案。"),
-        )
-    )
-    sort_menu = "" if workspace else f"""
-      <details class="compare-options board-sort" id="board-sort">
-        <summary aria-controls="board-sort-panel">排名 <b id="board-sort-label">按实付</b></summary>
-        <div class="filter-popover" id="board-sort-panel" role="region" aria-labelledby="board-sort-title">
-          <header class="filter-popover-heading"><h2 id="board-sort-title">排名方式</h2>
-            <button class="filter-popover-close" type="button" aria-label="关闭排名方式"></button></header>
-          <div class="board-sort-options">{sort_options}</div>
-          <div class="filter-popover-footer"><small>排序适用于当前条件下符合要求的档位。</small></div>
-        </div>
-      </details>"""
+    sort_menu = "" if workspace else ranking_sort_menu("按实付")
     tabs = [("period", "会员周期"), ("amount", "用量条件")]
     platform_fields = ""
     if not workspace:
         tabs.append(("platform", "平台"))
-        choices = option_row("provider", "", "全部平台", f"比较收录的 {len(platforms)} 家平台。", checked=True)
+        choices = ranking_filter_option("provider", "", "全部平台", f"比较收录的 {len(platforms)} 家平台。", checked=True)
         for name in platforms:
             count = sum(plan["platform"] == name for plan in plans)
-            choices += option_row("provider", name, DISPLAY_NAMES.get(name, name), f"收录 {count} 个会员档位。",
-                                  mark=logos[name])
+            choices += ranking_filter_option("provider", name, DISPLAY_NAMES.get(name, name), f"收录 {count} 个会员档位。",
+                                              mark=logos[name])
         platform_fields = f'<div id="filter-platform" role="tabpanel" aria-labelledby="tab-platform" hidden>{choices}</div>'
     filter_tabs = "".join(
         f'<button type="button" role="tab" id="tab-{key}" aria-controls="filter-{key}" '
@@ -337,14 +366,7 @@ def compare_view(rows, readings, updated, periods, colors, logos, upfront_period
     </figure>
     <div id="compare-grid">
       <table aria-label="符合规格的会员方案">
-        <thead><tr>
-          <th scope="col"><span class="compare-identity-head"><span>排名</span><span>平台与档位</span></span></th>
-          <th scope="col"><button type="button" data-sort="pay" aria-label="按首期实付排序">首期实付</button></th>
-          <th scope="col"><button type="button" data-sort="capacity" aria-label="按月产能排序">月产能</button></th>
-          <th scope="col">积分/分钟</th>
-          <th scope="col"><button type="button" data-sort="unit" aria-label="按每分钟成本排序"><span class="compare-unit-label">每分钟成本</span><span class="compare-unit-short" aria-hidden="true">¥/分钟</span></button></th>
-          <th scope="col" class="compare-pick-column">对比</th>
-        </tr></thead>
+        {ranking_table_head("对比")}
         <tbody id="compare-rows"></tbody>
       </table>
     </div>

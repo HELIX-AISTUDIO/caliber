@@ -9,6 +9,21 @@
 .campaign-status-nav a:hover, .campaign-status-nav a:focus-visible { background: var(--studio-panel); }
 .campaign-status-nav span:not(:empty) { min-width: 22px; padding: 1px 5px; border-radius: 999px; background: var(--studio-panel); color: var(--studio-muted); font-size: .75rem; text-align: center; font-variant-numeric: tabular-nums; }
 
+.promotion-ranking { padding-top: 0; }
+#promotion-rank-table .compare-metric strong { font-weight: inherit; }
+#promotion-rank-table :is(.promotion-pay,.promotion-unit) strong { white-space: nowrap; }
+#promotion-rank-table :is(.promotion-pay,.promotion-output) small { display: block; margin-top: 4px; color: var(--studio-muted); font-size: .75rem; }
+.promotion-ranking .filter-popover-footer { justify-content: flex-end; }
+#promotion-reset { min-height: 38px; padding-inline: 13px; border: 0; border-radius: 999px; background: var(--studio-control); color: var(--studio-text); cursor: pointer; }
+.promotion-ranking .promotion-details-link { font-size: .75rem; text-decoration: none; }
+.promotion-details-link::before { display: none; }
+.promotion-tier-source { font-size: var(--type-caption); }
+.promotion-ranking .compare-column { text-decoration: none; }
+.promotion-ranking .compare-bar-figure fieldset { width: fit-content; margin: 8px 0; }
+.promotion-ranking .promotion-rank-method { margin: 10px 0 0; border: 0; background: transparent !important; }
+.promotion-rank-method summary { min-height: 40px; padding: 7px 0; color: var(--studio-muted); font-size: var(--type-label); }
+.promotion-rank-method p { margin: 0 0 10px; max-width: 76ch; color: var(--studio-muted); font-size: var(--type-caption); }
+
 .campaign-section-head {
   display: flex;
   flex-wrap: wrap;

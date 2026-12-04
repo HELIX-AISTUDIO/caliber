@@ -9,6 +9,8 @@ import json
 import re
 import os
 from decimal import Decimal, ROUND_HALF_UP
+from fractions import Fraction
+from html import unescape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # site/
 DAT = os.path.join(ROOT, "data")
@@ -235,6 +237,56 @@ chk(all('data-campaign' not in read_html(page) for page in ("index.html", "cost.
 print(f"  ✓ 核对 {len(campaign_deadlines)} 个活动的截止状态与 {len(annual_quotes)} 个年付金额")
 if bonus_expected:
     print(f"  ✓ {len(bonus_expected)} 条归档赠送成本逐值一致")
+
+ranked_promotions = []
+for campaign in ACTIVITIES["campaigns"]:
+    if not campaign.get("endsAt") or campaign.get("quoteDeadlineUnconfirmed"):
+        continue
+    platform = campaign["platform"]
+    fx = Fraction(str(RATE)) if P[platform]["currency"] == "USD" else 1
+    for resolution, column in (("480p", base_column), ("720p", archive_column)):
+        reading = readings[platform][column]
+        if isinstance(reading, str):
+            continue
+        rules = reading if isinstance(reading, dict) else {"credits": reading}
+        for offer in campaign.get("quotes", []):
+            tier = offer["tier"]
+            for price_key, billing in (("annual", "y"), ("quarterly", "q")):
+                if price_key not in offer or rules.get("tier", tier) != tier or rules.get("period", billing) != billing:
+                    continue
+                quota = offer["monthlyCredits"]
+                task_credits = rules["credits"]
+                gift_months = campaign.get("doubleCreditsMonths", 0) if billing == "y" else 0
+                full_period = sum(
+                    (quota * (2 if month < gift_months else 1)) // task_credits for month in range(MONTHS[billing])
+                )
+                if full_period:
+                    pay = Fraction(str(offer[price_key])) * fx
+                    ranked_promotions.append((pay / Fraction(full_period * SEC, 60), pay,
+                                              campaign["id"], resolution, billing, tier, full_period, quota // task_credits))
+
+def rounded_fraction(value, precision):
+    return (Decimal(value.numerator) / Decimal(value.denominator)).quantize(precision, rounding=ROUND_HALF_UP)
+
+promotion_expected = [
+    (activity, resolution, period, tier, total, monthly, rounded_fraction(unit, Decimal(".01")),
+     rounded_fraction(pay, Decimal("1")))
+    for unit, pay, activity, resolution, period, tier, total, monthly
+    in sorted(ranked_promotions, key=lambda row: row[:2])
+]
+promotion_displayed = []
+rank_pattern = (r'data-promotion-offer="([^"]+)" data-resolution="([^"]+)" data-billing="([^"]+)" data-tier="([^"]+)"'
+                r'\s+data-period-clips="(\d+)" data-monthly-clips="(\d+)"[^>]*\shidden>(.*?)</tr>')
+for activity, resolution, period, tier, total, monthly, row in re.findall(rank_pattern, promo_h, re.S):
+    pay = re.search(r'class="promotion-pay">.*?<strong>¥([\d,]+)</strong>', row, re.S)
+    unit = re.search(r'class="promotion-unit">.*?<strong>¥([\d,.]+)</strong>', row, re.S)
+    chk(bool(pay and unit), f"{activity} 活动榜单缺少实付或每分钟成本")
+    if pay and unit:
+        promotion_displayed.append((activity, resolution, period, unescape(tier), int(total), int(monthly),
+                                    Decimal(unit[1].replace(",", "")), Decimal(pay[1].replace(",", ""))))
+chk(promotion_displayed == promotion_expected, "限时榜单的档位、赠分折算、首期实付或排序与独立复算不一致")
+chk('href="promotions.html#promotion-ranking"' in read_html("index.html"), "首页缺少限时活动榜单直达链接")
+print(f"  ✓ {len(promotion_displayed)} 条限时榜单记录独立重算，校对规格、赠分、价格与排序")
 
 # 按 data-pt 切出三张主表 —— 不能用「下一个 <div class=\"pt」做前瞻：
 # 周期顺序改成 m→q→y 后，年付是最后一个，前瞻匹配不到任何东西。

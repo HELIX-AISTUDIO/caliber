@@ -24,7 +24,7 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23171717%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M7%2018.5%2011%2016v8H7zm7-4.5%204-2.5V24h-4zm7-4.5L25%207v17h-4z%22%2F%3E%3C%2Fsvg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23171717%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M7%2018.5%2011%2016v8H7zm7-4.5%204-2.5V24h-4zm7-4.5L25%207v17h-4z%22%2F%3E%3C%2Fsvg%3E">
 <!-- ============================================================
-     HX-CLB-WORK-20260921-A215F0AB　|　HX-CLB-ED-20261204-B2E37630
+     HX-CLB-WORK-20260921-A215F0AB　|　HX-CLB-ED-20261204-E02BC3C1
      © 2026 HELIX AI Studio. 保留所有权利 / All Rights Reserved.
      数据更新日期：2026-12-04　作者：HELIX AI Studio
      本页内容（含全部价格数据、归一化模型、边际成本与达标阶梯算法、结论文字及版面设计）为作者原创成果。未经书面许可，禁止：复制或转载全文/部分内容、二次发布或镜像托管、用于商业用途、用于任何 AI 模型的训练或微调、移除或篡改版权声明与溯源指纹。允许：转发原始链接、引用结论并注明出处。
@@ -34,7 +34,7 @@
 <meta name="rights" content="本页内容（含全部价格数据、归一化模型、边际成本与达标阶梯算法、结论文字及版面设计）为作者原创成果。未经书面许可，禁止：复制或转载全文/部分内容、二次发布或镜像托管、用于商业用途、用于任何 AI 模型的训练或微调、移除或篡改版权声明与溯源指纹。允许：转发原始链接、引用结论并注明出处。">
 <meta name="dcterms.rights" content="© 2026 HELIX AI Studio. 保留所有权利 / All Rights Reserved.">
 <meta name="fingerprint" content="HX-CLB-WORK-20260921-A215F0AB">
-<meta name="edition" content="HX-CLB-ED-20261204-B2E37630">
+<meta name="edition" content="HX-CLB-ED-20261204-E02BC3C1">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
@@ -2146,6 +2146,21 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
 .campaign-status-nav a:hover, .campaign-status-nav a:focus-visible { background: var(--studio-panel); }
 .campaign-status-nav span:not(:empty) { min-width: 22px; padding: 1px 5px; border-radius: 999px; background: var(--studio-panel); color: var(--studio-muted); font-size: .75rem; text-align: center; font-variant-numeric: tabular-nums; }
 
+.promotion-ranking { padding-top: 0; }
+#promotion-rank-table .compare-metric strong { font-weight: inherit; }
+#promotion-rank-table :is(.promotion-pay,.promotion-unit) strong { white-space: nowrap; }
+#promotion-rank-table :is(.promotion-pay,.promotion-output) small { display: block; margin-top: 4px; color: var(--studio-muted); font-size: .75rem; }
+.promotion-ranking .filter-popover-footer { justify-content: flex-end; }
+#promotion-reset { min-height: 38px; padding-inline: 13px; border: 0; border-radius: 999px; background: var(--studio-control); color: var(--studio-text); cursor: pointer; }
+.promotion-ranking .promotion-details-link { font-size: .75rem; text-decoration: none; }
+.promotion-details-link::before { display: none; }
+.promotion-tier-source { font-size: var(--type-caption); }
+.promotion-ranking .compare-column { text-decoration: none; }
+.promotion-ranking .compare-bar-figure fieldset { width: fit-content; margin: 8px 0; }
+.promotion-ranking .promotion-rank-method { margin: 10px 0 0; border: 0; background: transparent !important; }
+.promotion-rank-method summary { min-height: 40px; padding: 7px 0; color: var(--studio-muted); font-size: var(--type-label); }
+.promotion-rank-method p { margin: 0 0 10px; max-width: 76ch; color: var(--studio-muted); font-size: var(--type-caption); }
+
 .campaign-section-head {
   display: flex;
   flex-wrap: wrap;
@@ -2394,6 +2409,993 @@ i.lg-rhtv{background-size:68%}
     <a href="#campaign-unconfirmed" data-campaign-unconfirmed hidden>截止待确认 <span data-campaign-count="unconfirmed"></span></a>
     <a href="#campaign-history">活动归档</a>
   </nav>
+
+  <section class="benchmark-page promotion-ranking" id="promotion-ranking" aria-labelledby="promotion-ranking-title">
+    <header class="benchmark-board-title">
+      <div><h2 id="promotion-ranking-title">限时活动性价比榜</h2>
+        <p class="compare-reference"><strong>参考规格</strong><span id="promotion-reference">Seedance 2.5 · 标准版 · 480p · 16:9 · 全能参考 · 30 秒/次</span></p></div>
+      <div class="compare-jump-links"><a href="#campaign-current">查看活动详情</a><button type="button" data-share="promotion">复制榜单链接</button></div>
+    </header>
+    <form id="promotion-rank-controls" class="compare-form">
+      <div class="benchmark-controls">
+        <div class="compare-specs">
+          <fieldset class="compare-choice compare-axis">
+            <legend>会员周期</legend><div>
+              <label><input name="promotion-period" type="radio" value="" checked><span>全部周期</span></label>
+              <label><input name="promotion-period" type="radio" value="q"><span>季付</span></label>
+              <label><input name="promotion-period" type="radio" value="y"><span>年付</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="compare-choice compare-resolution">
+            <legend>分辨率</legend><div><label><input type="radio" name="promotion-resolution" value="480p" checked><span>480p</span></label><label><input type="radio" name="promotion-resolution" value="720p"><span>720p</span></label></div>
+          </fieldset>
+        </div>
+        <div class="board-guide"><span>每家平台默认展示一档，展开可查看该平台的活动档位。</span>
+          <a href="#promotion-rank-method">计算口径说明 <span aria-hidden="true">→</span></a></div>
+        <div class="compare-toolbar">
+          <fieldset class="compare-choice compare-rank-view" id="compare-rank-view">
+        <legend>榜单视图</legend>
+        <div>
+          <label><input type="radio" name="rank-view" value="table" checked><span>榜单</span></label>
+          <label><input type="radio" name="rank-view" value="chart"><span>价格与产能</span></label>
+        </div>
+      </fieldset>
+          <label class="compare-search"><input id="promotion-search" type="search" placeholder="搜索平台或档位" aria-label="搜索平台或档位" autocomplete="off"></label>
+          <details id="compare-options" class="compare-options">
+            <summary aria-controls="promotion-filter-panel"><span class="compare-filter-mark" aria-hidden="true"></span>筛选<span id="compare-filter-scope">全部平台</span></summary>
+            <div class="filter-popover" id="promotion-filter-panel" role="region" aria-labelledby="promotion-filter-title">
+              <header class="filter-popover-heading"><h2 id="promotion-filter-title">筛选活动档位</h2>
+                <button type="button" class="filter-popover-close" aria-label="关闭筛选"></button></header>
+              <div class="compare-option-fields"><label class="filter-option"><input type="radio" name="promotion-provider" value="" checked><span class="filter-option-face"><span class="filter-option-copy"><strong>全部平台</strong><small>看所有符合条件的活动档位。</small></span><i class="filter-check" aria-hidden="true"></i></span></label><label class="filter-option"><input type="radio" name="promotion-provider" value="Higgsfield"><span class="filter-option-face"><span class="filter-option-copy"><strong>Higgsfield</strong><small>仅显示 Higgsfield 的活动。</small></span><i class="filter-check" aria-hidden="true"></i></span></label><label class="filter-option"><input type="radio" name="promotion-provider" value="Tapnow"><span class="filter-option-face"><span class="filter-option-copy"><strong>TapNow</strong><small>仅显示 TapNow 的活动。</small></span><i class="filter-check" aria-hidden="true"></i></span></label><label class="filter-option"><input type="radio" name="promotion-provider" value="updream"><span class="filter-option-face"><span class="filter-option-copy"><strong>updream</strong><small>仅显示 updream 的活动。</small></span><i class="filter-check" aria-hidden="true"></i></span></label></div>
+              <div class="filter-popover-footer"><button type="button" id="promotion-reset">重置条件</button></div>
+            </div>
+          </details>
+
+      <details class="compare-options board-sort" id="board-sort">
+        <summary aria-controls="board-sort-panel">排名 <b id="board-sort-label">按每分钟成本</b></summary>
+        <div class="filter-popover" id="board-sort-panel" role="region" aria-labelledby="board-sort-title">
+          <header class="filter-popover-heading"><h2 id="board-sort-title">排名方式</h2>
+            <button class="filter-popover-close" type="button" aria-label="关闭排名方式"></button></header>
+          <div class="board-sort-options"><button type="button" data-order="pay" data-direction="asc" aria-pressed="false"><span class="filter-option-copy"><strong>首期实付最低</strong><small>优先查看本周期付款最少的方案。</small></span><i class="filter-check" aria-hidden="true"></i></button><button type="button" data-order="pay" data-direction="desc" aria-pressed="false"><span class="filter-option-copy"><strong>首期实付最高</strong><small>优先查看本周期付款最多的方案。</small></span><i class="filter-check" aria-hidden="true"></i></button><button type="button" data-order="capacity" data-direction="desc" aria-pressed="false"><span class="filter-option-copy"><strong>月产能最高</strong><small>每月可生成时长最多的方案排在前面。</small></span><i class="filter-check" aria-hidden="true"></i></button><button type="button" data-order="capacity" data-direction="asc" aria-pressed="false"><span class="filter-option-copy"><strong>月产能最低</strong><small>每月可生成时长最少的方案排在前面。</small></span><i class="filter-check" aria-hidden="true"></i></button><button type="button" data-order="unit" data-direction="asc" aria-pressed="false"><span class="filter-option-copy"><strong>每分钟成本最低</strong><small>优先查看每分钟生成成本最低的方案。</small></span><i class="filter-check" aria-hidden="true"></i></button><button type="button" data-order="unit" data-direction="desc" aria-pressed="false"><span class="filter-option-copy"><strong>每分钟成本最高</strong><small>优先查看每分钟生成成本最高的方案。</small></span><i class="filter-check" aria-hidden="true"></i></button></div>
+          <div class="filter-popover-footer"><small>排序适用于当前条件下符合要求的档位。</small></div>
+        </div>
+      </details>
+        </div>
+      </div>
+      <div class="benchmark-summary" id="promotion-summary" hidden>
+        <div class="compare-result-status"><div class="compare-answer"><span>最低每分钟成本</span><strong id="promotion-best-price"></strong></div>
+          <div class="compare-answer-context"><b id="promotion-best-plan"></b><small id="promotion-best-context"></small></div></div>
+        <a class="benchmark-summary-link" id="promotion-best-link">查看活动详情</a>
+      </div>
+    </form>
+    <div class="compare-results">
+      <header class="compare-table-head">
+        <span class="compare-table-count" id="promotion-ranking-status" role="status"></span>
+        <p class="compare-order" id="promotion-order"></p>
+        <button id="compare-all" type="button" aria-expanded="false" aria-controls="compare-grid" hidden>查看全部档位</button>
+      </header>
+      <div id="compare-grid">
+        <table id="promotion-rank-table" aria-label="当前活动会员档位榜" hidden>
+          <thead><tr>
+          <th scope="col"><span class="compare-identity-head"><span>排名</span><span>平台与档位</span></span></th>
+          <th scope="col"><button type="button" data-sort="pay" aria-label="按首期实付排序">首期实付</button></th>
+          <th scope="col"><button type="button" data-sort="capacity" aria-label="按月产能排序">月产能</button></th>
+          <th scope="col">积分/分钟</th>
+          <th scope="col"><button type="button" data-sort="unit" aria-label="按每分钟成本排序"><span class="compare-unit-label">每分钟成本</span><span class="compare-unit-short" aria-hidden="true">¥/分钟</span></button></th>
+          <th scope="col" class="compare-pick-column">详情</th>
+        </tr></thead>
+          <tbody>
+        <tr data-promotion-offer="higgsfield-ultra-dec" data-resolution="480p" data-billing="y" data-tier="Ultra 9K"
+            data-period-clips="1200" data-monthly-clips="100"
+            data-platform="Higgsfield" data-platform-name="Higgsfield"
+            data-pay="9264.0780" data-capacity="50" data-unit="15.44013" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-higgsfield" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#higgsfield-ultra-dec">Higgsfield</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Ultra 9K<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Ultra 9K</span><span>年付 · 官方询价</span></small>
+                <small>截至 <time datetime="2026-12-08T00:00:00Z">2026-12-08 08:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥9,264</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$1,380</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>50 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>180
+            <small class="compare-membership-total">年付共 108,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥15.44</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#higgsfield-ultra-dec" aria-label="查看 Higgsfield Ultra 9K 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="higgsfield-ultra-dec" data-resolution="480p" data-billing="y" data-tier="Ultra 6K"
+            data-period-clips="792" data-monthly-clips="66"
+            data-platform="Higgsfield" data-platform-name="Higgsfield"
+            data-pay="6444.5760" data-capacity="33" data-unit="16.27418181818181818181818182" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-higgsfield" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#higgsfield-ultra-dec">Higgsfield</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Ultra 6K<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Ultra 6K</span><span>年付 · 官方询价</span></small>
+                <small>截至 <time datetime="2026-12-08T00:00:00Z">2026-12-08 08:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥6,445</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$960</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>33 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>180
+            <small class="compare-membership-total">年付共 72,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥16.27</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#higgsfield-ultra-dec" aria-label="查看 Higgsfield Ultra 6K 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="updream-dec-membership" data-resolution="480p" data-billing="y" data-tier="Ultra"
+            data-period-clips="768" data-monthly-clips="51"
+            data-platform="updream" data-platform-name="updream"
+            data-pay="6309" data-capacity="25.5" data-unit="16.4296875" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-updream" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#updream-dec-membership">updream</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Ultra<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Ultra</span><span>年付 · 用户费率折算</span></small>
+                <small>截至 <time datetime="2026-12-12T16:00:00Z">2026-12-13 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥6,309</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>25.5 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>前 3 月积分翻倍已计入</small>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>5,100
+            <small class="compare-membership-total">年付共 1,971,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥16.43</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#updream-dec-membership" aria-label="查看 updream Ultra 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="higgsfield-ultra-dec" data-resolution="480p" data-billing="y" data-tier="Ultra 3K"
+            data-period-clips="396" data-monthly-clips="33"
+            data-platform="Higgsfield" data-platform-name="Higgsfield"
+            data-pay="3625.0740" data-capacity="16.5" data-unit="18.30845454545454545454545455" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-higgsfield" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#higgsfield-ultra-dec">Higgsfield</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Ultra 3K<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Ultra 3K</span><span>年付 · 官方询价</span></small>
+                <small>截至 <time datetime="2026-12-08T00:00:00Z">2026-12-08 08:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥3,625</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$540</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>16.5 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>180
+            <small class="compare-membership-total">年付共 36,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥18.31</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#higgsfield-ultra-dec" aria-label="查看 Higgsfield Ultra 3K 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="higgsfield-ultra-dec" data-resolution="720p" data-billing="y" data-tier="Ultra 9K"
+            data-period-clips="504" data-monthly-clips="42"
+            data-platform="Higgsfield" data-platform-name="Higgsfield"
+            data-pay="9264.0780" data-capacity="21" data-unit="36.76221428571428571428571429" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-higgsfield" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#higgsfield-ultra-dec">Higgsfield</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Ultra 9K<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Ultra 9K</span><span>年付 · 官方询价</span></small>
+                <small>截至 <time datetime="2026-12-08T00:00:00Z">2026-12-08 08:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥9,264</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$1,380</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>21 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>420
+            <small class="compare-membership-total">年付共 108,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥36.76</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#higgsfield-ultra-dec" aria-label="查看 Higgsfield Ultra 9K 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="updream-dec-membership" data-resolution="720p" data-billing="y" data-tier="Max"
+            data-period-clips="165" data-monthly-clips="11"
+            data-platform="updream" data-platform-name="updream"
+            data-pay="3109" data-capacity="5.5" data-unit="37.68484848484848484848484848" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-updream" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#updream-dec-membership">updream</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Max<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Max</span><span>年付 · 会员示例折算</span></small>
+                <small>截至 <time datetime="2026-12-12T16:00:00Z">2026-12-13 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥3,109</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>5.5 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>前 3 月积分翻倍已计入</small>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>11,700
+            <small class="compare-membership-total">年付共 972,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥37.68</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#updream-dec-membership" aria-label="查看 updream Max 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="updream-dec-membership" data-resolution="720p" data-billing="y" data-tier="Ultra"
+            data-period-clips="330" data-monthly-clips="22"
+            data-platform="updream" data-platform-name="updream"
+            data-pay="6309" data-capacity="11" data-unit="38.23636363636363636363636364" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-updream" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#updream-dec-membership">updream</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Ultra<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Ultra</span><span>年付 · 会员示例折算</span></small>
+                <small>截至 <time datetime="2026-12-12T16:00:00Z">2026-12-13 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥6,309</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>11 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>前 3 月积分翻倍已计入</small>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>11,700
+            <small class="compare-membership-total">年付共 1,971,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥38.24</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#updream-dec-membership" aria-label="查看 updream Ultra 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="higgsfield-ultra-dec" data-resolution="720p" data-billing="y" data-tier="Ultra 6K"
+            data-period-clips="336" data-monthly-clips="28"
+            data-platform="Higgsfield" data-platform-name="Higgsfield"
+            data-pay="6444.5760" data-capacity="14" data-unit="38.36057142857142857142857143" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-higgsfield" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#higgsfield-ultra-dec">Higgsfield</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Ultra 6K<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Ultra 6K</span><span>年付 · 官方询价</span></small>
+                <small>截至 <time datetime="2026-12-08T00:00:00Z">2026-12-08 08:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥6,445</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$960</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>14 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>420
+            <small class="compare-membership-total">年付共 72,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥38.36</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#higgsfield-ultra-dec" aria-label="查看 Higgsfield Ultra 6K 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="updream-dec-membership" data-resolution="720p" data-billing="y" data-tier="Pro"
+            data-period-clips="45" data-monthly-clips="3"
+            data-platform="updream" data-platform-name="updream"
+            data-pay="949" data-capacity="1.5" data-unit="42.17777777777777777777777778" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-updream" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#updream-dec-membership">updream</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Pro<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Pro</span><span>年付 · 会员示例折算</span></small>
+                <small>截至 <time datetime="2026-12-12T16:00:00Z">2026-12-13 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥949</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>1.5 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>前 3 月积分翻倍已计入</small>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>11,700
+            <small class="compare-membership-total">年付共 297,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥42.18</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#updream-dec-membership" aria-label="查看 updream Pro 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="higgsfield-ultra-dec" data-resolution="720p" data-billing="y" data-tier="Ultra 3K"
+            data-period-clips="168" data-monthly-clips="14"
+            data-platform="Higgsfield" data-platform-name="Higgsfield"
+            data-pay="3625.0740" data-capacity="7" data-unit="43.15564285714285714285714286" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-higgsfield" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#higgsfield-ultra-dec">Higgsfield</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Ultra 3K<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Ultra 3K</span><span>年付 · 官方询价</span></small>
+                <small>截至 <time datetime="2026-12-08T00:00:00Z">2026-12-08 08:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥3,625</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$540</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>7 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>420
+            <small class="compare-membership-total">年付共 36,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥43.16</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#higgsfield-ultra-dec" aria-label="查看 Higgsfield Ultra 3K 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="tapnow-dec-membership" data-resolution="480p" data-billing="y" data-tier="Ultimate 36K"
+            data-period-clips="720" data-monthly-clips="60"
+            data-platform="Tapnow" data-platform-name="TapNow"
+            data-pay="17400.3552" data-capacity="30" data-unit="48.33432" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-tapnow" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#tapnow-dec-membership">TapNow</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Ultimate 36K<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Ultimate 36K</span><span>年付 · 官方费率折算</span></small>
+                <small>截至 <time datetime="2026-12-08T16:00:00Z">2026-12-09 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥17,400</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$2,592</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>30 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>1,200
+            <small class="compare-membership-total">年付共 432,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥48.33</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#tapnow-dec-membership" aria-label="查看 TapNow Ultimate 36K 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="tapnow-dec-membership" data-resolution="480p" data-billing="y" data-tier="Max 72K"
+            data-period-clips="1440" data-monthly-clips="120"
+            data-platform="Tapnow" data-platform-name="TapNow"
+            data-pay="34800.7104" data-capacity="60" data-unit="48.33432" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-tapnow" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#tapnow-dec-membership">TapNow</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Max 72K<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Max 72K</span><span>年付 · 官方费率折算</span></small>
+                <small>截至 <time datetime="2026-12-08T16:00:00Z">2026-12-09 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥34,801</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$5,184</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>60 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>1,200
+            <small class="compare-membership-total">年付共 864,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥48.33</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#tapnow-dec-membership" aria-label="查看 TapNow Max 72K 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="tapnow-dec-membership" data-resolution="480p" data-billing="y" data-tier="Basic"
+            data-period-clips="24" data-monthly-clips="2"
+            data-platform="Tapnow" data-platform-name="TapNow"
+            data-pay="604.1790" data-capacity="1" data-unit="50.34825" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-tapnow" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#tapnow-dec-membership">TapNow</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Basic<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Basic</span><span>年付 · 官方费率折算</span></small>
+                <small>截至 <time datetime="2026-12-08T16:00:00Z">2026-12-09 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥604</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$90</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>1 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>1,200
+            <small class="compare-membership-total">年付共 18,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥50.35</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#tapnow-dec-membership" aria-label="查看 TapNow Basic 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="tapnow-dec-membership" data-resolution="480p" data-billing="q" data-tier="Ultimate 36K"
+            data-period-clips="180" data-monthly-clips="60"
+            data-platform="Tapnow" data-platform-name="TapNow"
+            data-pay="5075.1036" data-capacity="30" data-unit="56.39004" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-tapnow" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#tapnow-dec-membership">TapNow</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Ultimate 36K<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Ultimate 36K</span><span>季付 · 官方费率折算</span></small>
+                <small>截至 <time datetime="2026-12-08T16:00:00Z">2026-12-09 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥5,075</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$756</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>30 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>1,200
+            <small class="compare-membership-total">季付共 108,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥56.39</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#tapnow-dec-membership" aria-label="查看 TapNow Ultimate 36K 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="tapnow-dec-membership" data-resolution="480p" data-billing="q" data-tier="Max 72K"
+            data-period-clips="360" data-monthly-clips="120"
+            data-platform="Tapnow" data-platform-name="TapNow"
+            data-pay="10150.2072" data-capacity="60" data-unit="56.39004" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-tapnow" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#tapnow-dec-membership">TapNow</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Max 72K<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Max 72K</span><span>季付 · 官方费率折算</span></small>
+                <small>截至 <time datetime="2026-12-08T16:00:00Z">2026-12-09 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥10,150</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$1,512</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>60 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>1,200
+            <small class="compare-membership-total">季付共 216,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥56.39</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#tapnow-dec-membership" aria-label="查看 TapNow Max 72K 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="tapnow-dec-membership" data-resolution="480p" data-billing="q" data-tier="Basic"
+            data-period-clips="6" data-monthly-clips="2"
+            data-platform="Tapnow" data-platform-name="TapNow"
+            data-pay="181.2537" data-capacity="1" data-unit="60.4179" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-tapnow" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#tapnow-dec-membership">TapNow</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Basic<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Basic</span><span>季付 · 官方费率折算</span></small>
+                <small>截至 <time datetime="2026-12-08T16:00:00Z">2026-12-09 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥181</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$27</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>1 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>1,200
+            <small class="compare-membership-total">季付共 4,500 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥60.42</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#tapnow-dec-membership" aria-label="查看 TapNow Basic 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="tapnow-dec-membership" data-resolution="480p" data-billing="y" data-tier="Pro 6K"
+            data-period-clips="120" data-monthly-clips="10"
+            data-platform="Tapnow" data-platform-name="TapNow"
+            data-pay="3625.0740" data-capacity="5" data-unit="60.4179" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-tapnow" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#tapnow-dec-membership">TapNow</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Pro 6K<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Pro 6K</span><span>年付 · 官方费率折算</span></small>
+                <small>截至 <time datetime="2026-12-08T16:00:00Z">2026-12-09 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥3,625</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$540</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>5 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>1,200
+            <small class="compare-membership-total">年付共 72,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥60.42</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#tapnow-dec-membership" aria-label="查看 TapNow Pro 6K 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="tapnow-dec-membership" data-resolution="480p" data-billing="q" data-tier="Pro 6K"
+            data-period-clips="30" data-monthly-clips="10"
+            data-platform="Tapnow" data-platform-name="TapNow"
+            data-pay="966.6864" data-capacity="5" data-unit="64.44576" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-tapnow" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#tapnow-dec-membership">TapNow</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Pro 6K<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Pro 6K</span><span>季付 · 官方费率折算</span></small>
+                <small>截至 <time datetime="2026-12-08T16:00:00Z">2026-12-09 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥967</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$144</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>5 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>1,200
+            <small class="compare-membership-total">季付共 18,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥64.45</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#tapnow-dec-membership" aria-label="查看 TapNow Pro 6K 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="tapnow-dec-membership" data-resolution="720p" data-billing="y" data-tier="Ultimate 36K"
+            data-period-clips="360" data-monthly-clips="30"
+            data-platform="Tapnow" data-platform-name="TapNow"
+            data-pay="17400.3552" data-capacity="15" data-unit="96.66864" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-tapnow" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#tapnow-dec-membership">TapNow</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Ultimate 36K<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Ultimate 36K</span><span>年付 · 扣分留档</span></small>
+                <small>截至 <time datetime="2026-12-08T16:00:00Z">2026-12-09 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥17,400</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$2,592</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>15 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>2,400
+            <small class="compare-membership-total">年付共 432,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥96.67</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#tapnow-dec-membership" aria-label="查看 TapNow Ultimate 36K 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="tapnow-dec-membership" data-resolution="720p" data-billing="y" data-tier="Max 72K"
+            data-period-clips="720" data-monthly-clips="60"
+            data-platform="Tapnow" data-platform-name="TapNow"
+            data-pay="34800.7104" data-capacity="30" data-unit="96.66864" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-tapnow" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#tapnow-dec-membership">TapNow</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Max 72K<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Max 72K</span><span>年付 · 扣分留档</span></small>
+                <small>截至 <time datetime="2026-12-08T16:00:00Z">2026-12-09 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥34,801</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$5,184</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>30 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>2,400
+            <small class="compare-membership-total">年付共 864,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥96.67</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#tapnow-dec-membership" aria-label="查看 TapNow Max 72K 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="tapnow-dec-membership" data-resolution="720p" data-billing="y" data-tier="Basic"
+            data-period-clips="12" data-monthly-clips="1"
+            data-platform="Tapnow" data-platform-name="TapNow"
+            data-pay="604.1790" data-capacity="0.5" data-unit="100.6965" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-tapnow" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#tapnow-dec-membership">TapNow</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Basic<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Basic</span><span>年付 · 扣分留档</span></small>
+                <small>截至 <time datetime="2026-12-08T16:00:00Z">2026-12-09 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥604</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$90</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>0.5 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>2,400
+            <small class="compare-membership-total">年付共 18,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥100.70</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#tapnow-dec-membership" aria-label="查看 TapNow Basic 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="tapnow-dec-membership" data-resolution="720p" data-billing="q" data-tier="Ultimate 36K"
+            data-period-clips="90" data-monthly-clips="30"
+            data-platform="Tapnow" data-platform-name="TapNow"
+            data-pay="5075.1036" data-capacity="15" data-unit="112.78008" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-tapnow" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#tapnow-dec-membership">TapNow</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Ultimate 36K<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Ultimate 36K</span><span>季付 · 扣分留档</span></small>
+                <small>截至 <time datetime="2026-12-08T16:00:00Z">2026-12-09 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥5,075</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$756</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>15 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>2,400
+            <small class="compare-membership-total">季付共 108,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥112.78</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#tapnow-dec-membership" aria-label="查看 TapNow Ultimate 36K 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="tapnow-dec-membership" data-resolution="720p" data-billing="q" data-tier="Max 72K"
+            data-period-clips="180" data-monthly-clips="60"
+            data-platform="Tapnow" data-platform-name="TapNow"
+            data-pay="10150.2072" data-capacity="30" data-unit="112.78008" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-tapnow" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#tapnow-dec-membership">TapNow</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Max 72K<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Max 72K</span><span>季付 · 扣分留档</span></small>
+                <small>截至 <time datetime="2026-12-08T16:00:00Z">2026-12-09 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥10,150</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$1,512</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>30 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>2,400
+            <small class="compare-membership-total">季付共 216,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥112.78</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#tapnow-dec-membership" aria-label="查看 TapNow Max 72K 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="tapnow-dec-membership" data-resolution="720p" data-billing="q" data-tier="Basic"
+            data-period-clips="3" data-monthly-clips="1"
+            data-platform="Tapnow" data-platform-name="TapNow"
+            data-pay="181.2537" data-capacity="0.5" data-unit="120.8358" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-tapnow" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#tapnow-dec-membership">TapNow</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Basic<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Basic</span><span>季付 · 扣分留档</span></small>
+                <small>截至 <time datetime="2026-12-08T16:00:00Z">2026-12-09 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥181</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$27</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>0.5 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>2,400
+            <small class="compare-membership-total">季付共 4,500 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥120.84</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#tapnow-dec-membership" aria-label="查看 TapNow Basic 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="tapnow-dec-membership" data-resolution="720p" data-billing="y" data-tier="Pro 6K"
+            data-period-clips="60" data-monthly-clips="5"
+            data-platform="Tapnow" data-platform-name="TapNow"
+            data-pay="3625.0740" data-capacity="2.5" data-unit="120.8358" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-tapnow" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#tapnow-dec-membership">TapNow</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Pro 6K<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Pro 6K</span><span>年付 · 扣分留档</span></small>
+                <small>截至 <time datetime="2026-12-08T16:00:00Z">2026-12-09 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥3,625</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$540</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>2.5 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>2,400
+            <small class="compare-membership-total">年付共 72,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥120.84</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#tapnow-dec-membership" aria-label="查看 TapNow Pro 6K 活动详情">详情</a></td>
+        </tr>
+        <tr data-promotion-offer="tapnow-dec-membership" data-resolution="720p" data-billing="q" data-tier="Pro 6K"
+            data-period-clips="15" data-monthly-clips="5"
+            data-platform="Tapnow" data-platform-name="TapNow"
+            data-pay="966.6864" data-capacity="2.5" data-unit="128.89152" hidden>
+          <td>
+            <div class="compare-row-identity">
+              <span class="compare-rank promotion-position"></span>
+              <span class="compare-brand-wrap"><i class="comparison-mark lg-tapnow" aria-hidden="true"></i></span>
+              <div class="compare-provider">
+                <a class="compare-result-name" href="#tapnow-dec-membership">TapNow</a>
+                <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
+                  Pro 6K<span class="compare-tier-count"></span>
+                </button><span class="promotion-tier-plain">Pro 6K</span><span>季付 · 扣分留档</span></small>
+                <small>截至 <time datetime="2026-12-08T16:00:00Z">2026-12-09 00:00</time></small>
+              </div>
+            </div>
+          </td>
+          <td class="promotion-pay">
+            <span class="compare-mobile-metric" aria-hidden="true">首期实付</span>
+            <span class="compare-metric compare-metric-primary" data-bar-metric="pay"><strong>¥967</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span><small>$144</small>
+          </td>
+          <td class="promotion-output">
+            <span class="compare-mobile-metric" aria-hidden="true">月产能</span>
+            <span class="compare-metric" data-bar-metric="capacity"><strong>2.5 分钟</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-rate-cell"><span class="compare-mobile-metric" aria-hidden="true">积分/分钟</span>2,400
+            <small class="compare-membership-total">季付共 18,000 分</small>
+          </td>
+          <td class="promotion-unit">
+            <span class="compare-mobile-metric" aria-hidden="true">每分钟成本</span>
+            <span class="compare-metric" data-bar-metric="unit"><strong>¥128.89</strong><span class="compare-meter" aria-hidden="true"><i></i></span></span>
+          </td>
+          <td class="compare-pick-column"><a class="compare-pick promotion-details-link" href="#tapnow-dec-membership" aria-label="查看 TapNow Pro 6K 活动详情">详情</a></td>
+        </tr></tbody>
+        </table>
+      </div>
+      <figure class="compare-bar-figure" id="promotion-chart" hidden>
+        <figcaption id="promotion-chart-title"></figcaption>
+        <fieldset class="compare-choice compare-frontier-mode">
+          <legend>图表指标</legend><div>
+            <label><input name="promotion-chart-metric" type="radio" value="pay" checked><span>首期实付</span></label>
+            <label><input name="promotion-chart-metric" type="radio" value="capacity"><span>月产能</span></label>
+          </div>
+        </fieldset>
+        <div class="compare-bars-scroll" role="region" aria-label="档位柱形图，窄屏可横向滚动" tabindex="0">
+          <div class="compare-bars" id="promotion-chart-bars"></div>
+        </div>
+        <p class="chart-feedback">点击柱条查看对应套餐的活动详情。</p>
+      </figure>
+    </div>
+    <p class="campaign-empty" id="promotion-rank-empty" hidden>当前没有这个规格下可核算的有效活动。可切换分辨率或查看下方的活动明细。</p>
+    <noscript><p>启用 JavaScript 后可根据活动截止时间查看榜单。</p></noscript>
+    <div class="compare-sr-only" id="promotion-share-status" role="status"></div>
+    <details class="promotion-rank-method" id="promotion-rank-method">
+      <summary>计算口径与上榜条件</summary>
+      <p>以整期实付除以整期可生成分钟数。积分按每个月可完成的任务数向下取整，updream 前 3 个月的翻倍额度已计入。基础月产能展示平常月份的额度。</p>
+      <p>含报价、明确有效期及所选规格扣分依据的档位方可上榜。留档费率与会员示例会单独标明。小云雀的年付首购价有效期待确认，价格、返积分、邀请码赠分和宣传最低秒价均可在下方活动明细查看。</p>
+      <p>美元按 2026-11-20 的快照汇率折算（1 美元 = 6.7131 元人民币）。首期实付显示到整元，排序使用原始精度。</p>
+    </details>
+  </section>
+
   <section id="campaign-current" aria-labelledby="campaign-live-title">
     <div class="campaign-section-head">
       <h2 id="campaign-live-title">已核对的活动</h2>
@@ -2432,7 +3434,7 @@ i.lg-rhtv{background-size:68%}
         <dl class="campaign-facts"><div><dt>首年实付</dt><dd><span data-annual-price="1380">$1,380</span></dd></div><div><dt>月产能</dt><dd>50 分钟</dd></div><div><dt>每月积分</dt><dd>9,000</dd></div><div><dt>月均实付</dt><dd>$115</dd></div></dl>
       </li>
     </ul>
-      <footer class="campaign-footer"><details class="campaign-terms"><summary>适用条件与积分明细</summary><div class="campaign-detail-body"><div class="campaign-usage-detail"><p>标准版 480p · 30 秒扣 90 分。每分钟成本按首年实付与 12 个月基础积分折算。</p><ul class="campaign-usage-list"><li><b>Ultra 3K</b><span>每月 33 次 · 用 2,970 分 · 余 30 分</span></li><li><b>Ultra 6K</b><span>每月 66 次 · 用 5,940 分 · 余 60 分</span></li><li><b>Ultra 9K</b><span>每月 100 次 · 用 9,000 分 · 余 0 分</span></li></ul></div><ul class="campaign-term-list"><li>折扣以官网对照价为基数。同期 Plus 年付 $360，Ultra 3K、6K、9K 新购首月分别为 $99、$175、$259。地区、税费和续费金额以结算条款为准。</li><li>Ultra 年付另有 Seedance 2.5 积分返还。符合条件的成功任务返 100% 至专用余额，仅可整笔抵扣后续标准版 480p 或 1080p。720p 可赚取返还积分，付款时仍用普通积分。</li><li>Flash、编辑和延长任务无法用返还余额支付。用返还余额、赠送时长或无限权益生成的任务也不累积返还。折扣倒计时与订阅后权益按各自规则执行。</li></ul><div class="campaign-related-sources"><a href="https://higgsfield.ai/pricing.md" target="_blank" rel="noopener noreferrer">美元价格表 ↗</a><a href="https://higgsfield.ai/seedance-cashback-program" target="_blank" rel="noopener noreferrer">返积分规则 ↗</a></div></div></details><div class="campaign-sources" aria-label="活动来源"><a href="https://higgsfield.ai/zh/pricing" target="_blank" rel="noopener noreferrer">Higgsfield 定价与倒计时 ↗</a></div></footer>
+      <footer class="campaign-footer"><details class="campaign-terms"><summary>适用条件与积分明细</summary><div class="campaign-detail-body"><div class="campaign-usage-detail"><p>标准版 480p · 30 秒扣 90 分。每分钟成本按首年实付除以 12 个月可生成时长（使用基础积分）。</p><ul class="campaign-usage-list"><li><b>Ultra 3K</b><span>每月 33 次 · 用 2,970 分 · 余 30 分</span></li><li><b>Ultra 6K</b><span>每月 66 次 · 用 5,940 分 · 余 60 分</span></li><li><b>Ultra 9K</b><span>每月 100 次 · 用 9,000 分 · 余 0 分</span></li></ul></div><ul class="campaign-term-list"><li>折扣以官网对照价为基数。同期 Plus 年付 $360，Ultra 3K、6K、9K 新购首月分别为 $99、$175、$259。地区、税费和续费金额以结算条款为准。</li><li>Ultra 年付另有 Seedance 2.5 积分返还。符合条件的成功任务返 100% 至专用余额，仅可整笔抵扣后续标准版 480p 或 1080p。720p 可赚取返还积分，付款时仍用普通积分。</li><li>Flash、编辑和延长任务无法用返还余额支付。用返还余额、赠送时长或无限权益生成的任务也不累积返还。折扣倒计时与订阅后权益按各自规则执行。</li></ul><div class="campaign-related-sources"><a href="https://higgsfield.ai/pricing.md" target="_blank" rel="noopener noreferrer">美元价格表 ↗</a><a href="https://higgsfield.ai/seedance-cashback-program" target="_blank" rel="noopener noreferrer">返积分规则 ↗</a></div></div></details><div class="campaign-sources" aria-label="活动来源"><a href="https://higgsfield.ai/zh/pricing" target="_blank" rel="noopener noreferrer">Higgsfield 定价与倒计时 ↗</a></div></footer>
     </article>
 
     <article class="campaign-card campaign-wide" id="tapnow-dec-membership"
@@ -2474,7 +3476,7 @@ i.lg-rhtv{background-size:68%}
         <dl class="campaign-facts"><div><dt>首年实付</dt><dd><span data-annual-price="5184">$5,184</span></dd></div><div><dt>月产能</dt><dd>60 分钟</dd></div><div><dt>每月积分</dt><dd>72,000</dd></div><div><dt>季付实付</dt><dd>$1,512</dd></div></dl>
       </li>
     </ul>
-      <footer class="campaign-footer"><details class="campaign-terms"><summary>适用条件与积分明细</summary><div class="campaign-detail-body"><div class="campaign-usage-detail"><p>标准版 480p · 30 秒扣 600 分。每分钟成本按首年实付与 12 个月基础积分折算。</p><ul class="campaign-usage-list"><li><b>Basic</b><span>每月 2 次 · 用 1,200 分 · 余 300 分</span></li><li><b>Pro 6K</b><span>每月 10 次 · 用 6,000 分 · 余 0 分</span></li><li><b>Ultimate 36K</b><span>每月 60 次 · 用 36,000 分 · 余 0 分</span></li><li><b>Max 72K</b><span>每月 120 次 · 用 72,000 分 · 余 0 分</span></li></ul></div><ul class="campaign-term-list"><li>采集时官网另列 Seedance 2.5 扣分低至 7 折。所列年付的 Pro 6K、Ultimate 36K、Max 72K 分别展示 1、3、5 天 Seedance 2.5 无限用，具体资格看所选档和结算页。</li></ul></div></details><div class="campaign-sources" aria-label="活动来源"><a href="https://app.tapnow.ai/pricing" target="_blank" rel="noopener noreferrer">TapNow 价格与倒计时 ↗</a></div></footer>
+      <footer class="campaign-footer"><details class="campaign-terms"><summary>适用条件与积分明细</summary><div class="campaign-detail-body"><div class="campaign-usage-detail"><p>标准版 480p · 30 秒扣 600 分。每分钟成本按首年实付除以 12 个月可生成时长（使用基础积分）。</p><ul class="campaign-usage-list"><li><b>Basic</b><span>每月 2 次 · 用 1,200 分 · 余 300 分</span></li><li><b>Pro 6K</b><span>每月 10 次 · 用 6,000 分 · 余 0 分</span></li><li><b>Ultimate 36K</b><span>每月 60 次 · 用 36,000 分 · 余 0 分</span></li><li><b>Max 72K</b><span>每月 120 次 · 用 72,000 分 · 余 0 分</span></li></ul></div><ul class="campaign-term-list"><li>采集时官网另列 Seedance 2.5 扣分低至 7 折。所列年付的 Pro 6K、Ultimate 36K、Max 72K 分别展示 1、3、5 天 Seedance 2.5 无限用，具体资格看所选档和结算页。</li></ul></div></details><div class="campaign-sources" aria-label="活动来源"><a href="https://app.tapnow.ai/pricing" target="_blank" rel="noopener noreferrer">TapNow 价格与倒计时 ↗</a></div></footer>
     </article>
 
     <article class="campaign-card" id="libtv-dec-membership"
@@ -2558,7 +3560,7 @@ i.lg-rhtv{background-size:68%}
         <dl class="campaign-facts"><div><dt>首年实付</dt><dd><span data-annual-price="19656">¥19,656</span></dd></div><div><dt>月产能</dt><dd>91 分钟</dd></div><div><dt>每月积分</dt><dd>54,600</dd></div><div><dt>月均实付</dt><dd>¥1,638</dd></div></dl>
       </li>
     </ul>
-      <footer class="campaign-footer"><details class="campaign-terms"><summary>适用条件与积分明细</summary><div class="campaign-detail-body"><div class="campaign-usage-detail"><p>标准版 480p · 30 秒扣 300 分。每分钟成本按首年实付与 12 个月基础积分折算。</p><ul class="campaign-usage-list"><li><b>高级 10.2K</b><span>每月 33 次 · 用 9,900 分 · 余 250 分</span></li><li><b>超级 54.6K</b><span>每月 182 次 · 用 54,600 分 · 余 0 分</span></li></ul></div><ul class="campaign-term-list"><li>高级 10.2K 年付前三个月各加赠 3,000 积分。超级年付页面列示加赠 3 个月会员，前三个月各加赠 49,000 积分，第 4 月起各加赠 5,800 积分。</li><li>上述金额是采集时的首年价。12 月 14 日是消耗优惠的活动日期，年卡首购价和加赠的可领期限以结算页为准。</li></ul></div></details><div class="campaign-sources" aria-label="活动来源"><a href="https://xyq.jianying.com/pricing" target="_blank" rel="noopener noreferrer">小云雀会员报价与活动细则 ↗</a></div></footer>
+      <footer class="campaign-footer"><details class="campaign-terms"><summary>适用条件与积分明细</summary><div class="campaign-detail-body"><div class="campaign-usage-detail"><p>标准版 480p · 30 秒扣 300 分。每分钟成本按首年实付除以 12 个月可生成时长（使用基础积分）。</p><ul class="campaign-usage-list"><li><b>高级 10.2K</b><span>每月 33 次 · 用 9,900 分 · 余 250 分</span></li><li><b>超级 54.6K</b><span>每月 182 次 · 用 54,600 分 · 余 0 分</span></li></ul></div><ul class="campaign-term-list"><li>高级 10.2K 年付前三个月各加赠 3,000 积分。超级年付页面列示加赠 3 个月会员，前三个月各加赠 49,000 积分，第 4 月起各加赠 5,800 积分。</li><li>上述金额是采集时的首年价。12 月 14 日是消耗优惠的活动日期，年卡首购价和加赠的可领期限以结算页为准。</li></ul></div></details><div class="campaign-sources" aria-label="活动来源"><a href="https://xyq.jianying.com/pricing" target="_blank" rel="noopener noreferrer">小云雀会员报价与活动细则 ↗</a></div></footer>
     </article>
 
     <article class="campaign-card campaign-wide" id="updream-dec-membership"
@@ -2578,23 +3580,23 @@ i.lg-rhtv{background-size:68%}
       <ul class="campaign-quotes" data-quote-count="3" aria-label="活动套餐">
       <li class="campaign-quote">
         <div class="campaign-tier"><h4>Pro</h4><span class="campaign-discount">减 60%</span></div>
-        <div class="campaign-price"><strong>¥52.72</strong><span>/ 分钟</span></div>
+        <div class="campaign-price"><strong>¥42.18</strong><span>/ 分钟</span></div>
         <dl class="campaign-facts"><div><dt>首年实付</dt><dd><span data-annual-price="949">¥949</span></dd></div><div><dt>月产能</dt><dd>1.5 分钟</dd></div><div><dt>每月积分</dt><dd>19,800</dd></div><div><dt>月均实付</dt><dd>¥79.08</dd></div></dl>
       </li>
 
       <li class="campaign-quote">
         <div class="campaign-tier"><h4>Max</h4><span class="campaign-discount">减 60%</span></div>
-        <div class="campaign-price"><strong>¥47.11</strong><span>/ 分钟</span></div>
+        <div class="campaign-price"><strong>¥37.68</strong><span>/ 分钟</span></div>
         <dl class="campaign-facts"><div><dt>首年实付</dt><dd><span data-annual-price="3109">¥3,109</span></dd></div><div><dt>月产能</dt><dd>5.5 分钟</dd></div><div><dt>每月积分</dt><dd>64,800</dd></div><div><dt>月均实付</dt><dd>¥259.08</dd></div></dl>
       </li>
 
       <li class="campaign-quote">
         <div class="campaign-tier"><h4>Ultra</h4><span class="campaign-discount">减 60%</span></div>
-        <div class="campaign-price"><strong>¥47.80</strong><span>/ 分钟</span></div>
+        <div class="campaign-price"><strong>¥38.24</strong><span>/ 分钟</span></div>
         <dl class="campaign-facts"><div><dt>首年实付</dt><dd><span data-annual-price="6309">¥6,309</span></dd></div><div><dt>月产能</dt><dd>11 分钟</dd></div><div><dt>每月积分</dt><dd>131,400</dd></div><div><dt>月均实付</dt><dd>¥525.75</dd></div></dl>
       </li>
     </ul>
-      <footer class="campaign-footer"><details class="campaign-terms"><summary>适用条件与积分明细</summary><div class="campaign-detail-body"><div class="campaign-usage-detail"><p>标准版 720p · 30 秒扣 约 5,850 分。每分钟成本按首年实付与 12 个月基础积分折算。</p><ul class="campaign-usage-list"><li><b>Pro</b><span>每月 3 次 · 用 17,550 分 · 余 2,250 分</span></li><li><b>Max</b><span>每月 11 次 · 用 64,350 分 · 余 450 分</span></li><li><b>Ultra</b><span>每月 22 次 · 用 128,700 分 · 余 2,700 分</span></li></ul></div><ul class="campaign-term-list"><li>月积分列的是套餐基础额度，前 3 个月活动额度分别为 39,600、129,600、262,800 分/月。</li><li>年付首购使用邀请码时，截图列出 Pro、Max、Ultra 分别额外赠送 12,000、48,000、96,000 积分。领取资格与发放规则以会员页为准。</li></ul></div></details><div class="campaign-sources" aria-label="活动来源"><a href="https://www.updream.cn/" target="_blank" rel="noopener noreferrer">updream 官网活动与倒计时 ↗</a></div></footer>
+      <footer class="campaign-footer"><details class="campaign-terms"><summary>适用条件与积分明细</summary><div class="campaign-detail-body"><div class="campaign-usage-detail"><p>标准版 720p · 30 秒扣 约 5,850 分。每分钟成本按首年实付除以 12 个月可生成时长（含前 3 个月翻倍额度）。</p><ul class="campaign-usage-list"><li><b>Pro</b><span>每月 3 次 · 用 17,550 分 · 余 2,250 分</span></li><li><b>Max</b><span>每月 11 次 · 用 64,350 分 · 余 450 分</span></li><li><b>Ultra</b><span>每月 22 次 · 用 128,700 分 · 余 2,700 分</span></li></ul></div><ul class="campaign-term-list"><li>月积分列的是套餐基础额度，前 3 个月活动额度分别为 39,600、129,600、262,800 分/月。</li><li>年付首购使用邀请码时，截图列出 Pro、Max、Ultra 分别额外赠送 12,000、48,000、96,000 积分。领取资格与发放规则以会员页为准。</li></ul></div></details><div class="campaign-sources" aria-label="活动来源"><a href="https://www.updream.cn/" target="_blank" rel="noopener noreferrer">updream 官网活动与倒计时 ↗</a></div></footer>
     </article>
 
     <article class="campaign-card" id="pixtv-720p-offer"
@@ -2958,17 +3960,294 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
   const empty = document.getElementById('campaign-empty');
   const heading = document.getElementById('campaign-live-title');
   const nav = document.querySelector('.campaign-status-nav');
+  const ranking = document.getElementById('promotion-ranking');
+  const controls = document.getElementById('promotion-rank-controls');
+  const search = document.getElementById('promotion-search');
+  const filter = document.getElementById('compare-options');
+  const sortMenu = document.getElementById('board-sort');
+  const showAll = document.getElementById('compare-all');
+  const summary = document.getElementById('promotion-summary');
+  const reference = document.getElementById('promotion-reference');
+  const rankTable = document.getElementById('promotion-rank-table');
+  const rankStatus = document.getElementById('promotion-ranking-status');
+  const rankEmpty = document.getElementById('promotion-rank-empty');
+  const chart = document.getElementById('promotion-chart');
+  const bars = document.getElementById('promotion-chart-bars');
+  const formatPay = new Intl.NumberFormat('zh-CN', {style:'currency', currency:'CNY', maximumFractionDigits:0});
+  const sortLabels = {pay:'首期实付', capacity:'月产能', unit:'每分钟成本'};
+  const offers = [...rankTable.querySelectorAll('[data-promotion-offer]')].map(row => ({
+    ...row.dataset, row, pay: Number(row.dataset.pay), capacity: Number(row.dataset.capacity), unit: Number(row.dataset.unit),
+    payText: row.querySelector('.promotion-pay strong').textContent,
+    capacityText: row.querySelector('.promotion-output strong').textContent,
+    unitText: row.querySelector('.promotion-unit strong').textContent,
+    tierButton: row.querySelector('.promotion-tier-toggle'),
+    href: row.querySelector('.promotion-details-link').getAttribute('href'),
+  }));
   const campaigns = Array.from(current.querySelectorAll('[data-campaign]'), card => ({
     card, end: Date.parse(card.dataset.endsAt), label: card.querySelector('[data-campaign-state]')
   }));
+  const params = new URLSearchParams(location.search);
+  let sortKey = Object.hasOwn(sortLabels, params.get('sort')) ? params.get('sort') : 'unit';
+  let descending = params.get('direction') === 'desc';
+  let all = params.get('all') === '1';
+  let expanded = '';
+  let activeIds = new Set();
   let timer;
+
+  for (const [name, key] of [['promotion-resolution','res'], ['promotion-period','period'], ['promotion-provider','platform'], ['rank-view','view']]) {
+    const requested = params.get(key);
+    const option = [...controls.querySelectorAll('[name="' + name + '"]')].find(input => input.value === requested);
+    if (option) option.checked = true;
+  }
+  search.value = params.get('q') || '';
+
+  function node(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text) element.textContent = text;
+    return element;
+  }
+
+  function tierPanel(leader, group) {
+    const row = node('tr', 'compare-tier-expansion');
+    row.id = 'promotion-tier-panel';
+    const cell = row.insertCell();
+    cell.colSpan = 6;
+    const panel = node('section', 'compare-tier-panel');
+    panel.setAttribute('aria-label', leader.platformName + '活动档位');
+    const heading = node('header');
+    heading.append(node('h3', '', leader.platformName + ' · 活动档位'));
+    const list = node('div', 'compare-tier-options');
+    list.setAttribute('role', 'table');
+    list.setAttribute('aria-label', leader.platformName + '活动档位明细');
+    const labels = ['档位与周期', '首期实付', '月产能', '每分钟成本', '详情'];
+    const headers = node('div', 'compare-tier-line compare-tier-labels');
+    headers.setAttribute('role', 'row');
+    headers.append(...labels.map(label => {
+      const header = node('span', '', label);
+      header.setAttribute('role', 'columnheader');
+      return header;
+    }));
+    list.append(headers);
+    for (const offer of group) {
+      const line = node('div', 'compare-tier-line');
+      line.classList.toggle('is-current', offer === leader);
+      line.setAttribute('role', 'row');
+      const identity = node('span', 'compare-tier-identity');
+      identity.setAttribute('role', 'rowheader');
+      identity.append(node('strong', 'compare-tier-name', offer.tier),
+        node('span', 'compare-tier-points', (offer.billing === 'y' ? '年付' : '季付') + ' · ' + offer.row.querySelector('time').textContent + ' 截止'));
+      line.append(identity);
+      [offer.payText, offer.capacityText, offer.unitText].forEach((value, i) => {
+        const metric = node('span', 'compare-tier-metric', value);
+        metric.setAttribute('role', 'cell');
+        metric.dataset.label = labels[i + 1];
+        line.append(metric);
+      });
+      const more = node('span', 'compare-tier-pick');
+      more.setAttribute('role', 'cell');
+      const link = node('a', 'promotion-tier-source', '详情');
+      link.href = offer.href;
+      more.append(link);
+      line.append(more);
+      list.append(line);
+    }
+    panel.append(heading, list);
+    cell.append(panel);
+    return row;
+  }
+
+  function drawChart(matching) {
+    const metric = chart.querySelector(':checked').value;
+    const leading = matching.slice(0, 10);
+    const top = Math.max(...leading.map(offer => offer[metric])) * 1.12 || 1;
+    const format = metric === 'pay' ? value => formatPay.format(value)
+      : value => value.toLocaleString('zh-CN', {maximumFractionDigits:1}) + ' 分钟';
+    chart.querySelector('figcaption').textContent = sortLabels[metric] + (matching.length > 10 ? ' · 当前排名前 10 档' : '');
+    bars.style.setProperty('--bar-count', leading.length);
+    bars.dataset.barMetric = metric;
+    const axis = node('div', 'compare-bar-y');
+    for (let index = 0; index <= 4; index++) {
+      const tick = node('span', '', format(top * (1 - index / 4)));
+      tick.style.setProperty('--tick', index * 25 + '%');
+      axis.append(tick);
+    }
+    const columns = node('div', 'compare-bar-columns');
+    for (const offer of leading) {
+      const link = node('a', 'compare-column');
+      link.href = offer.href;
+      const measure = node('span', 'compare-column-measure');
+      measure.style.setProperty('--bar-height', offer[metric] * 100 / top + '%');
+      measure.append(node('span', 'compare-column-value', metric === 'pay' ? offer.payText : offer.capacityText),
+        node('span', 'compare-column-fill'));
+      const label = node('span', 'compare-column-label');
+      label.append(offer.row.querySelector('.comparison-mark').cloneNode(), node('span', '', offer.platformName),
+        node('small', '', offer.tier + ' · ' + (offer.billing === 'y' ? '年付' : '季付')));
+      link.append(measure, label);
+      columns.append(link);
+    }
+    bars.replaceChildren(axis, columns);
+  }
+
+  function refreshRanking() {
+    const resolution = controls.elements.namedItem('promotion-resolution').value;
+    const period = controls.elements.namedItem('promotion-period').value;
+    const provider = controls.elements.namedItem('promotion-provider').value;
+    const view = controls.elements.namedItem('rank-view').value;
+    const keyword = search.value.trim().normalize('NFKC').toLowerCase();
+    const matching = offers.filter(offer => offer.resolution === resolution && activeIds.has(offer.promotionOffer)
+      && (!period || offer.billing === period) && (!provider || offer.platform === provider)
+      && (offer.platformName + ' ' + offer.tier).normalize('NFKC').toLowerCase().includes(keyword));
+    matching.sort((a, b) => (descending ? b[sortKey] - a[sortKey] : a[sortKey] - b[sortKey]) || a.pay - b.pay);
+    const groups = new Map();
+    for (const offer of matching) {
+      if (!groups.has(offer.platform)) groups.set(offer.platform, []);
+      groups.get(offer.platform).push(offer);
+    }
+    const visible = all ? matching : [...groups.values()].map(group => group[0]);
+    const defaultLabel = sortLabels[sortKey];
+    sortMenu.querySelector('summary b').textContent = '按' + defaultLabel;
+    for (const option of sortMenu.querySelectorAll('[data-order]')) {
+      option.setAttribute('aria-pressed', String(option.dataset.order === sortKey && (option.dataset.direction === 'desc') === descending));
+    }
+    reference.textContent = reference.textContent.replace(/480p|720p/, resolution);
+    filter.querySelector('#compare-filter-scope').textContent = offers.find(offer => offer.platform === provider)?.platformName || '全部平台';
+    rankStatus.textContent = groups.size + ' 家平台 · ' + matching.length + ' 档活动';
+    ranking.querySelector('#promotion-order').textContent = defaultLabel + (descending ? '从高到低' : '从低到高');
+    for (const button of rankTable.querySelectorAll('[data-sort]')) {
+      const heading = button.closest('th');
+      if (button.dataset.sort === sortKey) heading.setAttribute('aria-sort', descending ? 'descending' : 'ascending');
+      else heading.removeAttribute('aria-sort');
+    }
+    showAll.hidden = view !== 'table' || matching.length <= groups.size;
+    showAll.textContent = all ? '收起全部档位' : '查看全部 ' + matching.length + ' 个档位';
+    showAll.setAttribute('aria-expanded', String(all));
+    rankTable.hidden = view !== 'table' || !visible.length;
+    chart.hidden = view !== 'chart' || !matching.length;
+    rankEmpty.hidden = matching.length > 0;
+    rankEmpty.textContent = keyword || provider || period ? '没有符合当前筛选条件的活动档位。可调整筛选或切换分辨率。'
+      : '当前没有这个规格下可核算的有效活动。可切换分辨率或查看下方的活动明细。';
+    summary.hidden = !matching.length;
+    if (!matching.length) return;
+    const best = matching.reduce((best, offer) => offer.unit < best.unit ? offer : best);
+    summary.querySelector('#promotion-best-price').textContent = best.unitText + '/分钟';
+    summary.querySelector('#promotion-best-plan').textContent = best.platformName + ' · ' + best.tier;
+    summary.querySelector('#promotion-best-context').textContent = '首期实付 ' + best.payText + ' · 基础月产能 ' + best.capacityText;
+    summary.querySelector('#promotion-best-link').href = best.href;
+    if (!chart.hidden) drawChart(matching);
+    const maxima = Object.fromEntries(Object.keys(sortLabels).map(key => [key, Math.max(...matching.map(offer => offer[key]))]));
+    const output = [];
+    visible.forEach((offer, index) => {
+      const group = groups.get(offer.platform);
+      const expandable = !all && group.length > 1;
+      const open = expandable && expanded === offer.platform;
+      offer.row.hidden = false;
+      offer.row.classList.toggle('compare-tier-open', open);
+      offer.row.querySelector('.promotion-position').textContent = String(index + 1).padStart(2, '0');
+      offer.row.querySelector('.promotion-tier-plain').hidden = expandable;
+      offer.tierButton.hidden = !expandable;
+      offer.tierButton.querySelector('.compare-tier-count').textContent = '· ' + group.length + ' 个档位';
+      offer.tierButton.setAttribute('aria-expanded', String(open));
+      if (open) offer.tierButton.setAttribute('aria-controls', 'promotion-tier-panel');
+      else offer.tierButton.removeAttribute('aria-controls');
+      for (const key of Object.keys(maxima)) {
+        offer.row.querySelector('[data-bar-metric="' + key + '"] i').style.width = (maxima[key] ? offer[key] / maxima[key] * 100 : 0) + '%';
+      }
+      output.push(offer.row);
+      if (open) output.push(tierPanel(offer, group));
+    });
+    rankTable.tBodies[0].replaceChildren(...output);
+  }
+
+  function selectOrder(key, direction) {
+    sortKey = key;
+    descending = direction;
+    expanded = '';
+    refreshRanking();
+  }
+
+  controls.addEventListener('submit', event => event.preventDefault());
+  ranking.addEventListener('change', event => {
+    if (event.target === search) return;
+    if (event.target.name === 'promotion-provider') {
+      filter.open = false;
+      filter.querySelector('summary').focus({preventScroll:true});
+    }
+    expanded = '';
+    refreshRanking();
+  });
+  search.addEventListener('input', refreshRanking);
+  ranking.querySelector('#promotion-reset').addEventListener('click', () => {
+    controls.reset();
+    all = false;
+    selectOrder('unit', false);
+    filter.open = false;
+    filter.querySelector('summary').focus({preventScroll:true});
+  });
+  sortMenu.addEventListener('click', event => {
+    const option = event.target.closest('[data-order]');
+    if (!option) return;
+    selectOrder(option.dataset.order, option.dataset.direction === 'desc');
+    sortMenu.open = false;
+    sortMenu.querySelector('summary').focus({preventScroll:true});
+  });
+  showAll.addEventListener('click', () => {
+    all = !all;
+    expanded = '';
+    refreshRanking();
+  });
+  rankTable.addEventListener('click', event => {
+    const order = event.target.closest('[data-sort]');
+    if (order) {
+      const key = order.dataset.sort;
+      selectOrder(key, key === sortKey ? !descending : key === 'capacity');
+      return;
+    }
+    const toggle = event.target.closest('.promotion-tier-toggle');
+    if (!toggle) return;
+    const provider = toggle.closest('tr').dataset.platform;
+    expanded = expanded === provider ? '' : provider;
+    refreshRanking();
+    toggle.focus({preventScroll:true});
+  });
+  rankTable.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !expanded) return;
+    const toggle = rankTable.querySelector('[aria-expanded=true]');
+    expanded = '';
+    refreshRanking();
+    toggle?.focus({preventScroll:true});
+  });
+  const share = ranking.querySelector('[data-share=promotion]');
+  share.addEventListener('click', async () => {
+    const url = new URL(location.href);
+    url.hash = 'promotion-ranking';
+    url.search = new URLSearchParams({
+      res: controls.elements.namedItem('promotion-resolution').value,
+      period: controls.elements.namedItem('promotion-period').value,
+      platform: controls.elements.namedItem('promotion-provider').value,
+      q: search.value.trim(),
+      view: controls.elements.namedItem('rank-view').value,
+      sort: sortKey, direction: descending ? 'desc' : 'asc', all: all ? '1' : '0',
+    });
+    let result;
+    try {
+      await navigator.clipboard.writeText(url.href);
+      result = '链接已复制';
+    } catch {
+      history.replaceState(null, '', url);
+      result = '链接已放在地址栏';
+    }
+    ranking.querySelector('#promotion-share-status').textContent = result;
+    share.textContent = result;
+    setTimeout(() => { share.textContent = '复制榜单链接'; }, 2300);
+  });
 
   function refreshCampaigns() {
     clearTimeout(timer);
     const now = Date.now();
     let next = Infinity;
     const archived = [];
-    let activeCount = 0;
+    activeIds = new Set();
 
     for (const campaign of campaigns) {
       if (!Number.isFinite(campaign.end)) {
@@ -2980,7 +4259,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
       campaign.label.textContent = active ? '有效期内' : '已结束';
       campaign.label.hidden = false;
       if (active) {
-        activeCount++;
+        activeIds.add(campaign.card.id);
         if (campaign.card.parentElement !== current) current.append(campaign.card);
         next = Math.min(next, campaign.end);
       } else {
@@ -2993,11 +4272,12 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
     });
     past.hidden = archived.length === 0;
     unconfirmed.hidden = unconfirmedList.childElementCount === 0;
-    empty.hidden = activeCount > 0;
+    empty.hidden = activeIds.size > 0;
     heading.textContent = '当前活动';
-    nav.querySelector('[data-campaign-count=active]').textContent = activeCount;
+    nav.querySelector('[data-campaign-count=active]').textContent = activeIds.size;
     nav.querySelector('[data-campaign-count=unconfirmed]').textContent = unconfirmedList.childElementCount;
     nav.querySelector('[data-campaign-unconfirmed]').hidden = unconfirmed.hidden;
+    refreshRanking();
     if (Number.isFinite(next)) {
       timer = setTimeout(refreshCampaigns, Math.min(next - now, 2147483647));
     }
@@ -3008,6 +4288,141 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) refreshCampaigns();
   });
+})();
+
+(function(){
+  const recordPanels = document.getElementById('record-panels');
+  const recordLinks = document.querySelectorAll('#record-sections a');
+  const sections = recordPanels ? [...recordPanels.children] : [];
+  const query = new URLSearchParams(location.search);
+  if (recordPanels && (location.hash === '#compare-results'
+      || (!location.hash && ['mode', 'minutes', 'amount', 'model', 'plan', 'sort', 'period', 'q', 'platform', 'all', 'tier', 'res'].some(key => query.has(key))))) {
+    location.replace('index.html' + location.search + location.hash);
+    return;
+  }
+  function activateRecord(panel){
+    if (!panel) return;
+    recordPanels.dataset.ready = 'true';
+    for (const section of sections) section.hidden = section !== panel;
+    panel.open = true;
+    for (const link of recordLinks) {
+      if (link.hash === '#' + panel.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  for (const link of recordLinks) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.replaceState(null, '', link.hash);
+      activateRecord(document.getElementById(link.hash.slice(1)));
+    });
+  }
+  for (const filters of document.querySelectorAll('details.compare-options, details.rank-filters')) {
+    const trigger = filters.querySelector('summary');
+    const panel = filters.querySelector('.filter-popover');
+    const nav = document.querySelector('.nav');
+    function alignFilterPanel() {
+      if (!filters.open) return;
+      const frame = panel.offsetParent;
+      if (!frame) return;
+      const anchor = trigger.getBoundingClientRect();
+      const bounds = frame.getBoundingClientRect();
+      const right = anchor.right - bounds.left;
+      const width = panel.offsetWidth;
+      const left = Math.max(0, Math.min(right - width, frame.clientWidth - width));
+      const gap = 8;
+      const below = window.innerHeight - anchor.bottom - 2 * gap;
+      const above = anchor.top - Math.max(0, nav?.getBoundingClientRect().bottom ?? 0) - 2 * gap;
+      const opensAbove = below < Math.min(panel.scrollHeight, 440) && above > below;
+      panel.style.left = left + 'px';
+      panel.style.top = opensAbove ? 'auto' : (anchor.bottom - bounds.top + gap) + 'px';
+      panel.style.bottom = opensAbove ? (bounds.bottom - anchor.top + gap) + 'px' : 'auto';
+      panel.style.setProperty('--filter-space', Math.max(160, opensAbove ? above : below) + 'px');
+    }
+    function closeFilterPanel() {
+      filters.open = false;
+      trigger.focus({preventScroll: true});
+    }
+    filters.addEventListener('toggle', alignFilterPanel);
+    window.addEventListener('resize', alignFilterPanel);
+    window.addEventListener('scroll', alignFilterPanel, {passive: true});
+    new ResizeObserver(alignFilterPanel).observe(trigger);
+    panel.querySelector('.filter-popover-close').addEventListener('click', closeFilterPanel);
+    document.addEventListener('pointerdown', event => {
+      if (filters.open && !filters.contains(event.target)) filters.open = false;
+    });
+    filters.addEventListener('focusout', event => {
+      if (filters.open && event.relatedTarget && !filters.contains(event.relatedTarget)) filters.open = false;
+    });
+    filters.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && filters.open) {
+        event.preventDefault();
+        closeFilterPanel();
+      }
+    });
+  }
+  const prices = document.getElementById('membership-platform');
+  const priceRows = [...document.querySelectorAll('[data-membership]')];
+  function filterPrices(){
+    for (const row of priceRows) row.hidden = Boolean(prices.value && row.dataset.membership !== prices.value);
+  }
+  if (prices) prices.addEventListener('change', filterPrices);
+
+  const canvas = document.getElementById('canvas-comparison');
+  if (canvas) {
+    const model = document.getElementById('canvas-model');
+    const measure = document.getElementById('canvas-measure');
+    const periodField = document.getElementById('canvas-period-field');
+    const period = document.getElementById('canvas-period');
+    function filterCanvas(){
+      canvas.dataset.filtered = 'true';
+      periodField.hidden = measure.value === 'credits';
+      for (const column of canvas.querySelectorAll('[data-canvas-column]')) {
+        column.hidden = column.dataset.canvasColumn !== model.value;
+      }
+      for (const view of canvas.querySelectorAll('[data-canvas-view]')) {
+        view.hidden = view.dataset.canvasView !== measure.value;
+      }
+      for (const row of canvas.querySelectorAll('[data-canvas-period]')) {
+        row.hidden = row.dataset.canvasPeriod !== period.value;
+      }
+    }
+    [model,measure,period].forEach(control => control.addEventListener('change', filterCanvas));
+    canvas.querySelector('.canvas-controls').hidden = false;
+    filterCanvas();
+  }
+
+  function reveal(id){
+    const target = document.getElementById(id);
+    if (!target) return;
+    activateRecord(sections.find(section => section.contains(target)));
+    if (prices && target.dataset.membership) {
+      prices.value = target.dataset.membership;
+      filterPrices();
+      prices.dispatchEvent(new Event('record-choice-sync'));
+    }
+    for (let node = target; node; node = node.parentElement) {
+      if (node.tagName === 'DETAILS') node.open = true;
+    }
+    return prices && target.dataset.membership ? prices.closest('details') : target;
+  }
+  function openHash(){
+    if (!location.hash) return;
+    const target = reveal(location.hash.slice(1));
+    if (target) requestAnimationFrame(() => target.scrollIntoView());
+  }
+  document.addEventListener('click', function(event){
+    if (event.defaultPrevented) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.hash.length > 1 && link.hash === location.hash) {
+      event.preventDefault();
+      openHash();
+    }
+  });
+  window.addEventListener('hashchange', openHash);
+  activateRecord(sections[0]);
+  openHash();
 })();
 </script>
 </body></html>
