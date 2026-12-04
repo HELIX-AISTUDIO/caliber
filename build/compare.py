@@ -89,9 +89,16 @@ def compare_view(rows, readings, updated, periods, colors, logos, upfront_period
       <a class="workspace-back" id="compare-selection-back" href="index.html">返回成本榜</a>
       <a class="workspace-quotes" href="{records_page}#membership-prices">会员报价</a>
     </nav>
-    <h1>会员方案对比</h1>
-    <p>并排比较 2 至 4 个档位的每分钟成本和可生成时长。</p>
-    {reference}
+    <div class="workspace-title">
+      <div>
+        <div class="workspace-title-line"><h1>会员方案对比</h1><span id="workspace-title-count">已选 0 / 4</span></div>
+        <p>同一规格下比较实付、产能和每分钟成本。</p>
+      </div>
+      <div class="workspace-result-actions" id="workspace-result-actions" hidden>
+        <button type="button" id="workspace-edit" aria-controls="workspace-picker" aria-expanded="false">调整档位</button>
+        <button type="button" data-share="selected" hidden>复制对比链接</button>
+      </div>
+    </div>
   </header>
 """ if workspace else f"""
   <header id="cost" class="benchmark-heading">
@@ -101,7 +108,7 @@ def compare_view(rows, readings, updated, periods, colors, logos, upfront_period
       {reference}
       <nav class="benchmark-intro-links" aria-label="开始比较">
         <a class="benchmark-primary" href="#benchmark-board">查看完整榜单<i aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></i></a>
-        <a href="{records_page}#member-budgets">按预算选会员</a>
+        <a href="?mode=budget#benchmark-board" data-start-budget>按预算选会员</a>
         <a href="glossary.html#scope">计算口径</a>
       </nav>
       <div class="benchmark-sample">
@@ -170,7 +177,7 @@ def compare_view(rows, readings, updated, periods, colors, logos, upfront_period
       </label>
 """
     board_note = "" if workspace else """
-      <div class="board-guide"><span>默认展示每家平台的达标档位，可切换档位或加入对比。</span>
+      <div class="board-guide"><span>选生成规格和用量，查看达标档位。选中两档即可并排对比。</span>
         <a href="glossary.html#scope">计算口径说明 <span aria-hidden="true">→</span></a></div>"""
     sort_options = "".join(
         f'<button type="button" data-order="{key}" data-direction="{direction}" aria-pressed="false">'
@@ -211,13 +218,11 @@ def compare_view(rows, readings, updated, periods, colors, logos, upfront_period
         for key, label in tabs
     )
     picked = """
-    <aside id="compare-picked" class="workspace-tray" aria-labelledby="workspace-tray-title" data-has-picks="false">
+    <aside id="compare-picked" class="workspace-tray" aria-labelledby="workspace-tray-title" hidden>
       <div class="workspace-tray-head">
         <h2 id="workspace-tray-title">已选方案</h2>
         <span id="compare-picked-count" role="status" aria-label="已选 0 档，共可选 4 档">0 / 4</span>
       </div>
-      <p id="workspace-tray-empty">从列表选两档，即可并排查看价格和产能。</p>
-      <div id="compare-picked-plans" class="workspace-tray-plans" aria-label="已选档位"></div>
       <div class="workspace-tray-actions">
         <button type="button" id="compare-picked-clear" hidden>清空</button>
         <button type="button" id="compare-picked-open" aria-controls="compare-selection" disabled>查看对比<i class="workspace-arrow" aria-hidden="true"></i></button>
@@ -380,45 +385,63 @@ def compare_view(rows, readings, updated, periods, colors, logos, upfront_period
     </details>
   </section>
 """
-    selection = f"""
-  <div id="workspace-shortcuts" class="workspace-shortcuts" role="group" aria-label="快速对比"></div>
-  <div class="workspace-layout">
+    picker = f"""
     <section id="workspace-picker" class="workspace-picker" aria-labelledby="workspace-picker-title">
+      <div id="workspace-shortcuts" class="workspace-shortcuts" role="group" aria-label="选择对比方式"></div>
       <header class="workspace-picker-heading">
         <div>
           <h2 id="workspace-picker-title">选择会员档位</h2>
           <p id="workspace-picker-scope"></p>
         </div>
+      </header>
+      <div id="compare-picked-plans" class="workspace-tray-plans" aria-label="已选档位"></div>
+      <div class="workspace-picker-tools">
         <label class="compare-search workspace-search">
           <input id="workspace-search" type="search" aria-label="搜索平台、档位或积分" placeholder="搜索平台、档位或积分" autocomplete="off">
         </label>
-      </header>
+        <details class="workspace-platform-filter" id="workspace-platform-filter">
+          <summary><span id="workspace-platform-label">全部平台</span></summary>
+          <div id="workspace-platforms" class="workspace-platforms" role="group" aria-label="按平台筛选"></div>
+        </details>
+      </div>
       <p id="workspace-picker-error" class="workspace-picker-error" role="status" hidden></p>
-      <div id="workspace-platforms" class="workspace-platforms" role="group" aria-label="按平台筛选"></div>
       <div class="workspace-list-head">
         <p id="workspace-plan-status" class="workspace-plan-status" role="status"></p>
         <button type="button" id="workspace-plan-more" class="workspace-plan-more" aria-controls="workspace-plan-grid" aria-expanded="false" hidden>显示全部档位</button>
         <button type="button" id="workspace-search-clear" class="workspace-plan-more" hidden>清除搜索</button>
       </div>
-      <div id="workspace-columns" class="workspace-columns" aria-hidden="true" hidden>
-        <span>平台与档位</span><span>月产能</span><span>首期实付</span>
-      </div>
       <div id="workspace-plan-grid" class="workspace-plan-grid" aria-label="可选档位"></div>
       <noscript><p>启用 JavaScript 后可选择档位。<a href="cycles.html#allperiod">查看会员档位表</a></p></noscript>
     </section>
 {picked}
-  </div>
+"""
+    selection = f"""
+{picker}
   <section id="compare-selection" class="compare-selection" aria-labelledby="compare-selection-title" hidden>
     <header>
       <div>
         <h2 id="compare-selection-title" tabindex="-1">对比结果</h2>
         <p id="compare-selection-scope"></p>
       </div>
-      <div class="workspace-result-actions">
-        <a class="workspace-edit" href="#workspace-picker">调整所选档位</a>
-        <button type="button" data-share="selected" hidden>复制对比链接</button>
-      </div>
     </header>
+    <fieldset class="compare-choice workspace-result-views" id="workspace-result-views">
+      <legend class="compare-sr-only">对比指标</legend>
+      <div>
+        <label><input type="radio" name="result-view" value="overview" checked><span>成本概览</span></label>
+        <label><input type="radio" name="result-view" value="credits"><span>积分与产能</span></label>
+        <label><input type="radio" name="result-view" value="all"><span>完整明细</span></label>
+      </div>
+    </fieldset>
+    <section class="workspace-difference" id="workspace-difference" aria-labelledby="workspace-difference-title">
+      <header>
+        <h3 id="workspace-difference-title">与基准档位相比</h3>
+        <fieldset class="compare-choice workspace-baseline">
+          <legend>基准档位</legend>
+          <div id="workspace-baseline-options"></div>
+        </fieldset>
+      </header>
+      <div id="workspace-difference-values" class="workspace-difference-values"></div>
+    </section>
     <p id="compare-selection-swipe" class="compare-selection-swipe" hidden>横向滑动查看其余档位。</p>
     <div id="compare-selection-table" class="compare-selection-scroll" role="region" aria-label="所选档位的费用与积分" tabindex="0"></div>
     <p id="compare-calc-note" class="compare-calc-note"></p>
@@ -670,6 +693,7 @@ COMPARE_JS = r"""
     const plan = data.plans.find(item => item.key === key);
     if (plan) picked.add(plan.id);
   }
+  if (workspace) workspaceEditing = picked.size < 2 || location.hash === '#workspace-picker';
   if (table) table.dataset.mode = mode.value;
   const [sortFromLink, sortDirection] = (query.get('sort') || '').split('-');
   if (Object.hasOwn(sortLabels, sortFromLink) && ['asc', 'desc'].includes(sortDirection)) {
@@ -748,7 +772,15 @@ COMPARE_JS = r"""
     result.append(button);
   }
 
-  function addMetric(row, key, label, value, max, primary) {
+  function compactMetricLabel(text) {
+    const caption = document.createElement('span');
+    caption.className = 'compare-mobile-metric';
+    caption.setAttribute('aria-hidden', 'true');
+    caption.textContent = text;
+    return caption;
+  }
+
+  function addMetric(row, key, caption, label, value, max, primary) {
     const cell = row.insertCell();
     const metric = document.createElement('span');
     metric.className = 'compare-metric';
@@ -766,7 +798,7 @@ COMPARE_JS = r"""
       track.append(bar);
       metric.append(track);
     }
-    cell.append(metric);
+    cell.append(compactMetricLabel(caption), metric);
     return cell;
   }
 
@@ -890,7 +922,7 @@ COMPARE_JS = r"""
 
   function syncPicks(){
     pickedBar.hidden = picked.size === 0;
-    pickedCount.textContent = '已选 ' + picked.size + ' / ' + pickLimit + ' 个档位';
+    pickedCount.textContent = picked.size === 1 ? '已选 1 档，再选 1 档即可对比' : '已选 ' + picked.size + ' / ' + pickLimit + ' 档';
     pickedOpen.disabled = picked.size < 2;
     pickedPlans.replaceChildren();
     for (const id of picked) {
@@ -924,6 +956,7 @@ COMPARE_JS = r"""
     const ready = picked.size >= 2 && !issue;
     selection.hidden = !ready;
     shareSelection.hidden = !ready;
+    syncWorkspaceView(ready);
     selectionTable.replaceChildren();
     if (!ready) return;
 
@@ -957,7 +990,8 @@ COMPARE_JS = r"""
     }
     const metrics = [
       ['pay', '首期实付', ({quote}) => quote ? upfrontMoney.format(quote[0]) : '—', ({quote}) => quote?.[0]],
-      ['unit', '每分钟成本', ({offer}) => offer ? (fits(offer) ? perClip.format(minuteCost(offer)) : reasonFor(offer)) : '—'],
+      ['unit', '每分钟成本', ({offer}) => offer ? (fits(offer) ? perClip.format(minuteCost(offer)) : reasonFor(offer)) : '—',
+        ({offer}) => offer && fits(offer) ? minuteCost(offer) : null],
       ['clip-cost', data.clipSeconds + ' 秒成本', ({offer}) => offer && fits(offer) ? perClip.format(minuteCost(offer) / minuteScale) : '—'],
       ['credits', '基础积分', ({plan}) => {
         const allowance = allowanceAt(plan, period.value);
@@ -992,17 +1026,18 @@ COMPARE_JS = r"""
       const values = valueOf ? choices.map(valueOf).filter(Number.isFinite) : [];
       const min = Math.min(...values);
       const max = Math.max(...values);
-      const best = metric === 'pay' ? min : max;
+      const best = metric === 'capacity' ? max : min;
       for (const choice of choices) {
         const cell = row.insertCell();
         cell.append(pickerNode('span', 'workspace-result-value', format(choice)));
         if (values.length > 1 && min !== max && valueOf(choice) === best) {
-          cell.append(pickerNode('small', 'workspace-result-best', metric === 'pay' ? '最低' : '最高'));
+          cell.append(pickerNode('small', 'workspace-result-best', metric === 'capacity' ? '最高' : '最低'));
         }
       }
     }
     selectionTable.append(grid);
-    syncSelectionScroll();
+    renderWorkspaceDifference(choices, fits, minuteCost);
+    filterResultMetrics();
   }
 
   const filterTabs = [...form.querySelectorAll('.filter-tabs [role=tab]')];
@@ -1277,15 +1312,15 @@ COMPARE_JS = r"""
       title.append(identity);
       const matchedOffer = index < ranked.length;
       const unit = matchedOffer ? minuteCost(offer) : null;
-      addMetric(tr, 'pay', upfrontMoney.format(offer.pay), offer.pay, payMax, true);
-      addMetric(tr, 'capacity', minutesText(offer.capacity), offer.capacity, volumeMax, false);
+      addMetric(tr, 'pay', '首期实付', upfrontMoney.format(offer.pay), offer.pay, payMax, true);
+      addMetric(tr, 'capacity', '月产能', minutesText(offer.capacity), offer.capacity, volumeMax, false);
       const rateCell = tr.insertCell();
       rateCell.className = 'compare-rate-cell';
       const membershipTotal = document.createElement('small');
       membershipTotal.className = 'compare-membership-total';
       membershipTotal.textContent = offer.periodLabel + '共 ' + pointsText(offer.periodCredits);
-      rateCell.append(countText(perMinute(offer.creditsPerClip)), membershipTotal);
-      addMetric(tr, 'unit', matchedOffer ? perClip.format(unit) : reasonFor(offer),
+      rateCell.append(compactMetricLabel('积分/分钟'), countText(perMinute(offer.creditsPerClip)), membershipTotal);
+      addMetric(tr, 'unit', '每分钟成本', matchedOffer ? perClip.format(unit) : reasonFor(offer),
         unit, unitMax, false);
       const pickCell = tr.insertCell();
       pickCell.className = 'compare-pick-column';
@@ -1306,6 +1341,16 @@ COMPARE_JS = r"""
   }
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('change', render);
+  root.querySelector('[data-start-budget]')?.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    mode.value = 'budget';
+    selectFilterTab(amountTab);
+    render();
+    document.getElementById('benchmark-board').scrollIntoView({behavior:'instant'});
+    document.getElementById('compare-options').open = true;
+    budget.focus({preventScroll:true});
+  });
   sortMenu?.addEventListener('click', event => {
     const option = event.target.closest('[data-order]');
     if (!option) return;
@@ -1365,10 +1410,8 @@ COMPARE_JS = r"""
   });
   pickedOpen.addEventListener('click', () => {
     if (picked.size < 2) return;
-    if (workspace) {
-      selectionTitle.focus({preventScroll:true});
-      selection.scrollIntoView();
-    } else location.assign(stateLink(true, true));
+    if (workspace) showWorkspaceResult();
+    else location.assign(stateLink(true, true));
   });
   pickedClear.addEventListener('click', () => {
     picked.clear();
@@ -1410,7 +1453,6 @@ COMPARE_JS = r"""
     render();
   });
   render();
-  if (workspace && !selection.hidden && !location.hash) selection.scrollIntoView({behavior:'instant'});
 })();
 """
 

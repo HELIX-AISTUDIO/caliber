@@ -4,9 +4,19 @@
   const pickerMore = document.getElementById('workspace-plan-more');
   const pickerClear = document.getElementById('workspace-search-clear');
   const pickerShortcuts = document.getElementById('workspace-shortcuts');
-  const pickerColumns = document.getElementById('workspace-columns');
-  const trayEmpty = document.getElementById('workspace-tray-empty');
+  const workspacePicker = document.getElementById('workspace-picker');
+  const workspaceEdit = document.getElementById('workspace-edit');
+  const workspaceActions = document.getElementById('workspace-result-actions');
+  const workspaceTitleCount = document.getElementById('workspace-title-count');
+  const platformFilter = document.getElementById('workspace-platform-filter');
+  const platformLabel = document.getElementById('workspace-platform-label');
+  const resultViews = document.getElementById('workspace-result-views');
+  const differencePanel = document.getElementById('workspace-difference');
+  const baselineOptions = document.getElementById('workspace-baseline-options');
+  const differenceValues = document.getElementById('workspace-difference-values');
   const pickerPageSize = 12;
+  let workspaceEditing = picked.size < 2;
+  let baselineId;
   let pickerPlatform = '';
   let pickerExpanded = false;
   let pickerCatalog = [];
@@ -29,6 +39,101 @@
     return node;
   }
 
+  function syncWorkspaceView(ready) {
+    const editing = workspaceEditing || !ready;
+    workspacePicker.hidden = !editing;
+    workspaceActions.hidden = !ready;
+    workspaceEdit.textContent = editing ? '完成选档' : '调整档位';
+    workspaceEdit.setAttribute('aria-expanded', String(editing));
+    workspaceTitleCount.textContent = '已选 ' + picked.size + ' / ' + pickLimit;
+    pickedBar.hidden = !editing || picked.size === 0;
+  }
+
+  function showWorkspaceResult() {
+    if (selection.hidden) return;
+    workspaceEditing = false;
+    syncWorkspaceView(true);
+    selectionTitle.focus({preventScroll:true});
+    selection.scrollIntoView({block:'start'});
+  }
+
+  function filterResultMetrics() {
+    const view = resultViews.querySelector(':checked').value;
+    const topMetrics = ['pay', 'capacity', 'unit'];
+    const costs = ['pay', 'unit', 'clip-cost'];
+    differencePanel.hidden = view !== 'overview';
+    for (const row of selectionTable.querySelectorAll('[data-metric]')) {
+      row.hidden = view === 'overview' ? !topMetrics.includes(row.dataset.metric)
+        : view === 'credits' && costs.includes(row.dataset.metric);
+    }
+    syncSelectionScroll();
+  }
+
+  function renderWorkspaceDifference(choices, fits, minuteCost) {
+    if (!choices.some(({plan}) => plan.id === baselineId)) baselineId = choices[0].plan.id;
+    const label = ({plan, quote}) => {
+      const name = nameOf(plan.platform) + ' ' + plan.tier;
+      return quote ? name + ' · ' + countText(quote[1]) + ' 分/月' : name;
+    };
+    const unitFor = ({offer}) => offer && fits(offer) ? minuteCost(offer) : null;
+    const capacityFor = ({offer}) => offer ? outputMinutes(offer.capacity) : null;
+    const payFor = ({quote}) => quote?.[0] ?? null;
+    const moneyDelta = (value, baseline, format, belowPrecision) => {
+      const delta = value - baseline;
+      return Math.abs(delta) < belowPrecision ? '实付接近' : (delta > 0 ? '多 ' : '少 ') + format.format(Math.abs(delta));
+    };
+    const metrics = [
+      ['首期实付', payFor, (value, baseline) => moneyDelta(value, baseline, upfrontMoney, .5)],
+      ['月产能', capacityFor, (value, baseline) => value === baseline ? '相同' :
+        (value > baseline ? '多 ' : '少 ') + minuteDuration(Math.abs(value - baseline))],
+      ['每分钟成本', unitFor, (value, baseline) => Math.abs(value - baseline) < .005 ? '接近' :
+        (value > baseline ? '高 ' : '低 ') + perClip.format(Math.abs(value - baseline)) + '/分钟'],
+    ];
+    function drawDeltas() {
+      const base = choices.find(({plan}) => plan.id === baselineId);
+      const reference = pickerNode('div', 'workspace-difference-base');
+      const unit = unitFor(base);
+      const pay = payFor(base);
+      reference.append(
+        pickerNode('span', 'workspace-difference-name', label(base)),
+        pickerNode('strong', 'workspace-difference-number', unit !== null ? perClip.format(unit)
+          : pay !== null ? upfrontMoney.format(pay) : '—'),
+        pickerNode('small', '', unit !== null ? '基准每分钟成本' : '基准首期实付'),
+      );
+      const others = pickerNode('ul', 'workspace-difference-list');
+      for (const choice of choices.filter(({plan}) => plan.id !== baselineId)) {
+        const item = pickerNode('li', '');
+        item.append(pickerNode('strong', '', label(choice)));
+        const values = pickerNode('dl', 'workspace-delta-metrics');
+        for (const [name, valueOf, format] of metrics) {
+          const value = valueOf(choice), baseValue = valueOf(base);
+          const pair = pickerNode('div', '');
+          pair.append(pickerNode('dt', '', name), pickerNode('dd', '', value === null || baseValue === null
+            ? '暂无可比值' : value === baseValue ? '相同' : format(value, baseValue)));
+          values.append(pair);
+        }
+        item.append(values);
+        others.append(item);
+      }
+      differenceValues.replaceChildren(reference, others);
+    }
+    baselineOptions.replaceChildren(...choices.map(choice => {
+      const control = pickerNode('label', '');
+      const radio = pickerNode('input', '');
+      radio.type = 'radio';
+      radio.name = 'workspace-baseline';
+      radio.value = String(choice.plan.id);
+      radio.checked = choice.plan.id === baselineId;
+      radio.addEventListener('change', () => {
+        baselineId = choice.plan.id;
+        drawDeltas();
+      });
+      control.append(radio, pickerNode('span', '', label(choice)));
+      return control;
+    }));
+    drawDeltas();
+  }
+
   function drawPickerPlatforms() {
     const counts = new Map();
     for (const {plan} of pickerCatalog) counts.set(plan.platform, (counts.get(plan.platform) || 0) + 1);
@@ -45,21 +150,21 @@
 
   function drawPickerPlans() {
     const normal = text => text.normalize('NFKC').toLowerCase().replace(/[\s,，·]+/g, '');
-    const keyword = normal(pickerSearch.value);
+    const keywords = pickerSearch.value.trim().split(/\s+/).map(normal).filter(Boolean);
     const matching = pickerCatalog.filter(({plan, quote}) => {
       if (pickerPlatform && plan.platform !== pickerPlatform) return false;
       const credits = quote?.[1] ?? Object.values(plan.periods)[0][1];
-      return normal(nameOf(plan.platform) + plan.tier + credits).includes(keyword);
+      const index = normal(nameOf(plan.platform) + plan.tier + credits);
+      return keywords.every(keyword => index.includes(keyword));
     });
     const visible = pickerExpanded ? matching : matching.slice(0, pickerPageSize);
     document.getElementById('workspace-plan-status').textContent = matching.length
       ? (visible.length < matching.length ? '显示 ' + visible.length + ' / ' : '') + matching.length + ' 个档位'
       : '没有匹配档位。可以更换关键词或选择全部平台。';
     pickerMore.hidden = matching.length <= pickerPageSize;
-    pickerClear.hidden = !keyword || matching.length > 0;
+    pickerClear.hidden = !keywords.length || matching.length > 0;
     pickerMore.textContent = pickerExpanded ? '收起档位列表' : '显示全部 ' + matching.length + ' 个档位';
     pickerMore.setAttribute('aria-expanded', String(pickerExpanded && !pickerMore.hidden));
-    pickerColumns.hidden = visible.length === 0;
     pickerGrid.replaceChildren(...visible.map(({plan, quote, allowance, reading, offer}) => {
       const active = picked.has(plan.id);
       const card = pickerNode('button', 'workspace-plan');
@@ -69,32 +174,30 @@
       const label = pickerNode('span', 'workspace-plan-label');
       label.append(pickerNode('b', '', nameOf(plan.platform) + ' · ' + plan.tier));
       const availability = allowance ? allowanceText(allowance) : '无' + data.periods[period.value][0];
-      const rate = offer ? ' · ' + minuteCreditsText(offer.creditsPerClip) : '';
-      label.append(pickerNode('small', '', availability + rate + (quote && typeof reading === 'string' ? ' · ' + reading : '')));
+      const capacity = offer ? ' · ' + minutesText(offer.capacity) + '/月' : '';
+      label.append(pickerNode('small', '', availability + capacity + (quote && typeof reading === 'string' ? ' · 扣分待核实' : '')));
       const identity = pickerNode('span', 'workspace-plan-identity');
       identity.append(platformLogo({plan}), label);
-      const capacity = pickerNode('span', 'workspace-plan-capacity', offer ? minutesText(offer.capacity) : '—');
-      capacity.prepend(pickerNode('small', 'workspace-compact-label', '月产能'));
-      const price = pickerNode('span', 'workspace-plan-price', quote ? money.format(quote[0]) : '—');
+      const price = pickerNode('span', 'workspace-plan-price', quote ? upfrontMoney.format(quote[0]) : '—');
+      price.setAttribute('aria-label', quote ? '首期实付 ' + upfrontMoney.format(quote[0]) : '暂无报价');
       const action = pickerNode('i', 'workspace-pick-icon');
       action.setAttribute('aria-hidden', 'true');
-      card.append(identity, capacity, price, action);
+      card.append(identity, price, action);
       return card;
     }));
   }
 
   function syncWorkspaceTray(spec) {
-    pickedBar.dataset.hasPicks = String(picked.size > 0);
     pickedCount.textContent = picked.size + ' / ' + pickLimit;
     pickedCount.setAttribute('aria-label', '已选 ' + picked.size + ' 档，共可选 ' + pickLimit + ' 档');
     pickedOpen.disabled = selection.hidden;
-    trayEmpty.hidden = picked.size > 0;
+    pickedOpen.firstChild.nodeValue = picked.size < 2 ? '再选一档' : (selection.hidden ? '请检查条件' : '查看对比');
     pickedClear.hidden = picked.size === 0;
     pickedPlans.replaceChildren(...[...picked].map(id => {
       const {plan, quote, allowance} = workspacePlan(data.plans[id], spec);
       const name = nameOf(plan.platform) + ' · ' + plan.tier;
       const credits = allowance ? allowanceText(allowance) : '无' + data.periods[period.value][0];
-      const meta = quote ? money.format(quote[0]) + ' · ' + credits : credits;
+      const meta = quote ? upfrontMoney.format(quote[0]) + ' · ' + credits : credits;
       const remove = pickerNode('button', 'workspace-tray-plan');
       remove.dataset.removePlan = id;
       remove.setAttribute('aria-label', '移除 ' + name + '，' + credits);
@@ -109,7 +212,9 @@
 
   function renderWorkspacePicker(spec, scope, byBudget, fits, issue) {
     pickerCatalog = data.plans.map(plan => workspacePlan(plan, spec))
-      .sort((a,b) => (a.quote?.[0] ?? Infinity) - (b.quote?.[0] ?? Infinity) || a.plan.id - b.plan.id);
+      .map(item => ({...item, qualifies: Boolean(!issue && item.offer && fits(item.offer))}))
+      .sort((a,b) => Number(b.qualifies) - Number(a.qualifies)
+        || (a.quote?.[0] ?? Infinity) - (b.quote?.[0] ?? Infinity) || a.plan.id - b.plan.id);
     document.getElementById('workspace-picker-scope').textContent = scope;
     const pickerError = document.getElementById('workspace-picker-error');
     pickerError.hidden = !issue;
@@ -117,13 +222,12 @@
     drawPickerPlatforms();
     drawPickerPlans();
     pickerShortcuts.replaceChildren();
-    if (issue) return;
-    const eligible = pickerCatalog.filter(item => item.offer && fits(item.offer));
+    if (issue || picked.size) return;
+    const eligible = pickerCatalog.filter(item => item.qualifies);
     if (byBudget) eligible.sort((a,b) => b.offer.capacity - a.offer.capacity || a.quote[0] - b.quote[0]);
     const first = eligible[0];
-    if (!first) return;
-    const other = eligible.find(item => item.plan.platform !== first.plan.platform);
-    const upgrade = eligible.find(item => item.plan.platform === first.plan.platform && item.plan.id !== first.plan.id);
+    const other = first && eligible.find(item => item.plan.platform !== first.plan.platform);
+    const upgrade = first && eligible.find(item => item.plan.platform === first.plan.platform && item.plan.id !== first.plan.id);
     for (const [label, next] of [['比两家平台', other], ['比同平台两档', upgrade]]) {
       if (!next) continue;
       const button = pickerNode('button', 'workspace-shortcut');
@@ -140,9 +244,17 @@
       const arrow = pickerNode('i', 'workspace-arrow');
       arrow.setAttribute('aria-hidden', 'true');
       button.append(marks, copy, arrow);
-      button.disabled = picked.size > 0;
       pickerShortcuts.append(button);
     }
+    if (!pickerShortcuts.childElementCount) return;
+    const manual = pickerNode('button', 'workspace-shortcut workspace-shortcut-manual');
+    manual.dataset.workspaceManual = '';
+    const copy = pickerNode('span', 'workspace-shortcut-copy');
+    copy.append(pickerNode('b', '', '自己选档位'), pickerNode('small', '', '按平台、档位或积分搜索，最多可选 4 档。'));
+    const arrow = pickerNode('i', 'workspace-arrow');
+    arrow.setAttribute('aria-hidden', 'true');
+    manual.append(copy, arrow);
+    pickerShortcuts.append(manual);
   }
 
   function bindWorkspacePicker() {
@@ -154,11 +266,23 @@
       const filter = event.target.closest('[data-workspace-platform]');
       if (!filter) return;
       pickerPlatform = filter.dataset.workspacePlatform;
+      platformLabel.textContent = pickerPlatform ? nameOf(pickerPlatform) : '全部平台';
       pickerExpanded = false;
       for (const button of pickerPlatforms.querySelectorAll('button')) {
         button.setAttribute('aria-pressed', String(button === filter));
       }
       drawPickerPlans();
+      platformFilter.open = false;
+      platformFilter.querySelector('summary').focus({preventScroll:true});
+    });
+    platformFilter.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !platformFilter.open) return;
+      event.preventDefault();
+      platformFilter.open = false;
+      platformFilter.querySelector('summary').focus({preventScroll:true});
+    });
+    document.addEventListener('pointerdown', event => {
+      if (platformFilter.open && !platformFilter.contains(event.target)) platformFilter.open = false;
     });
     pickerGrid.addEventListener('click', event => {
       const card = event.target.closest('[data-workspace-plan]');
@@ -179,12 +303,22 @@
       drawPickerPlans();
       pickerSearch.focus();
     });
-    document.querySelector('.workspace-edit').addEventListener('click', event => {
-      event.preventDefault();
+    workspaceEdit.addEventListener('click', () => {
+      if (workspaceEditing) {
+        showWorkspaceResult();
+        return;
+      }
+      workspaceEditing = true;
+      syncWorkspaceView(true);
+      workspacePicker.scrollIntoView({block:'start'});
       pickerSearch.focus({preventScroll:true});
-      document.getElementById('workspace-picker').scrollIntoView({block:'start'});
     });
+    resultViews.addEventListener('change', filterResultMetrics);
     pickerShortcuts.addEventListener('click', event => {
+      if (event.target.closest('[data-workspace-manual]')) {
+        pickerSearch.focus();
+        return;
+      }
       const shortcut = event.target.closest('[data-workspace-pair]');
       if (!shortcut || picked.size) return;
       for (const id of shortcut.dataset.workspacePair.split(',')) picked.add(Number(id));

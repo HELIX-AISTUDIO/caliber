@@ -192,15 +192,20 @@ def promotions_view(data, platforms, canvas, plogo, cash, source_link, table, pe
 <main class="compare-page campaign-page" data-skip-intro>
   <header class="compare-heading">
     <div><h1>限时活动</h1>
-      <p>比较优惠实付、每分钟成本和月产能。活动截止时间均为北京时间。</p></div>
+      <p>比较活动实付、每分钟成本和月产能。截止时间为北京时间。</p>
+      <p class="compare-snapshot">核对于 <time datetime="{checked}">{checked}</time></p></div>
     <nav class="compare-jump-links" aria-label="活动页导航">
-      <a href="cost.html">会员报价</a><a href="#campaign-history">活动归档</a>
+      <a href="cost.html#membership-prices">查看常规会员报价</a>
     </nav>
   </header>
-  <section aria-labelledby="campaign-live-title">
+  <nav class="campaign-status-nav" aria-label="按活动状态跳转">
+    <a href="#campaign-current">当前活动 <span data-campaign-count="active"></span></a>
+    <a href="#campaign-unconfirmed" data-campaign-unconfirmed hidden>截止待确认 <span data-campaign-count="unconfirmed"></span></a>
+    <a href="#campaign-history">活动归档</a>
+  </nav>
+  <section id="campaign-current" aria-labelledby="campaign-live-title">
     <div class="campaign-section-head">
       <h2 id="campaign-live-title">已核对的活动</h2>
-      <small>核对于 <time datetime="{checked}">{checked}</time></small>
     </div>
     <div id="campaign-live" class="campaign-grid">{"".join(cards)}</div>
     <p id="campaign-empty" class="campaign-empty" hidden>当前没有仍在公布期限内的活动。历次报价可在下方查阅。</p>

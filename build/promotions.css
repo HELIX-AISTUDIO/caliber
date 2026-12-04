@@ -4,6 +4,10 @@
 .campaign-page > section + section { margin-top: clamp(30px, 5vw, 66px); }
 .campaign-page :is(section, article, details)[id] { scroll-margin-top: 96px; }
 .campaign-page [hidden] { display: none !important; }
+.campaign-status-nav { display: flex; flex-wrap: wrap; gap: 4px; width: fit-content; max-width: 100%; margin-bottom: 22px; padding: 4px; border-radius: var(--card-radius); background: var(--toolbar-bg); }
+.campaign-status-nav a { display: inline-flex; align-items: center; min-height: 40px; gap: 8px; padding: 5px 12px; border-radius: 999px; font-size: var(--type-label); font-weight: 630; text-decoration: none; }
+.campaign-status-nav a:hover, .campaign-status-nav a:focus-visible { background: var(--studio-panel); }
+.campaign-status-nav span:not(:empty) { min-width: 22px; padding: 1px 5px; border-radius: 999px; background: var(--studio-panel); color: var(--studio-muted); font-size: .75rem; text-align: center; font-variant-numeric: tabular-nums; }
 
 .campaign-section-head {
   display: flex;

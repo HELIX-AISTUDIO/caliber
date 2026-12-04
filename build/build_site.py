@@ -438,6 +438,7 @@ CHART_METRICS = [
 ]
 METRIC_LBL = {m[0]: m[1] for m in CHART_METRICS}
 METRIC_UNIT = {m[0]: m[3] for m in CHART_METRICS}
+CYCLE_COLUMNS = ("pay", "cap", "sec", "cost")
 
 def chart_rows(metric, period):
     """按某指标 + 某周期生成排名条。长度＝「离最优值的接近程度」而非数值比例。
@@ -446,7 +447,6 @@ def chart_rows(metric, period):
       否则首屏（服务端渲染）与切换指标后（JS 重绘）的条长会不同。
     """
     fn = next(m[2] for m in CHART_METRICS if m[0] == metric)
-    fmt = next(m[5] for m in CHART_METRICS if m[0] == metric)
     lower_better = not next(m[4] for m in CHART_METRICS if m[0] == metric)
     cand = [(fn(r, period), r) for r in ROWS if period in r["byP"]]
     if not cand:
@@ -463,16 +463,25 @@ def chart_rows(metric, period):
             rel = 1.0
         t = math.sqrt((rel - 1.0) / rel_span) if rel_span else 0.0
         w = (1 - t) * 100
-        lbl = f'<s>{r["label"]}</s>' if r.get("label") else ""
+        lbl = f'<small>{escape(r["label"])}</small>' if r.get("label") else ""
+        metrics = ""
+        for key in CYCLE_COLUMNS:
+            _, title, value, _, _, format_value = next(m for m in CHART_METRICS if m[0] == key)
+            val = format_value(value(r, period)).removesuffix("/分钟")
+            bar = (f'<span class="cbar" aria-hidden="true"><i style="width:{w:.1f}%"></i></span>'
+                   if key == metric else "")
+            metrics += (f'<td data-cycle-metric="{key}"><span class="cycle-mobile-label">{title}</span>'
+                        f'<span class="cycle-number">{val}</span>{bar}</td>')
+        platform_name = escape(DISPLAY_NAMES.get(r["plat"], r["plat"]))
+        source = f'cost.html?period={period}&amp;model=0&amp;res=0#{membership_anchor(r["plat"])}'
         out += (
-            f'<div class="crow" data-plat="{r["plat"]}" '
+            f'<tr class="crow" data-plat="{r["plat"]}" '
             f'data-k="{r["plat"]}|{r["tier"]}|{r.get("label","")}">'
-            f'<span class="crk{" top3" if i <= 3 else ""}">{i}</span>'
-            f'{plogo(r["plat"])}'
-            f'<span class="cname">{r["plat"]} {r["tier"]}{lbl}</span>'
-            f'<span class="cbar"><i style="width:{w:.1f}%"></i></span>'
-            f'<span class="cval">{fmt(v)}<s>{rel:.2f}×</s></span>'
-            f'</div>')
+            f'<td class="crk{" top3" if i <= 3 else ""}">{i:02d}</td>'
+            f'<th scope="row" class="cycle-identity"><div>{plogo(r["plat"])}'
+            f'<span><a href="{source}">{platform_name}</a>'
+            f'<span class="cycle-tier">{escape(r["tier"])}{lbl}</span></span></div></th>'
+            f'{metrics}<td class="cycle-ratio"><span class="cycle-mobile-label">相对最优</span>{v / best:.2f}×</td></tr>')
     return out
 
 
@@ -652,8 +661,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.42));
   -webkit-backdrop-filter:blur(34px) saturate(165%);backdrop-filter:blur(34px) saturate(165%);
   border-bottom:1px solid rgba(255,255,255,.11);
-  box-shadow:inset 0 -1px 0 rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.45)}.nav .inner{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}.brand i{width:24px;height:24px;border-radius:8px;background:#D1FE17;flex:0 0 24px;
-  transition:transform .35s cubic-bezier(.22,1,.36,1)}.brand:hover i{transform:rotate(45deg)}.brand .bw{display:flex;flex-direction:column;line-height:1.15}.brand .bw b{font-family:__DISP__;font-size:16px;font-weight:800;color:#fff;letter-spacing:.06em}.brand .bw s{text-decoration:none;font-size:9.5px;font-weight:600;color:#6E747D;letter-spacing:.05em}.menu{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.45)}.nav .inner{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}.brand{display:flex;align-items:center;text-decoration:none;flex:0 0 auto}.menu{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;
   flex:1 1 auto;min-width:0}.menu::-webkit-scrollbar{display:none}.menu a{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;
   color:#9AA0A8;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;flex:0 0 auto;
   transition:color .22s,background .22s}.menu a:hover{color:#fff;background:rgba(255,255,255,.065)}.menu a.active{color:#D1FE17}.nav .spec{margin-left:auto;font-family:__MONO__;font-size:11.5px;font-weight:500;color:#D1FE17;
@@ -891,20 +899,7 @@ input.nvi{width:110px;background:rgba(255,255,255,.06);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kb b .u{font-family:__SANS__;font-size:11px;font-weight:600;font-style:normal;
   color:#8A9098;margin-left:2px;letter-spacing:0}.vnote{font-size:11px;line-height:1.75;color:#6E747C;padding:11px 14px;border-radius:12px;
-  background:rgba(255,255,255,.022);border:1px solid rgba(255,255,255,.06)}.vnote b{color:#9AA0A8}/* ── 动态排名条（三周期全清单页）──
-   条长＝「离该指标最优值的接近程度」，不是原始数值大小 —— 越长越好，无需读数字。
-   颜色同向：越接近最优越亮（lime 热力）。 */
-/* 44 档一次性铺开会把页面拉到十几屏 —— 改为区域内滚动。
-   ⚠ 只在桌面端启用：手机上套一层滚动容器会吃掉手势（已踩过）。 */
-.chart{display:flex;flex-direction:column;gap:5px;
-  max-height:min(66vh,640px);overflow-y:auto;overscroll-behavior:auto;
-  padding-right:6px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
-.chart::-webkit-scrollbar{width:8px}
-.chart::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:8px}
-.chart::-webkit-scrollbar-track{background:rgba(255,255,255,.04);border-radius:8px}
-.crow{display:grid;grid-template-columns:30px 30px minmax(110px,1fr) minmax(90px,1.5fr) 100px;
-  align-items:center;gap:10px;padding:7px 12px;border-radius:11px;
-  background:rgba(255,255,255,.022);border:1px solid rgba(255,255,255,.055)}
+  background:rgba(255,255,255,.022);border:1px solid rgba(255,255,255,.06)}.vnote b{color:#9AA0A8}
 .crow:hover{background:rgba(255,255,255,.05)}
 /* 产能不足：降饱和 + 降透明度，一眼可分辨；鼠标悬停恢复以便查看细节 */
 .pt tbody tr.out,.crow.out{opacity:.38;filter:grayscale(.75)}
@@ -963,14 +958,8 @@ input.nvi{width:110px;background:rgba(255,255,255,.06);
 .pfbi{width:19px;height:19px}
 .plgo{width:19px;height:19px;vertical-align:-2px;margin-right:7px}
 .plc{display:inline-flex}
-.cname{font-size:13px;font-weight:600;color:#E4E7EA;min-width:0;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis}
-.cname s{text-decoration:none;font-size:10.5px;font-weight:400;color:#7A8088;margin-left:6px}
 .cbar{height:9px;border-radius:5px;overflow:hidden}
 .cbar i{display:block;height:100%;border-radius:5px;transition:width .35s cubic-bezier(.22,1,.36,1)}
-.cval{font-family:__MONO__;font-size:13.5px;font-weight:700;color:#EDEFF2;text-align:right;
-  white-space:nowrap}
-.cval s{display:block;text-decoration:none;font-size:10px;font-weight:500;color:#7A8088}
 .combo-note{display:block;margin-top:4px;font-size:10.5px;color:#8A9098}
 .reco{display:flex;flex-direction:column;gap:10px;padding:14px 15px;border-radius:16px;
   background:rgba(209,254,23,.045);border:1px solid rgba(209,254,23,.2)}
@@ -1220,14 +1209,9 @@ details.tiny{margin:12px 0 0;background:transparent;border:0;box-shadow:none}det
   .tabs button.on s{color:rgba(11,11,11,.62)}
   #sgView{display:none}
   /* 排名条窄屏：名称一行，条子通栏第二行 */
-  .crow{grid-template-columns:24px 24px 1fr auto;gap:4px 9px;padding:9px 11px}
   .crk{grid-area:1/1}
   .clogo{grid-area:1/2;width:23px;height:23px}
-  .cname{grid-area:1/3}
-  .cval{grid-area:1/4;font-size:12.5px}
-  .cbar{grid-area:2/1/2/5;height:7px}
   /* 手机端保持「随页面滚动」—— 嵌套滚动容器会吃掉手势 */
-  .chart{max-height:none;overflow:visible;padding-right:0}
   .pplot{height:260px}
   .pp i{width:15px;height:15px}
   .pf{max-width:none}
@@ -2133,21 +2117,36 @@ var PAXES = {cost: ['cap', 'cost'], cap: ['cap', 'cost'],
    两处默认值不一致会让用户在两页看到不同的初始排名。 */
 var CT = {m: 'cost', k: DEFK, o: 'best'};
 var CP = {};
+var cycleKeyword = '';
+var cycleKeys = ['pay', 'cap', 'sec', 'cost'];
+
+function cycleMatches(plan){
+  return CP[plan.p] !== false && (plan.n + ' ' + plan.t + ' ' + (plan.l || ''))
+    .normalize('NFKC').toLowerCase().includes(cycleKeyword);
+}
 
 function renderChart(){
   var box = document.getElementById('chart');
   if(!box) return;
   box.dataset.barMetric = CT.m === 'cap' ? 'capacity' : CT.m;
-  var metricColumn = document.getElementById('cycMetricColumn');
-  if(metricColumn) metricColumn.textContent = CM[CT.m].lb;
-  var idx = MI[CT.m], low = CM[CT.m].low, fmt = CM[CT.m].f;
+  document.querySelectorAll('#cycle-matrix [data-cycle-sort]').forEach(function(button){
+    var key = button.dataset.cycleSort, heading = button.closest('th');
+    button.textContent = CM[key].lb;
+    if(key === CT.m) heading.setAttribute('aria-sort', (CT.o === 'best') !== CM[key].low ? 'descending' : 'ascending');
+    else heading.removeAttribute('aria-sort');
+  });
+  var idx = MI[CT.m], low = CM[CT.m].low;
   var rows = [];
   for(var i = 0; i < CDATA.length; i++){
     var d = CDATA[i], v = d.v[CT.k];
-    if(v == null || CP[d.p] === false) continue;
+    if(v == null || !cycleMatches(d)) continue;
     rows.push({d: d, v: v[idx]});
   }
-  if(!rows.length){ box.innerHTML = '<div class="sub">该周期下没有可比较的档位</div>'; return; }
+  document.getElementById('cycChip').textContent = rows.length + ' 档';
+  if(!rows.length){
+    box.innerHTML = '<tr class="cycle-empty"><td colspan="7">没有匹配档位。请换个关键词，或在筛选中选择更多平台。</td></tr>';
+    return;
+  }
   var vals = rows.map(function(x){ return x.v; });
   var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
   var best = low ? lo : hi;
@@ -2171,19 +2170,22 @@ function renderChart(){
     var t = Math.sqrt((rel - 1) / relSpan);         /* 0＝最优，1＝最差（平方根刻度） */
     var w = (1 - t) * 100;
     var rk9 = d.p + '|' + d.t + '|' + (d.l || '');
-    h += '<div class="crow" data-plat="' + d.p + '" data-k="' + rk9 + '">'
-      +  '<span class="crk' + (rows[j].rk <= 3 ? ' top3' : '') + '">' + rows[j].rk + '</span>'
-      +  mkI('clogo', d)
-      +  '<span class="cname">' + d.p + ' ' + d.t + (d.l ? '<s>' + d.l + '</s>' : '') + '</span>'
-      +  '<span class="cbar"><i style="width:' + w.toFixed(1) + '%"></i></span>'
-      /* 倍率一律写成「相对最优值的比」：成本 5.51× 读作「贵 5.51 倍」，
-         产能 0.01× 读作「只有最优的 1%」—— 两个方向都能正确读。 */
-      +  '<span class="cval">' + fmt(v) + '<s>'
-      /* 右侧倍率统一写成「本行数值 ÷ 最优数值」：
-         成本 5.51× 读作「贵 5.51 倍」；产能 0.01× 读作「只有最优的 1%」——
-         两个方向都能正确读，不会出现「95×」这种反直觉的数。 */
-      +  (v / best).toFixed(2) + '\u00d7</s></span>'
-      +  '</div>';
+    var source = 'cost.html?period=' + CT.k + '&amp;model=0&amp;res=0#' + d.a;
+    h += '<tr class="crow" data-plat="' + d.p + '" data-k="' + rk9 + '">'
+      +  '<td class="crk' + (rows[j].rk <= 3 ? ' top3' : '') + '">' + String(rows[j].rk).padStart(2,'0') + '</td>'
+      +  '<th scope="row" class="cycle-identity"><div>' + mkI('clogo', d)
+      +  '<span><a href="' + source + '">' + d.n + '</a><span class="cycle-tier">' + d.t
+      +  (d.l ? '<small>' + d.l + '</small>' : '') + '</span></span></div></th>';
+    for (var key of cycleKeys) {
+      var metricValue = d.v[CT.k][MI[key]];
+      var number = CM[key].f(metricValue);
+      if(key === 'cap') number = number.split(' · ')[0];
+      if(key === 'cost') number = number.replace('/分钟', '');
+      h += '<td data-cycle-metric="' + key + '"><span class="cycle-mobile-label">' + CM[key].lb
+        + '</span><span class="cycle-number">' + number + '</span>'
+        + (key === CT.m ? '<span class="cbar" aria-hidden="true"><i style="width:' + w.toFixed(1) + '%"></i></span>' : '') + '</td>';
+    }
+    h += '<td class="cycle-ratio"><span class="cycle-mobile-label">相对最优</span>' + (v / best).toFixed(2) + '\u00d7</td></tr>';
   }
   box.innerHTML = h;
 }
@@ -2204,7 +2206,7 @@ function renderPareto(){
   var pts = [];
   for(var i = 0; i < CDATA.length; i++){
     var d = CDATA[i], v = d.v[CT.k];
-    if(v == null || CP[d.p] === false) continue;
+    if(v == null || !cycleMatches(d)) continue;
     pts.push({d: d, x: v[ix], y: v[iy], vm: v[MI[CT.m]],
               key: d.p + '|' + d.t + '|' + (d.l || '')});
   }
@@ -2289,11 +2291,6 @@ function cycSync(){
   CM.cap.lb = capLab(CT.k);      /* 换周期后指标名跟着变 */
   var e2 = document.getElementById('cycNow');
   if(e2) e2.textContent = CM[CT.m].lb + ' \u00b7 ' + PERLB[CT.k] + ' \u00b7 ' + (CT.o === 'best' ? '最优在前' : '最差在前');
-  var e3 = document.getElementById('cycChip');
-  /* ⚠ 曾写死 (k==='y'?44:k==='q'?39:44) —— 那是【加 Seko 之前】的档位数，
-     数据一更新就再也对不上（实际是年付 47 / 季付 39 / 月付 47）。
-     改为直接取各周期的真实档位数 PT_N。 */
-  if(e3) e3.textContent = (PT_N[CT.k] || 0) + ' \u6863';
   var e4 = document.getElementById('cycTitle');
   if(e4) e4.textContent = METAM[CT.m][0] + '排名';
   var e5 = document.getElementById('cycSub');
@@ -2518,6 +2515,19 @@ document.addEventListener('DOMContentLoaded', function(){
   cycBind('#metricSeg', 'm', 'm');
   cycBind('#cycSeg', 'k', 'k');
   cycBind('#ordSeg', 'o', 'o');
+  var cycleSearch = document.getElementById('cycle-search');
+  if(cycleSearch) cycleSearch.addEventListener('input', function(){
+    cycleKeyword = cycleSearch.value.trim().normalize('NFKC').toLowerCase();
+    renderChart(); renderPareto(); linkHover();
+  });
+  document.querySelectorAll('#cycle-matrix [data-cycle-sort]').forEach(function(button){
+    button.addEventListener('click', function(){
+      var next = button.dataset.cycleSort;
+      CT.o = next === CT.m && CT.o === 'best' ? 'worst' : 'best';
+      CT.m = next;
+      cycSync(); renderChart(); renderPareto(); linkHover();
+    });
+  });
   Array.prototype.forEach.call(document.querySelectorAll('#cycPlat .pfb'), function(b){
     b.addEventListener('click', function(){ CP[b.dataset.p] = b.classList.toggle('on'); cycSync(); renderChart(); renderPareto(); linkHover(); });
   });
@@ -2585,8 +2595,10 @@ def nav(active):
                f'<div class="nav-submenu">{items["glossary"]}{items["prompts"]}</div></details>')
     mobile = "".join(items.values())
     return (f'<header class="nav"><div class="inner">'
-            f'<a class="brand" href="index.html"><i></i>'
-            f'<span class="bw"><b>{BRAND}</b><s>{STUDIO}</s></span></a>'
+            f'<a class="brand" href="index.html">'
+            f'<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">'
+            f'<path fill="currentColor" d="M7 18.5 11 16v8H7zm7-4.5 4-2.5V24h-4zm7-4.5L25 7v17h-4z"/></svg>'
+            f'<span class="bw"><b>{BRAND}</b><span class="brand-studio">{STUDIO}</span></span></a>'
             f'<nav class="menu" aria-label="主导航">{desktop}</nav>'
             f'<span class="spec">{SPEC}</span>'
             f'<button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换到深色模式" hidden>'
@@ -3254,6 +3266,14 @@ THEME_SCRIPT = """
 
 
 def page(title, desc, nav_html, body, cost_js=False, canon=None, extra_css="", extra_js="", self_imgs=False):
+    main_tag = re.search(r"<main\b[^>]*>", body)
+    skip_link = ""
+    if main_tag:
+        target = re.search(r'\bid="([^"]+)"', main_tag[0])
+        main_id = target[1] if target else "main-content"
+        attributes = ' tabindex="-1"' if target else f' id="{main_id}" tabindex="-1"'
+        body = body[:main_tag.end() - 1] + attributes + body[main_tag.end() - 1:]
+        skip_link = f'<a class="site-skip" href="#{main_id}">跳到主要内容</a>'
     js = JS.replace("__COST__", COST_JS) if cost_js else JS.replace("__COST__", "")
     js = js.replace("__GLOS__", GLOS_JSON).replace("__DEFK__", _DEFAULT_K).replace("__SECCLIP__", str(SEC_PER_CLIP))
     if cost_js:
@@ -3266,6 +3286,7 @@ def page(title, desc, nav_html, body, cost_js=False, canon=None, extra_css="", e
         js = js.replace("__PTN__", json.dumps(MAIN_N, ensure_ascii=False))
         js = js.replace("__CDATA__", json.dumps(
             [{"p": r["plat"], "t": r["tier"], "l": r["label"], "c": r["color"],
+              "n": DISPLAY_NAMES.get(r["plat"], r["plat"]), "a": membership_anchor(r["plat"]),
               "lg": PLAT_LG[r["plat"]], "mk": PLAT_MONO.get(r["plat"], ""),
               "rk": {k: r["byP"][k]["rank"] for k in r["byP"]},
               "v": {k: ([round(r["byP"][k]["perVideo"], 4), round(r["byP"][k]["cap"], 4),
@@ -3330,6 +3351,7 @@ def page(title, desc, nav_html, body, cost_js=False, canon=None, extra_css="", e
 <style>{sub_css(CSS)}{extra_css}{PLATFORM_MARK_CSS}{TYPE_FONT_CSS}</style></head><body>
 
 {promo()}
+{skip_link}
 {nav_html}
 {body}
 
@@ -3466,12 +3488,12 @@ cycles_body = f"""
 <main class="cycle-report" data-skip-intro>
   <header class="compare-heading">
     <div>
-    <p class="compare-snapshot">数据快照 <time datetime="{UPDATED}">{UPDATED}</time></p>
     <h1>会员周期排名</h1>
     <p>{SPEC}</p>
+    <p class="compare-snapshot">数据快照 <time datetime="{UPDATED}">{UPDATED}</time></p>
     </div>
     <nav class="compare-jump-links" aria-label="详细排名目录">
-      <a href="index.html">规格成本榜</a><a href="cost.html#compare-records-title">数据来源</a>
+      <a href="index.html#benchmark-board">规格成本榜</a><a href="cost.html#compare-records-title">数据来源</a>
     </nav>
   </header>
   <div class="cycle-periods" id="cycSeg" role="group" aria-label="会员周期">
@@ -3489,6 +3511,9 @@ cycles_body = f"""
           <button type="button" data-m="pay" aria-pressed="false">该周期实付</button>
         </div>
       </div>
+      <label class="compare-search cycle-search">
+        <input id="cycle-search" type="search" placeholder="搜索平台或档位" aria-label="搜索平台或档位" autocomplete="off">
+      </label>
       <details class="rank-filters" id="rank-filters">
         <summary aria-controls="rank-filter-panel"><span class="compare-filter-mark" aria-hidden="true"></span>筛选</summary>
         <div id="rank-filter-panel" class="filter-popover" role="region" aria-labelledby="rank-filter-title">
@@ -3518,16 +3543,21 @@ cycles_body = f"""
           </div>
         </div>
       </details>
+      <a href="glossary.html#xiangDuiZuiYou" class="cycle-method">怎么看排名</a>
     </div>
     <header class="cycle-board-head">
       <div><h2 id="cycTitle">每分钟成本排名</h2><p class="vsub" id="cycSub">用满订阅积分时的平均每分钟成本。</p></div>
-      <span id="cycChip">{len(ROWS)} 档</span>
+      <span id="cycChip" role="status">{MAIN_N[_DEFAULT_K]} 档</span>
       <span id="cycNow">每分钟成本 · 月付 · 最优在前</span>
     </header>
-  <div class="cycle-columns">
-    <span>平台与档位</span><span>相对表现 · 越长越好</span><span id="cycMetricColumn">每分钟成本</span>
-  </div>
-  <div class="chart" id="chart">{chart_rows("cost", _DEFAULT_K)}</div>
+    <table class="cycle-matrix" id="cycle-matrix" aria-label="会员周期排名">
+      <thead><tr>
+        <th scope="col">排名</th><th scope="col">平台与档位</th>
+        {"".join(f'<th scope="col"><button type="button" data-cycle-sort="{key}">{METRIC_LBL[key]}</button></th>' for key in CYCLE_COLUMNS)}
+        <th scope="col">相对最优</th>
+      </tr></thead>
+      <tbody id="chart" data-bar-metric="cost">{chart_rows("cost", _DEFAULT_K)}</tbody>
+    </table>
   </div>
   {pareto_block("y")}
   <p class="cycle-source-note">{BASELINE_NOTE}</p>
@@ -3662,11 +3692,12 @@ RECORD_CONTENT = "\n".join(content.strip() for _, _, content in RECORD_PANELS if
 cost_body = f"""
 <main id="cost" class="compare-records records-page" data-skip-intro>
   <header class="compare-heading records-heading">
-    <div><p class="compare-snapshot">数据快照 <time datetime="{UPDATED}">{UPDATED}</time></p>
+    <div>
     <h1 id="compare-records-title">会员报价与来源</h1>
-    <p>按预算看能生成多少条，再核对会员报价与画布扣分。</p></div>
+    <p>按预算看可生成时长，再核对会员价格、积分和画布扣分。</p>
+    <p class="compare-snapshot">数据快照 <time datetime="{UPDATED}">{UPDATED}</time></p></div>
     <nav class="compare-jump-links" aria-label="价格页导航">
-      <a href="promotions.html">限时活动</a><a href="#record-sections">原始报价与来源</a>
+      <a href="#record-sections">原始报价与来源</a><a href="#member-picker" class="records-primary">按预算选档位</a>
     </nav>
   </header>
 {MEMBERSHIP_VIEW}
@@ -3915,36 +3946,66 @@ GLOS_INDEX = "".join(f'<a href="#{x["k"]}">{x["t"]}</a>' for x in GLOSSARY["term
 GLOS_JS = r"""
 (function(){
   const search = document.getElementById('glossary-search');
+  const clear = document.getElementById('glossary-clear');
   const count = document.getElementById('glossary-count');
   const empty = document.getElementById('glossary-empty');
+  const shortcuts = document.getElementById('glossary-shortcuts');
   const terms = [...document.querySelectorAll('.gterm')];
   const index = document.querySelectorAll('.glossary-index a');
-  search.addEventListener('input', () => {
-    const keyword = search.value.trim().toLowerCase();
+  function filterTerms() {
+    const words = search.value.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);
     let matches = 0;
     terms.forEach((term, i) => {
-      const match = term.textContent.toLowerCase().includes(keyword);
+      const text = term.textContent.normalize('NFKC').toLowerCase();
+      const match = words.every(word => text.includes(word));
       term.hidden = index[i].hidden = !match;
       if (match) matches++;
     });
     count.textContent = matches + ' 个术语';
     empty.hidden = matches > 0;
+    clear.hidden = !search.value;
+    shortcuts.hidden = Boolean(words.length);
+  }
+  search.addEventListener('input', filterTerms);
+  clear.addEventListener('click', () => {
+    search.value = '';
+    filterTerms();
+    search.focus();
   });
+  function markTerm() {
+    index.forEach(link => {
+      if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('hashchange', markTerm);
+  markTerm();
 })();
 """
 
 glossary_body = f"""
 <main class="compare-page glossary-page" data-skip-intro>
-  <header class="compare-heading"><div><h1>术语表</h1><p>{GLOSSARY["intro"]}</p></div></header>
+  <header class="compare-heading">
+    <div><h1>计算口径与术语</h1><p>查看视频规格、积分换算、每分钟成本和月产能的定义。</p></div>
+    <nav class="compare-jump-links" aria-label="口径相关页面">
+      <a href="index.html#benchmark-board">查看成本榜</a><a href="cost.html#pricing-sources">核对数据来源</a>
+    </nav>
+  </header>
+  <nav id="glossary-shortcuts" class="resource-shortcuts" aria-label="常查口径">
+    <a href="#danTiaoJiFen"><span><strong>用什么规格测</strong><small>分辨率、任务时长和单次扣分</small></span><i class="workspace-arrow" aria-hidden="true"></i></a>
+    <a href="#yuanFenZhong"><span><strong>每分钟多少钱</strong><small>从一条视频的价格换算到每分钟</small></span><i class="workspace-arrow" aria-hidden="true"></i></a>
+    <a href="#yueChanNeng"><span><strong>一个月能做多少</strong><small>从会员积分算可完成的任务数</small></span><i class="workspace-arrow" aria-hidden="true"></i></a>
+  </nav>
   <div class="glossary-tools">
-    <label class="compare-search"><input type="search" id="glossary-search" placeholder="搜索术语" aria-label="搜索术语"></label>
+    <label class="compare-search"><input type="search" id="glossary-search" placeholder="搜索术语或解释" aria-label="搜索术语或解释"></label>
+    <button type="button" id="glossary-clear" hidden>清除搜索</button>
     <span id="glossary-count" role="status">{len(GLOSSARY["terms"])} 个术语</span>
   </div>
   <div class="glossary-layout">
     <nav class="glossary-index" aria-label="术语目录">
       <strong>术语目录</strong>{GLOS_INDEX}
     </nav>
-    <div class="glist">{GLOS_ROW}<p id="glossary-empty" hidden>未找到相关术语。</p></div>
+    <div class="glist">{GLOS_ROW}<p id="glossary-empty" hidden>未找到相关术语，请换个关键词。</p></div>
   </div>
 </main>
 {foot()}
@@ -3973,40 +4034,54 @@ NOTFOUND_BODY = f"""
 # 5b. 提示词库（Cinematique）
 # ═══════════════════════════════════════════════════════════════════
 CINE_CSS = r"""
-.libbar{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) auto;gap:8px 14px;
-  align-items:end;padding:0 0 14px;border-bottom:1px solid var(--studio-line)}
+.libbar{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;
+  align-items:center;padding:7px;border-radius:var(--card-radius);background:var(--toolbar-bg)}
 .libbar label{display:grid;gap:4px;min-width:0;font-size:13px;font-weight:700}
-.libbar input{width:100%;min-height:44px;padding:8px 11px;border:1px solid var(--studio-rule);border-radius:8px;
-  background:var(--studio-control);color:var(--studio-text);font:inherit;font-weight:500}
+.libbar input{width:100%;min-height:44px;padding:8px 13px;border:1px solid transparent;border-radius:999px;
+  background:var(--studio-panel);color:var(--studio-text);font:inherit;font-weight:500}
+.libbar .compare-search{position:relative;display:block;min-width:0}
+.libbar .compare-search input{padding-inline-start:37px}
 .libbar input::placeholder{color:var(--studio-muted);opacity:1}
 .libactions{display:flex;gap:6px;flex-wrap:wrap}
-.libbar .lib-note{grid-column:1/-1;margin:0;color:var(--studio-muted);font-size:12px}
-.libcnt{display:block;margin-bottom:9px;color:var(--studio-muted);font-size:13px;font-variant-numeric:tabular-nums}
-.libbtn,.pcbtn{min-height:40px;background:var(--studio-panel);border:1px solid var(--studio-rule);color:var(--studio-text);
-  border-radius:8px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
-.libactions .libbtn{min-height:44px;white-space:nowrap}
+.libbar .lib-note{margin:6px 0 0;color:var(--studio-muted);font-size:var(--type-caption)}
+.lib-subject{position:static;margin:0;border:0;border-radius:999px}
+.lib-subject summary{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:5px 12px;
+  border-radius:999px;font-size:var(--type-caption);white-space:nowrap;cursor:pointer}
+.lib-subject summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.lib-subject[open] summary::after{transform:translateY(1px) rotate(225deg)}
+.lib-subject-content{position:absolute;z-index:5;top:calc(100% + 7px);right:0;width:min(100%,420px);padding:14px;
+  border:1px solid var(--studio-line);border-radius:var(--card-radius);background:var(--studio-panel);box-shadow:0 6px 18px var(--studio-shadow)}
+.lib-subject-content input{background:var(--studio-control)}
+.lib-results-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin-bottom:13px}
+.lib-results-head h2{margin:0;font-size:var(--type-section);line-height:1.2;font-weight:var(--weight-section)}
+.libcnt{display:block;color:var(--studio-muted);font-size:13px;font-variant-numeric:tabular-nums}
+.lib-copy-status{margin:0 0 10px;font-size:var(--type-caption)}
+.lib-copy-status:empty{display:none}
+.libbtn,.pcbtn{min-height:40px;background:var(--studio-control);border:1px solid transparent;color:var(--studio-text);
+  border-radius:999px;padding:6px 11px;font:inherit;font-size:var(--type-caption);font-weight:670;cursor:pointer}
+.libactions .libbtn,.lib-subject summary{min-height:44px;white-space:nowrap;background:var(--studio-panel)}
 .libbtn:hover,.pcbtn:hover{background:var(--studio-control);border-color:var(--studio-accent)}
 .libbtn.on,.pcbtn.fv.on{background:var(--studio-select);color:var(--studio-accent);border-color:var(--studio-rule)}
 .library-layout{display:grid;grid-template-columns:184px minmax(0,1fr);gap:25px;margin-top:19px;align-items:start}
-.library-index{position:sticky;top:calc(var(--navh) + 12px);min-width:0}
+.library-index{position:sticky;top:calc(var(--navh) + 12px);min-width:0;padding:12px 7px;border-radius:var(--card-radius);background:var(--toolbar-bg)}
 .library-index strong{display:block;margin:0 0 8px 9px;font-size:14px}
 .libcategories{display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - var(--navh) - 52px);overflow:auto;scrollbar-width:thin}
 .libcat{display:flex;flex:none;align-items:center;gap:6px;min-height:34px;
   background:transparent;border:0;color:var(--studio-muted);font:inherit;font-size:13px;
   justify-content:space-between;padding:5px 9px;border-radius:7px;cursor:pointer;text-align:left}
-.libcat:hover{background:var(--studio-control);color:var(--studio-text)}
+.libcat:hover{background:var(--studio-panel);color:var(--studio-text)}
 .libcat.on{background:var(--studio-ink);color:var(--studio-bg);font-weight:700}
 .libcat .n{color:inherit;font-size:12px;font-variant-numeric:tabular-nums;flex:none}
 .libmain{min-width:0}
-.libcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:24px 17px}
-.pcard{display:flex;flex-direction:column;gap:7px;min-width:0;padding-bottom:12px;border-bottom:1px solid var(--studio-line)}
-.pcimg{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:10px;background:var(--studio-control)}
-.pcard:has(.pcimg) .pctitle{margin-top:4px}
+.libcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:16px 14px}
+.pcard{display:flex;flex-direction:column;min-width:0;border:1px solid var(--studio-line);border-radius:var(--card-radius);background:var(--studio-panel)}
+.pcbody{display:flex;flex:1;flex-direction:column;min-width:0;gap:6px;padding:14px}
+.pcimg{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:var(--card-radius) var(--card-radius) 0 0;background:var(--studio-control)}
 .pctitle{margin:0;color:var(--studio-text);font-size:17px;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
 .pccat{font-size:12px;color:var(--studio-muted)}
 .pcdesc{font-size:14px;line-height:1.6;color:var(--studio-text)}
 .pcprompt{margin:3px 0 0;border-width:1px 0 0 !important;border-radius:0}
-.pcprompt summary{padding:6px 0;min-height:30px;color:var(--studio-muted);font-size:12px}
+.pcprompt summary{padding:7px 0;min-height:40px;color:var(--studio-text);font-size:var(--type-caption)}
 .pcprompt summary::after{content:"";height:6px;width:6px;margin-right:3px;border:solid currentColor;
   border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 .pcprompt[open] summary::after{transform:rotate(225deg)}
@@ -4022,15 +4097,15 @@ CINE_CSS = r"""
 .libsrc{margin-top:28px;padding-top:15px;border-top:1px solid var(--studio-line);
   color:var(--studio-muted);font-size:13px;line-height:1.8;overflow-wrap:anywhere}
 @media(max-width:780px){
-  .libbar{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .libactions{grid-column:1/-1}
   .library-layout{grid-template-columns:minmax(0,1fr);gap:11px}
-  .library-index{position:static}
+  .library-index{position:static;padding:7px}
   .libcategories{flex-direction:row;max-height:none;overflow-x:auto;padding:5px;background:var(--studio-control);border-radius:9px}
   .libcat{min-height:36px}
 }
 @media(max-width:460px){
-  .libbar{grid-template-columns:minmax(0,1fr);padding-bottom:10px}
+  .libbar{grid-template-columns:minmax(0,1fr)}
+  .libactions{gap:4px}
+  .libactions .libbtn,.lib-subject summary{padding-inline:8px}
 }
 """
 
@@ -4112,7 +4187,10 @@ CINE_JS = r"""
   function render(reset){
     if (reset) shown = STEP;
     cur = match();
-    cntEl.textContent = cur.length + ' / ' + ALL.length + ' 条目';
+    var n = Math.min(shown, cur.length);
+    cntEl.textContent = '显示 ' + n.toLocaleString('zh-CN') + ' / ' + cur.length.toLocaleString('zh-CN') + ' 条';
+    $('lib-results-title').textContent = state.favOnly ? (state.cat || '全部技法') + ' · 收藏'
+      : state.cat || '全部技法';
     favBtn.classList.toggle('on', state.favOnly);
     favBtn.setAttribute('aria-pressed', String(state.favOnly));
     sideEl.querySelectorAll('.libcat').forEach(function(button){
@@ -4120,22 +4198,21 @@ CINE_JS = r"""
       button.classList.toggle('on', active);
       button.setAttribute('aria-pressed', String(active));
     });
-    var n = Math.min(shown, cur.length);
     var h = '';
     for (var i=0;i<n;i++){
       var r = cur[i];
       h += '<article class="pcard" data-id="' + esc(r.i) + '">'
          + (r.im ? '<img class="pcimg" src="' + esc(r.im) + '" alt="' + esc(r.t) + '" loading="lazy" decoding="async" onerror="this.remove()">' : '')
-         + '<h2 class="pctitle">' + esc(r.t) + '</h2>'
+         + '<div class="pcbody"><h3 class="pctitle">' + esc(r.t) + '</h3>'
          + '<div class="pccat">' + esc(r.c) + '</div>'
          + '<div class="pcdesc">' + esc(r.d) + '</div>'
-         + '<details class="pcprompt"><summary>查看提示词</summary><div class="pcp">' + hl(r.p) + '</div></details>'
+         + '<details class="pcprompt"><summary>查看提示词</summary><div class="pcp">' + hl(applyPrompt(r.p)) + '</div></details>'
          + '<div class="pcact">'
          + '<button type="button" class="pcbtn pri" data-a="copy">复制提示词</button>'
          + '<button type="button" class="pcbtn" data-a="core">复制核心</button>'
          + '<button type="button" class="pcbtn fv' + (fav[r.i] ? ' on' : '') + '" data-a="fav" aria-pressed="' + Boolean(fav[r.i]) + '">'
          + (fav[r.i] ? '已收藏' : '收藏') + '</button>'
-         + '</div></article>';
+         + '</div></div></article>';
     }
     cardsEl.innerHTML = h || '<div class="libempty">没有匹配的条目，换个词或清空筛选。</div>';
     moreEl.style.display = cur.length > n ? 'flex' : 'none';
@@ -4177,19 +4254,27 @@ CINE_JS = r"""
       btn.textContent = msg;
       setTimeout(function(){ btn.textContent = old; }, 1100);
     };
+    var tryFallback = function(){
+      if (fallback(text)) done();
+      else $('lib-copy-status').textContent = '复制失败。可展开提示词并手动复制。';
+    };
+    $('lib-copy-status').textContent = '';
     if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done, function(){ fallback(text); done(); });
+      navigator.clipboard.writeText(text).then(done, tryFallback);
       return;
     }
-    fallback(text); done();
+    tryFallback();
   }
   function fallback(text){
+    var focused = document.activeElement, copied = false;
     var ta = document.createElement('textarea');
     ta.value = text; ta.setAttribute('readonly','');
     ta.style.position = 'fixed'; ta.style.left = '-9999px';
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); } catch(e){}
+    try { copied = document.execCommand('copy'); } catch(e){}
     document.body.removeChild(ta);
+    if (focused) focused.focus({preventScroll:true});
+    return copied;
   }
 
   var timer = null;
@@ -4198,7 +4283,23 @@ CINE_JS = r"""
     var v = this.value;
     timer = setTimeout(function(){ state.q = v.trim(); render(true); }, 140);
   });
-  sEl.addEventListener('input', function(){ state.sub = this.value.trim(); });
+  sEl.addEventListener('input', function(){
+    state.sub = this.value.trim();
+    $('lib-subject-label').textContent = state.sub ? '已设置主体' : '替换模板主体';
+    cardsEl.querySelectorAll('.pcp').forEach(function(preview, i){
+      preview.innerHTML = hl(applyPrompt(cur[i].p));
+    });
+  });
+  var subjectPicker = sEl.closest('details');
+  subjectPicker.addEventListener('keydown', function(event){
+    if (event.key !== 'Escape' || !subjectPicker.open) return;
+    event.preventDefault();
+    subjectPicker.open = false;
+    subjectPicker.querySelector('summary').focus({preventScroll:true});
+  });
+  document.addEventListener('pointerdown', function(event){
+    if (subjectPicker.open && !subjectPicker.contains(event.target)) subjectPicker.open = false;
+  });
   favBtn.addEventListener('click', function(){
     state.favOnly = !state.favOnly;
     render(true);
@@ -4250,25 +4351,32 @@ cine_body = f"""
   <header class="compare-heading"><div><h1>电影技法与提示词库</h1>
     <p>{CINE_N:,} 条可复制的提示词，覆盖摄影机运动、灯光、构图、剪辑和镜头等 {CINE_CATS} 类技法。</p>
   </div></header>
-  <div class="libbar">
-    <label>搜索提示词<input type="search" id="libQ" placeholder="例如 逆光、close-up"></label>
-    <label>替换主体（可选）<input type="text" id="libS" placeholder="输入角色或场景" aria-describedby="lib-subject-note"></label>
+  <div class="libbar" aria-label="提示词搜索与工具">
+    <label class="compare-search"><input type="search" id="libQ" aria-label="搜索提示词" placeholder="搜索技法或提示词，如逆光、close-up"></label>
     <div class="libactions">
       <button type="button" class="libbtn" id="libFav" aria-pressed="false">只看收藏</button>
+      <details class="lib-subject">
+        <summary><span id="lib-subject-label">替换模板主体</span></summary>
+        <div class="lib-subject-content">
+          <label>角色或场景<input type="text" id="libS" aria-describedby="lib-subject-note"></label>
+          <p class="lib-note" id="lib-subject-note">预览与复制时会替换模板中的 [Subject]。</p>
+        </div>
+      </details>
       <button type="button" class="libbtn" id="libClr">清空筛选</button>
     </div>
-    <p class="lib-note" id="lib-subject-note">填入主体后，复制时会替换模板里的 [Subject]。</p>
   </div>
   <div class="library-layout">
     <aside class="library-index">
       <strong>技法分类</strong>
       <nav class="libcategories" id="libSide" aria-label="技法分类"></nav>
     </aside>
-    <div class="libmain">
-      <span class="libcnt" id="libCnt" role="status">{CINE_N} / {CINE_N} 条目</span>
+    <section class="libmain" aria-labelledby="lib-results-title">
+      <header class="lib-results-head"><h2 id="lib-results-title">全部技法</h2>
+        <span class="libcnt" id="libCnt" role="status">{CINE_N:,} 条</span></header>
+      <p class="lib-copy-status" id="lib-copy-status" role="status"></p>
       <div class="libcards" id="libCards"></div>
       <div class="libmore" id="libMore" style="display:none"></div>
-    </div>
+    </section>
   </div>
 
   <div class="libsrc">

@@ -6,6 +6,7 @@
   const unconfirmedList = unconfirmed.querySelector('.campaign-grid');
   const empty = document.getElementById('campaign-empty');
   const heading = document.getElementById('campaign-live-title');
+  const nav = document.querySelector('.campaign-status-nav');
   const campaigns = Array.from(current.querySelectorAll('[data-campaign]'), card => ({
     card, end: Date.parse(card.dataset.endsAt), label: card.querySelector('[data-campaign-state]')
   }));
@@ -43,6 +44,9 @@
     unconfirmed.hidden = unconfirmedList.childElementCount === 0;
     empty.hidden = activeCount > 0;
     heading.textContent = '当前活动';
+    nav.querySelector('[data-campaign-count=active]').textContent = activeCount;
+    nav.querySelector('[data-campaign-count=unconfirmed]').textContent = unconfirmedList.childElementCount;
+    nav.querySelector('[data-campaign-unconfirmed]').hidden = unconfirmed.hidden;
     if (Number.isFinite(next)) {
       timer = setTimeout(refreshCampaigns, Math.min(next - now, 2147483647));
     }

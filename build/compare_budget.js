@@ -82,7 +82,7 @@
         column.dataset.memberCap = cap;
         column.dataset.memberProvider = key;
         column.style.setProperty('--bar-height', measure(offer) / max * 100 + '%');
-        const brief = nameOf(key) + ' ' + offer.plan.tier + ' · ' + money.format(offer.pay) + ' 首期 · '
+        const brief = nameOf(key) + ' ' + offer.plan.tier + ' · ' + upfrontMoney.format(offer.pay) + ' 首期 · '
           + minutesText(offer.capacity) + '/月 · ' + cents.format(unit(offer)) + '/分钟 · '
           + minuteCreditsText(offer.creditsPerClip) + ' · 月满产用 ' + pointsText(offer.spent);
         column.dataset.memberBrief = brief;
@@ -159,7 +159,7 @@
       row.dataset.memberPlan = offer.plan.id;
       const info = element('div', 'member-identity');
       const name = element('strong', '', nameOf(key) + ' · ' + offer.plan.tier);
-      const price = element('span', '', money.format(offer.pay) + ' / ' + data.periods[period.value][0]);
+      const price = element('span', '', upfrontMoney.format(offer.pay) + ' / ' + data.periods[period.value][0]);
       const copy = element('div');
       copy.append(name, price);
       info.append(logoFor(key), copy);
@@ -195,7 +195,7 @@
       const pick = element('button', 'member-plan-pick');
       pick.type = 'button';
       pick.dataset.memberPick = offer.plan.id;
-      pick.setAttribute('aria-label', '对比 ' + nameOf(key) + ' ' + offer.plan.tier + ' ' + money.format(offer.pay));
+      pick.setAttribute('aria-label', '对比 ' + nameOf(key) + ' ' + offer.plan.tier + ' ' + upfrontMoney.format(offer.pay));
       const detail = element('a', '', '报价来源');
       detail.href = '#' + offer.plan.anchor;
       actions.append(pick, detail);
