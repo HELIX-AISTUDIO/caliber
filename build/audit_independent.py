@@ -15,6 +15,7 @@ DAT = os.path.join(ROOT, "data")
 
 C = json.load(io.open(os.path.join(DAT, "cost-seedance25.json"), encoding="utf-8"))
 P = json.load(io.open(os.path.join(DAT, "platforms.json"), encoding="utf-8"))
+ACTIVITIES = json.load(io.open(os.path.join(DAT, "promotions.json"), encoding="utf-8"))
 
 readings = C["canvasTests"]["rows"]
 columns = C["canvasTests"]["columns"]
@@ -165,10 +166,13 @@ for plan in C["plans"]:
 
 prices_expected = []
 credits_expected = []
+minute_prices_expected = []
+minute_credits_expected = []
 for plat, cells in readings.items():
     observed = [cell["credits"] if isinstance(cell, dict) else cell
                 for cell in cells if not isinstance(cell, str)]
     credits_expected.extend(str(n) for n in observed)
+    minute_credits_expected.extend(f"{n * (60 / SEC):g}" for n in observed)
     for key in "mqy":
         for cell in cells:
             if isinstance(cell, str):
@@ -182,14 +186,19 @@ for plat, cells in readings.items():
             if offers:
                 unit = min(pay / (credits * MONTHS[key]) for pay, credits in offers)
                 prices_expected.append("%.2f" % (unit * info["credits"]))
+                minute_prices_expected.append("%.2f" % (unit * info["credits"] * (60 / SEC)))
 chk(re.findall(r'data-canvas-credit="(\d+)"', cost_h) == credits_expected, "画布积分与数据不一致")
 chk(re.findall(r'data-canvas-cost="([\d.]+)"', cost_h) == prices_expected, "分规格单条成本与重算不一致")
+chk(re.findall(r'data-canvas-minute-credit="([\d.]+)"', cost_h) == minute_credits_expected, "分钟积分与原始扣分换算不一致")
+chk(re.findall(r'data-canvas-minute-cost="([\d.]+)"', cost_h) == minute_prices_expected, "分钟成本与独立重算不一致")
+print(f"  ✓ 核对 {len(minute_credits_expected)} 格分钟积分与 {len(minute_prices_expected)} 格分钟成本")
 chk(len(re.findall(r'data-membership=', cost_h)) == sum(len(p["credits"]) for p in C["plans"]),
     "会员价格表档位缺失")
 
-for filename in ("index.html", "compare.html"):
+for filename in ("index.html", "compare.html", "cost.html"):
     source = read_html(filename)
-    chk('<input type="radio" name="resolution" value="0" checked><span>480p</span>' in source,
+    res_name = "res" if filename == "cost.html" else "resolution"
+    chk(f'<input type="radio" name="{res_name}" value="0" checked><span>480p</span>' in source,
         f"{filename} 未默认 480p")
     data_match = re.search(r"^  const data = (\{[^\n]+\});$", source, re.M)
     chk(data_match is not None, f"{filename} 缺少对比数据")
@@ -199,23 +208,33 @@ for filename in ("index.html", "compare.html"):
         chk(len(quotes_actual) == len(data["plans"]), f"{filename} 存在重复档位 ID")
         chk(quotes_actual == quotes_expected, f"{filename} 报价或周期积分不一致")
         chk(data["readings"] == readings, f"{filename} 画布状态或扣分不一致")
-print(f"  核对首页和方案对比的 {len(quotes_expected)} 个档位实付及各周期积分")
+        chk(data["clipSeconds"] == SEC, f"{filename} 分钟换算所用的原始任务时长不一致")
+        expected_upfront = {name: p["upfrontCreditPeriods"] for name, p in P.items() if "upfrontCreditPeriods" in p}
+        chk(data["upfrontPeriods"] == expected_upfront, f"{filename} 一次到账周期不一致")
+print(f"  核对成本榜、方案对比和会员报价的 {len(quotes_expected)} 个档位及各周期积分")
 
+promo_h = read_html("promotions.html")
 bonus_expected = []
-for offer in C.get("offerBenefits", []):
-    if offer["platform"] not in CPV or (offer.get("bonusClips") and offer["resolution"] != "480p"):
-        continue
-    row = next(r for r in recs if (
-        r["plat"], r["key"], r["credits"]
-    ) == (offer["platform"], offer["period"], offer["credits"]))
-    credits_per_clip = CPV[row["plat"]]
-    total_credits = row["credits"] * row["months"] + offer.get("bonusCredits", 0)
-    total_credits += offer.get("bonusClips", 0) * credits_per_clip
-    bonus_expected.append(f'{row["pay"] * credits_per_clip / total_credits:.2f}')
-bonus_displayed = re.findall(r'data-bonus-cost="([\d.]+)"', cost_h)
-chk(bonus_displayed == bonus_expected, "活动赠送成本与重算结果不一致")
+for snapshot in ACTIVITIES["novemberArchive"]["benefits"]:
+    if "bonusCredits" in snapshot:
+        rate = Decimal(snapshot["creditsPerClip"])
+        unit = Decimal(snapshot["price"]) / (
+            snapshot["monthlyCredits"] * MONTHS[snapshot["period"]] + snapshot["bonusCredits"]
+        )
+        bonus_expected.append(f"{unit * rate:.2f}")
+bonus_displayed = re.findall(r'data-bonus-cost="([\d.]+)"', promo_h)
+chk(bonus_displayed == bonus_expected, "归档赠送成本与重算结果不一致")
+chk('data-bonus-cost=' not in cost_h, "会员报价页含归档活动计算")
+campaign_deadlines = {c["id"]: c.get("endsAt", "") for c in ACTIVITIES["campaigns"]}
+rendered_deadlines = dict(re.findall(r'id="([a-z0-9-]+)"\s+data-campaign data-ends-at="([^"]*)"', promo_h))
+chk(rendered_deadlines == campaign_deadlines, "活动的截止时间与页面不一致")
+annual_quotes = [str(quote["annual"]) for c in ACTIVITIES["campaigns"] for quote in c.get("quotes", [])]
+chk(re.findall(r'data-annual-price="(\d+)"', promo_h) == annual_quotes, "活动年付实付与来源数据不一致")
+chk(all('data-campaign' not in read_html(page) for page in ("index.html", "cost.html", "compare.html", "cycles.html")),
+    "基础榜单或报价页渲染了限时活动记录")
+print(f"  ✓ 核对 {len(campaign_deadlines)} 个活动的截止状态与 {len(annual_quotes)} 个年付金额")
 if bonus_expected:
-    print(f"  ✓ {len(bonus_expected)} 条活动赠送成本逐值一致")
+    print(f"  ✓ {len(bonus_expected)} 条归档赠送成本逐值一致")
 
 # 按 data-pt 切出三张主表 —— 不能用「下一个 <div class=\"pt」做前瞻：
 # 周期顺序改成 m→q→y 后，年付是最后一个，前瞻匹配不到任何东西。

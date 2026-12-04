@@ -23,11 +23,19 @@
   let offers = [];
 
   __COMPARE_OFFER__
+  __MEMBERSHIP_LEDGER__
+
+  const renderMembershipCredits = bindMembershipLedger((spec, cycle) => {
+    model.value = spec - spec % 2;
+    resolution.value = spec % 2;
+    period.value = cycle;
+    update();
+  });
 
   const nameOf = key => data.names[key] || key;
-  const unit = offer => offer.pay / (offer.capacity * data.periods[period.value][1]);
+  const unit = offer => offer.pay / outputMinutes(offer.periodCapacity);
   const order = (a,b) => metric.value === 'unit'
-    ? Math.round(a.pay * 100) * b.capacity - Math.round(b.pay * 100) * a.capacity || b.capacity - a.capacity
+    ? Math.round(a.pay * 100) * b.periodCapacity - Math.round(b.pay * 100) * a.periodCapacity || b.capacity - a.capacity
     : b.capacity - a.capacity || a.pay - b.pay;
   const within = limit => offers.filter(offer => offer.pay <= limit).sort(order);
 
@@ -55,12 +63,12 @@
   function drawChart() {
     const byUnit = metric.value === 'unit';
     chartHint.textContent = chartHelp;
-    document.getElementById('member-chart-title').textContent = byUnit ? '三种预算下的单条均价' : '三种预算下能做多少条';
+    document.getElementById('member-chart-title').textContent = byUnit ? '三种预算下的每分钟成本' : '三种预算下能生成多少分钟';
     document.getElementById('member-figure-note').textContent = byUnit
-      ? '每档预算取单条均价最低的三家平台。柱条越短，平均每条花费越低。'
+      ? '每档预算取每分钟成本最低的三家平台。柱条越短，每分钟花费越低。'
       : '每档预算取月产能最高的三家平台，按用完基础积分估算。';
     const groups = budgets.map(value => uniqueOffers(within(value)).slice(0, 3));
-    const measure = offer => byUnit ? unit(offer) : offer.capacity;
+    const measure = offer => byUnit ? unit(offer) : outputMinutes(offer.capacity);
     const max = Math.max(1, ...groups.flat().map(measure));
     chart.dataset.barMetric = byUnit ? 'unit' : 'capacity';
     chart.replaceChildren(...groups.map((offersAtPrice, index) => {
@@ -75,12 +83,13 @@
         column.dataset.memberProvider = key;
         column.style.setProperty('--bar-height', measure(offer) / max * 100 + '%');
         const brief = nameOf(key) + ' ' + offer.plan.tier + ' · ' + money.format(offer.pay) + ' 首期 · '
-          + offer.capacity + ' 条/月 · ' + cents.format(unit(offer)) + '/条';
+          + minutesText(offer.capacity) + '/月 · ' + cents.format(unit(offer)) + '/分钟 · '
+          + minuteCreditsText(offer.creditsPerClip) + ' · 月满产用 ' + pointsText(offer.spent);
         column.dataset.memberBrief = brief;
         column.setAttribute('aria-label', brief + ' · 按 ' + money.format(cap) + ' 预算筛选');
         const track = element('span', 'member-column-track');
-        const value = element('strong', 'member-column-value', byUnit ? cents.format(unit(offer)) : String(offer.capacity));
-        value.append(element('small', 'member-column-unit', byUnit ? '/条' : ' 条/月'));
+        const value = element('strong', 'member-column-value', byUnit ? cents.format(measure(offer)) : countText(measure(offer)));
+        value.append(element('small', 'member-column-unit', byUnit ? '/分钟' : ' 分钟/月'));
         track.append(element('span', 'member-column-fill'), value);
         const identity = element('span', 'member-column-name');
         identity.append(logoFor(key), element('span', '', nameOf(key)), element('small', '', offer.plan.tier));
@@ -144,7 +153,6 @@
       ? money.format(amount.valueAsNumber) + ' 以内 · ' + (platform ? nameOf(platform) + ' · ' + visible.length + ' 档'
         : provided.length + ' 家平台 · ' + all.length + ' 档可选')
       : '请输入 ¥1 至 ¥1,000,000 以内的有效预算。';
-    const max = Math.max(1, ...all.map(offer => offer.capacity));
     rows.replaceChildren(...visible.map(offer => {
       const key = offer.plan.platform;
       const row = element('article', 'member-plan');
@@ -157,16 +165,32 @@
       info.append(logoFor(key), copy);
       const metrics = element('div', 'member-plan-metrics');
       const first = element('div', 'member-plan-numbers');
-      const value = element('strong', '', offer.capacity + ' 条/月');
-      first.append(value, element('span', '', cents.format(unit(offer)) + '/条'));
+      const capacity = offer.upfront ? offer.periodCapacity : offer.capacity;
+      const quota = offer.upfront ? offer.periodCredits : offer.monthlyCredits;
+      const spent = offer.upfront ? offer.periodSpent : offer.spent;
+      const remaining = quota - spent;
+      const value = element('strong', '', (offer.upfront ? '本期最多 ' : '每月最多 ') + minutesText(capacity));
+      first.append(value, element('strong', 'member-minute-cost', cents.format(unit(offer)) + '/分钟'));
       const meter = element('div', 'member-plan-meter');
       meter.dataset.barMetric = 'capacity';
       meter.setAttribute('aria-hidden', 'true');
       meter.append(element('i'));
-      meter.style.setProperty('--capacity-share', offer.capacity / max * 100 + '%');
-      const label = element('small', '', offer.monthlyCredits.toLocaleString('zh-CN') + ' 积分/月 · '
-        + offer.creditsPerClip.toLocaleString('zh-CN') + ' 分/条' + (offer.sourceLabel ? ' · ' + offer.sourceLabel : ''));
-      metrics.append(first, meter, label);
+      meter.style.setProperty('--credit-share', spent / quota * 100 + '%');
+      const allowance = element('div', 'member-credit-usage');
+      allowance.append(
+        element('strong', '', minuteCreditsText(offer.creditsPerClip)),
+        element('span', '', data.clipSeconds + ' 秒扣 ' + pointsText(offer.creditsPerClip)),
+        element('span', '', offer.upfront ? '一次到账 ' + pointsText(quota) : allowanceText(offer)),
+        element('span', '', '做满用 ' + pointsText(spent)),
+        element('span', '', '余 ' + pointsText(remaining))
+      );
+      metrics.append(first, meter, allowance);
+      if (offer.upfront) {
+        metrics.append(element('small', 'member-period-usage', allowanceText(offer) + ' · 折算 ' + minutesText(offer.capacity) + '/月'));
+      } else if (offer.months > 1) {
+        metrics.append(element('small', 'member-period-usage', periodUsageText(offer)));
+      }
+      if (offer.sourceLabel) metrics.append(element('small', 'member-period-usage', offer.sourceLabel));
       const actions = element('div', 'member-plan-actions');
       const pick = element('button', 'member-plan-pick');
       pick.type = 'button';
@@ -186,9 +210,20 @@
 
   function update() {
     const spec = Number(model.value) + Number(resolution.value);
-    offers = data.plans.map(plan => offerAt(plan, spec, period.value)).filter(offer => offer && offer.capacity > 0);
+    const modelLabel = controls.querySelector('[name=model]:checked + span').textContent;
+    const resolutionLabel = controls.querySelector('[name=res]:checked + span').textContent;
+    document.getElementById('member-reference').textContent = referenceText(modelLabel + ' · ' + resolutionLabel);
+    offers = data.plans.map(plan => offerAt(plan, spec, period.value)).filter(offer => offer && offer.periodCapacity > 0);
     drawChart();
     drawPicker();
+    renderMembershipCredits(spec, period.value);
+    if (location.hash.startsWith('#membership-')) {
+      const link = new URL(location.href);
+      link.searchParams.set('model', model.value);
+      link.searchParams.set('res', resolution.value);
+      link.searchParams.set('period', period.value);
+      if (link.href !== location.href) history.replaceState(null, '', link);
+    }
   }
 
   controls.addEventListener('submit', event => event.preventDefault());
@@ -244,7 +279,7 @@
     syncPicks();
     amount.focus({preventScroll:true});
   });
-  if (location.hash === '#member-picker') {
+  if (location.hash === '#member-picker' || location.hash.startsWith('#membership-')) {
     const saved = new URLSearchParams(location.search);
     for (const [key, choices] of [['model', model], ['res', resolution], ['period', period]]) {
       const value = saved.get(key);

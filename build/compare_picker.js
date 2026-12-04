@@ -15,6 +15,7 @@
     return {
       plan,
       quote: plan.periods[period.value],
+      allowance: allowanceAt(plan, period.value),
       reading: readingFor(plan, spec, period.value),
       offer: offerAt(plan, spec, period.value),
     };
@@ -59,7 +60,7 @@
     pickerMore.textContent = pickerExpanded ? '收起档位列表' : '显示全部 ' + matching.length + ' 个档位';
     pickerMore.setAttribute('aria-expanded', String(pickerExpanded && !pickerMore.hidden));
     pickerColumns.hidden = visible.length === 0;
-    pickerGrid.replaceChildren(...visible.map(({plan, quote, reading, offer}) => {
+    pickerGrid.replaceChildren(...visible.map(({plan, quote, allowance, reading, offer}) => {
       const active = picked.has(plan.id);
       const card = pickerNode('button', 'workspace-plan');
       card.dataset.workspacePlan = plan.id;
@@ -67,11 +68,12 @@
       card.disabled = !active && picked.size >= pickLimit;
       const label = pickerNode('span', 'workspace-plan-label');
       label.append(pickerNode('b', '', nameOf(plan.platform) + ' · ' + plan.tier));
-      const availability = quote ? quote[1].toLocaleString('zh-CN') + ' 分/月' : '无' + data.periods[period.value][0];
-      label.append(pickerNode('small', '', availability + (quote && typeof reading === 'string' ? ' · ' + reading : '')));
+      const availability = allowance ? allowanceText(allowance) : '无' + data.periods[period.value][0];
+      const rate = offer ? ' · ' + minuteCreditsText(offer.creditsPerClip) : '';
+      label.append(pickerNode('small', '', availability + rate + (quote && typeof reading === 'string' ? ' · ' + reading : '')));
       const identity = pickerNode('span', 'workspace-plan-identity');
       identity.append(platformLogo({plan}), label);
-      const capacity = pickerNode('span', 'workspace-plan-capacity', offer ? offer.capacity + ' 条' : '—');
+      const capacity = pickerNode('span', 'workspace-plan-capacity', offer ? minutesText(offer.capacity) : '—');
       capacity.prepend(pickerNode('small', 'workspace-compact-label', '月产能'));
       const price = pickerNode('span', 'workspace-plan-price', quote ? money.format(quote[0]) : '—');
       const action = pickerNode('i', 'workspace-pick-icon');
@@ -89,9 +91,9 @@
     trayEmpty.hidden = picked.size > 0;
     pickedClear.hidden = picked.size === 0;
     pickedPlans.replaceChildren(...[...picked].map(id => {
-      const {plan, quote} = workspacePlan(data.plans[id], spec);
+      const {plan, quote, allowance} = workspacePlan(data.plans[id], spec);
       const name = nameOf(plan.platform) + ' · ' + plan.tier;
-      const credits = quote ? quote[1].toLocaleString('zh-CN') + ' 分/月' : '无' + data.periods[period.value][0];
+      const credits = allowance ? allowanceText(allowance) : '无' + data.periods[period.value][0];
       const meta = quote ? money.format(quote[0]) + ' · ' + credits : credits;
       const remove = pickerNode('button', 'workspace-tray-plan');
       remove.dataset.removePlan = id;

@@ -24,8 +24,10 @@ import subprocess
 from decimal import Decimal, ROUND_HALF_UP
 from html import escape
 
-from compare import (COMPARE_CSS, DEFAULT_RESOLUTION, DISCLOSURE_JS, DISPLAY_NAMES, RESOLUTIONS,
-                     compare_view, membership_anchor, membership_budget_view)
+from compare import (COMPARE_CSS, DEFAULT_RESOLUTION, DISCLOSURE_JS, DISPLAY_NAMES, RECORD_CHOICES_JS, RESOLUTIONS,
+                     compare_dataset, compare_view, membership_anchor, membership_budget_view,
+                     membership_ledger_js)
+from promotions import PROMOTION_CSS, PROMOTION_JS, promotions_view
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # site/
 DATA = os.path.join(ROOT, "data")
@@ -47,7 +49,10 @@ def load(name):
 
 SITE = load("site.json")
 PLATFORMS = load("platforms.json")
+UPFRONT_PERIODS = {name: p["upfrontCreditPeriods"] for name, p in PLATFORMS.items()
+                   if "upfrontCreditPeriods" in p}
 COST = load("cost-seedance25.json")
+PROMOTIONS = load("promotions.json")
 GLOSSARY = load("glossary.json")
 CINEMATIQUE = load("cinematique.json")
 GLOS_MAP = {x["k"]: x for x in GLOSSARY["terms"]}
@@ -84,6 +89,7 @@ TERMS = ("本页内容（含全部价格数据、归一化模型、边际成本�
 RATE = COST["fx"]["rate"]
 SPEC = re.sub(r"\b\d+p\b", DEFAULT_RESOLUTION, COST["spec"]["text"], count=1)
 SEC_PER_CLIP = COST["spec"]["secondsPerClip"]
+PER_MINUTE = 60 / SEC_PER_CLIP
 UPDATED = COST["updatedAt"]
 REVIEW = COST.get("platformReview", {})
 CANVAS = COST["canvasTests"]
@@ -93,7 +99,7 @@ BASELINE_READINGS = {name: readings[BASELINE_COLUMN] for name, readings in CANVA
 CPV = {name: value["credits"] if isinstance(value, dict) else value
        for name, value in BASELINE_READINGS.items() if not isinstance(value, str)}
 PENDING_BASELINE = "、".join(DISPLAY_NAMES.get(name, name) for name in BASELINE_READINGS if name not in CPV)
-BASELINE_NOTE = f"{BASELINE_LABEL} 有 {len(CPV)} 家平台可估算积分消耗。即梦使用历史常规费率，updream 仅收录 Ultra 年付费率。TapNow 按公开秒价折算。"
+BASELINE_NOTE = f"{BASELINE_LABEL} 有 {len(CPV)} 家平台可估算积分消耗。updream 480p 仅有 Ultra 年付费率，720p 可按三档会员示例折算。"
 if PENDING_BASELINE:
     BASELINE_NOTE += f"{PENDING_BASELINE} 的扣分待核实，会员报价和月积分可查。"
 BASELINE_NOTE += "RunningHub RHTV 使用画布基础预估，活动优惠另列。"
@@ -167,6 +173,7 @@ def build_rows():
                 "qRenewal": c.get("qRenewal"),
                 "yearOneOff": c.get("yearOneOff", False),
                 "priceDates": c.get("priceDates", {}),
+                "videoExampleSeconds": c.get("videoExampleSeconds"),
                 # 三周期原始实付总额（年付即 price）；mCr = 月付口径月积分，缺省同年付
                 "payY": price, "payQ": c.get("q"), "payM": c.get("m"),
                 # 三周期各自的「月积分」——平台可能按周期给不同积分。
@@ -246,6 +253,7 @@ def comparison_rows():
             priced = indexed.get((plat, plan["tier"], monthly), {})
             by_period.update(priced.get("byP", {}))
             result.append({**priced, "plat": plat, "tier": plan["tier"], "monthly": monthly, "byP": by_period, "cur": currency,
+                           "videoExampleSeconds": option.get("videoExampleSeconds"),
                            "label": option.get("label") or (auto_label(monthly) if multi else ""), "multi": multi})
     return result
 
@@ -419,10 +427,10 @@ def plogo(plat, cls="clogo"):
     return f'<i class="{cls2} {PLAT_LG[plat]}" aria-hidden="true">{mk}</i>'
 # 指标：(key, 标签, 取值, 单位, 越大越好?, 格式化)
 CHART_METRICS = [
-    ("cost", "单条成本", lambda r, k: r["byP"][k]["perVideo"], "元/条", False,
-     lambda v: f"¥{v:,.2f}"),
-    ("cap", "每月可生成", lambda r, k: r["byP"][k]["cap"], "条/月", True,
-     lambda v: f"{v:,.2f}"),
+    ("cost", "每分钟成本", lambda r, k: r["byP"][k]["perVideo"], "元/分钟", False,
+     lambda v: f"¥{v * PER_MINUTE:,.2f}/分钟"),
+    ("cap", "每月可生成", lambda r, k: r["byP"][k]["cap"], "分钟/月", True,
+     lambda v: f"{v / PER_MINUTE:,.2f} 分钟"),
     ("sec", "元/秒", lambda r, k: r["byP"][k]["perVideo"] / SEC_PER_CLIP, "元/秒", False,
      lambda v: f"{v:.3f}"),
     ("pay", "该周期实付", lambda r, k: r["byP"][k]["payCNY"], "元", False,
@@ -547,10 +555,10 @@ def _sub_deliver(r, key, n=None):
     if not p or p["cap"] <= 0:
         return "该周期不可用"
     if p["cap"] < n:
-        return "单账号最多 %.1f 条 · 不够 %d" % (p["cap"], n)
+        return "单账号最多 %.1f 分钟/月 · 目标 %g 分钟/月" % (p["cap"] / PER_MINUTE, n / PER_MINUTE)
     # ⚠ 必须除以「月产量 × 本周期月数」——payCNY 是【该周期总额】，
     #   只除月产量会把季付/年付的价格放大 3/12 倍（月付因月数=1 才碰巧正确）。
-    return "该产量 ¥%s/条 · 1 个账号" % f2(p["payCNY"] / (n * MONTHOF[key]))
+    return "该用量 ¥%s/分钟 · 1 个账号" % f2(p["payCNY"] / (n * MONTHOF[key] / PER_MINUTE))
 
 
 # 主表：7 列，无「月产能」「年支出」列（用户裁定去掉）
@@ -594,20 +602,21 @@ def main_rows_for(key):
             f'<td>{r["tier"]}{vl}</td>'
             f'<td class="num cell2" data-l="{PT_HEAD[key][0]}"><b>{price_disp}</b><s>{sub}</s></td>'
             f'<td class="num cell2" data-l="每月可生成" data-cap="{p["cap"]:.4f}">'
-            f'<b>{p["cap"]:.2f} 条</b>'
-            f'<s>{p["cr"]:,} 积分 · {p["cap"]*SEC_PER_CLIP:,.0f} 秒</s></td>'
-            f'<td class="num cell2" data-l="单条成本" data-rated="{p["perVideo"]:.2f}" '
+            f'<b>{p["cap"] / PER_MINUTE:.2f} 分钟</b>'
+            f'<s>{p["cr"]:,} 积分</s></td>'
+            f'<td class="num cell2" data-l="每分钟成本" data-rated="{p["perVideo"]:.2f}" '
             f'style="background:rgba(209,254,23,{ca:.3f})">'
-            f'<span class="{"strong" if p["rank"]==1 else "nm"}">¥{f2(p["perVideo"])}</span>'
+            f'<span class="{"strong" if p["rank"]==1 else "nm"}">¥{f2(p["perVideo"] * PER_MINUTE)}</span>'
             f'<s data-capmax="{p["cap"]:.4f}">{_sub_deliver(r, key)}</s>'
             f'<div class="mini"><i style="width:{w:.1f}%"></i></div></td>'
-            f'<td class="num cell2" data-l="元/秒"><b>{p["perVideo"]/SEC_PER_CLIP:.3f}</b><s>元/秒</s></td></tr>')
+            f'<td class="num cell2" data-l="{SEC_PER_CLIP} 秒成本"><b>¥{f2(p["perVideo"])}</b><s>{SEC_PER_CLIP} 秒/次</s></td></tr>')
     return rows
 
 
 # 指纹：随数据集变化
 import hashlib
-_sig = json.dumps([COST["plans"], COST["canvasTests"], RATE, SPEC, BRAND], ensure_ascii=False, sort_keys=True)
+_sig = json.dumps([COST["plans"], COST["canvasTests"], UPFRONT_PERIODS, PROMOTIONS, RATE, SPEC, BRAND],
+                  ensure_ascii=False, sort_keys=True)
 # ── 溯源指纹（两级）──────────────────────────────────────────────
 # FP_WORK    作品指纹：永久稳定，回答「这始终是我的作品」，任何数据更新都不变。
 #            所有对外文件（LICENSE / robots / _headers / SECURITY）统一携带它，
@@ -1095,7 +1104,7 @@ details.tiny{margin:12px 0 0;background:transparent;border:0;box-shadow:none}det
     white-space:nowrap}
   .tw-main tbody td:nth-child(4)::before{content:"实付 ";color:#5A6069;display:inline}
   .tw-main tbody td:nth-child(5)::before{content:"产能 ";color:#5A6069;display:inline}
-  .tw-main tbody td:nth-child(7)::before{content:"元/秒 ";color:#5A6069;display:inline}
+  .tw-main tbody td:nth-child(7)::before{content:none}
   .tw-main tbody td:nth-child(4) b,.tw-main tbody td:nth-child(5) b,
   .tw-main tbody td:nth-child(7) b{display:inline;font-size:11.5px;font-weight:600;color:#B9BEC4}
   .tw-main tbody td:nth-child(4) s,.tw-main tbody td:nth-child(5) s,
@@ -1528,12 +1537,14 @@ var PK = 'm';               /* 当前周期：默认月付（顺序第一项） 
 var CAPU = 'm';
 var CAPMONTHS = {m: 1, q: 3, y: 12};
 var CAPWORD = {m: '月', q: '季', y: '年'};
+function taskMinutes(tasks){ return tasks * SECC / 60; }
+function minuteTasks(minutes){ return Math.ceil(minutes * 60 / SECC); }
 function capMul(k){ return CAPU === 'p' ? CAPMONTHS[k] : 1; }
-function capUnit(k){ return CAPU === 'p' ? '条/' + CAPWORD[k] : '条/月'; }
-function capShow(k, v, d){ return (v * capMul(k)).toFixed(d === undefined ? 1 : d) + ' ' + capUnit(k); }
+function capUnit(k){ return CAPU === 'p' ? '分钟/' + CAPWORD[k] : '分钟/月'; }
+function capShow(k, v, d){ return taskMinutes(v * capMul(k)).toFixed(d === undefined ? 1 : d) + ' ' + capUnit(k); }
 function capLab(k){ return CAPU === 'p' ? '每' + CAPWORD[k] + '可生成' : '每月可生成'; }
 /* 需求值也要换到同一口径，否则「最多 554 条」与「不够 30」没法对读 */
-function reqShow(k, N){ return CAPU === 'p' ? (N * CAPMONTHS[k]) + ' ' + capUnit(k) : N + ' 条/月'; }
+function reqShow(k, N){ return taskMinutes(N * capMul(k)) + ' ' + capUnit(k); }
 /* 该周期在当前口径下，显示是否真的变了。
    月付的「整个周期」就是一个自然月（乘数＝1）—— 此时两种口径**数学上完全等价**，
    输出必须与「每月」逐字符相同，否则点了会有反应。
@@ -1549,7 +1560,7 @@ function applyCap(){
     var v = parseFloat(td.getAttribute('data-cap'));
     td.setAttribute('data-l', capLab(k));
     var b = td.querySelector('b');
-    if(b) b.textContent = (v * capMul(k)).toFixed(2) + ' 条';
+    if(b) b.textContent = taskMinutes(v * capMul(k)).toFixed(2) + ' 分钟';
   });
   Array.prototype.forEach.call(document.querySelectorAll('.pt.on th [data-caph]'), function(el){
     el.textContent = capLab(k);
@@ -1566,23 +1577,12 @@ function applyCap(){
   Array.prototype.forEach.call(document.querySelectorAll('.pt.on [data-capmax]'), function(el){
     if(el.textContent.indexOf('单账号最多') < 0) return;   /* 「该产量」行与此口径无关 */
     var raw = parseFloat(el.getAttribute('data-capmax'));
-    if(capChanged(k)){
-      var vp = raw * capMul(k);
-      el.textContent = '单账号最多 ' + (vp >= 100 ? vp.toFixed(0) : vp.toFixed(1)) + ' ' + capUnit(k)
-                     + ' · 不够 ' + reqShow(k, _n);
-    } else {
-      /* ⚠ 每月口径必须【逐字符还原服务端原文】：`单账号最多 %.1f 条 · 不够 %d`。
-         早先两种口径都带单位，于是第一次切换就把文本永久加长
-         （`30.8 条` → `30.8 条/月`），单元格 max-content 变大把「单条成本」列撑宽，
-         且点回「每月」也不复原 —— 用户报的正是这一列。
-         「重建」本身幂等，但幂等 ≠ 与原值相同。 */
-      el.textContent = '单账号最多 ' + raw.toFixed(1) + ' 条 · 不够 ' + _n;
-    }
+    el.textContent = '单账号最多 ' + capShow(k, raw) + ' · 目标 ' + reqShow(k, _n);
   });
   /* KPI：「30 条/月 · 最省」这类标签 */
   Array.prototype.forEach.call(document.querySelectorAll('.kbar [data-n]'), function(el){
     var n = el.getAttribute('data-n');
-    el.textContent = (capChanged(k) ? '本周期 ' : '') + (n * capMul(k)) + ' ' + capUnit(k) + ' · 最省';
+    el.textContent = (capChanged(k) ? '本周期 ' : '') + reqShow(k, n) + ' · 最省';
   });
   /* 侧栏开关的高亮与提示 */
   Array.prototype.forEach.call(document.querySelectorAll('#capSeg button, #capSeg2 button'), function(b){
@@ -1621,7 +1621,7 @@ function updateMoSum(){
   }
   var on = document.querySelectorAll('#platFilter .pfb.on').length;
   var tot = document.querySelectorAll('#platFilter .pfb').length;
-  el.textContent = VIEW_LBL[CV] + ' · ' + PER_LBL[PK] + ' · ' + (readN() * capMul(PK)) + ' ' + capUnit(PK) + ' · ' + on + '/' + tot + ' 平台';
+  el.textContent = VIEW_LBL[CV] + ' · ' + PER_LBL[PK] + ' · ' + reqShow(PK, readN()) + ' · ' + on + '/' + tot + ' 平台';
 }
 
 /* ── 周期切换 ──
@@ -1705,7 +1705,7 @@ function applyPlatFilter(){
 /* 单滑块：左栏 #tgt 是唯一的产量来源，两个视图共用它 */
 function linkN(N, src){
   var a = document.getElementById('tgt');
-  if(a && a !== src) a.value = N * capMul(PK);   /* 另一根滑块也要按当前口径写 */
+  if(a && a !== src) a.value = nToSlider(N);
 }
 
 /* 规范量：目标【月产量】。全站比较逻辑一律以它为准 ——
@@ -1722,10 +1722,9 @@ function readN(){ return NMON; }
 /* 滑块上的值 → 目标月产量。滑块单位随口径变：
    整周期·年付 输入的 1680 条/年 即 140 条/月。 */
 function sliderToN(raw){
-  var m = capMul(PK);
-  return m > 1 ? Math.max(1, Math.round(raw / m)) : Math.max(1, Math.min(200, raw));
+  return Math.max(1, Math.min(200, minuteTasks(raw / capMul(PK))));
 }
-function nToSlider(N){ return N * capMul(PK); }
+function nToSlider(N){ return taskMinutes(N * capMul(PK)); }
 
 /* 按当前口径刷新滑块的单位、量程与读数显示。
    ⚠ 量程必须跟着变：年付周期口径要能滑到 200×12＝2400 条/年，
@@ -1733,14 +1732,14 @@ function nToSlider(N){ return N * capMul(PK); }
 function syncSlider(setValue){
   var sl = document.getElementById('tgt');
   if(!sl) return;
-  var m = capMul(PK), v = NMON * m;
-  sl.max = 200 * m;
+  var m = capMul(PK), v = nToSlider(NMON);
+  sl.max = nToSlider(200);
   /* 步长＝乘数：月产量必须是整数，若步长仍为 1，季付下拖到 140 会被
      折成 47 条/月再显示成 141 条/季 —— 用户拖到哪就跳一格。
      ⚠ min 必须同时设为 0：step 是【相对 min】的增量，
        min=1 + step=12 的合法值是 1,13,25…，360 不合法会被吸附成 361。 */
-  sl.min = 0;
-  sl.step = m;
+  sl.min = nToSlider(1);
+  sl.step = nToSlider(1);
   /* 拖动中只改量程与文字，不回写 value —— 否则取整会让滑块跳
      （raw 430 / 乘数 12 → NMON 36 → 回写 432）。只在口径或周期切换时回写。 */
   if(setValue) sl.value = v;
@@ -1748,20 +1747,17 @@ function syncSlider(setValue){
   if(nv && document.activeElement !== nv) nv.value = v;   /* 正在输入时不要抢焦点改值 */
   var nu = document.getElementById('nU');
   if(nu) nu.textContent = capUnit(PK);
-  if(nv) nv.max = 200 * m;
+  if(nv) nv.max = nToSlider(200);
   var nd = document.getElementById('ndur');
   if(nd){
-    var sec = v * SECC;   /* JS 侧的常量名是 SECC（Python 侧叫 SEC_PER_CLIP） */
-    nd.textContent = sec >= 3600
-      ? (sec / 3600).toFixed(1) + ' 小时素材'
-      : Math.round(sec) + ' 秒 \u2248 ' + Math.round(sec / 60) + ' 分钟素材';
+    nd.textContent = '按 ' + (NMON * m) + ' 次生成 · ' + v + ' 分钟';
   }
   var nl = document.getElementById('nLbl');
-  if(nl) nl.textContent = m > 1 ? '周期产量' : '月产量';
+  if(nl) nl.textContent = m > 1 ? '周期生成时长' : '月生成时长';
   /* 预设按钮的值同样按口径换算，并标出当前选中项 */
   Array.prototype.forEach.call(document.querySelectorAll('#presets .cqp'), function(b){
     var n = parseInt(b.dataset.n, 10);
-    b.textContent = String(n * m);
+    b.textContent = nToSlider(n) + ' 分钟';
     b.classList.toggle('on', n === NMON);
   });
 }
@@ -1841,15 +1837,15 @@ function projectNeed(){
   var nEl = document.getElementById('pjN'), mEl = document.getElementById('pjM');
   var out = document.getElementById('pjOut');
   if(!nEl || !mEl) return null;
-  var n = parseInt(nEl.value, 10), m = parseInt(mEl.value, 10);
-  if(isNaN(n) || n < 1 || isNaN(m) || m < 1){
-    if(out) out.textContent = '— 请填写正整数';
+  var n = nEl.valueAsNumber, m = mEl.valueAsNumber;
+  if(!nEl.validity.valid || !mEl.validity.valid){
+    if(out) out.textContent = '请填写有效的生成分钟数和工期';
     return null;
   }
-  var need = Math.max(1, Math.ceil(n / m));
+  var need = Math.max(1, minuteTasks(n / m));
   var clamp = need > 200;
-  if(out) out.innerHTML = '= <b>' + (clamp ? 200 : need) + ' 条/月</b>'
-    + '　（' + n + ' 条 ÷ ' + m + ' 个月' + (clamp ? '，已按滑块上限取 200' : '') + '）';
+  if(out) out.innerHTML = '= <b>' + taskMinutes(clamp ? 200 : need) + ' 分钟/月</b>'
+    + '（' + n + ' 分钟 ÷ ' + m + ' 个月，按整次任务取整' + (clamp ? '，进阶反查上限 ' + taskMinutes(200) + ' 分钟/月' : '') + '）';
   return Math.min(200, need);
 }
 
@@ -1903,7 +1899,7 @@ function budgetCalc(inp, out, unitEl, k){
   /* ⚠ 预算反查的单位跟【周期】走，不跟产能口径走 ——
      capUnit() 在「每月」口径下对季付/年付也返回「条/月」，会把 273 条/季
      写成「273 条/月」，差 3 倍。预算天然是按周期算的。 */
-  var u = '条/' + CAPWORD[k];
+  var u = '分钟/' + CAPWORD[k];
   if(unitEl) unitEl.textContent = '（按' + kz + '计算）';
   var b = parseInt(inp.value, 10);
   if(isNaN(b) || b < 0) b = 0;
@@ -1920,27 +1916,24 @@ function budgetCalc(inp, out, unitEl, k){
     out.innerHTML = '<p class="budget-message">当前预算低于' + kz + '最低首期支出 <strong>¥'
       + floor.pc[k].toLocaleString('zh-CN', {maximumFractionDigits:2}) + '</strong>。</p>'
       + '<p class="budget-next">' + floor.plat + ' ' + floor.tier
-      + (floor.label ? ' · ' + floor.label : '') + ' · 约 ' + (floor.cp[k] * mo).toFixed(0) + ' ' + u + '</p>';
+      + (floor.label ? ' · ' + floor.label : '') + ' · 约 ' + taskMinutes(floor.cp[k] * mo).toFixed(1) + ' ' + u + '</p>';
     return;
   }
   var best = afford.reduce(function(a, c){ return (c.cp[k] * mo > a.cp[k] * mo) ? c : a; });
   var cap = best.cp[k] * mo;
-  var _sec = cap * SECC;
-  var _dur = _sec >= 3600 ? (_sec / 3600).toFixed(1) + ' 小时'
-                          : Math.round(_sec / 60) + ' 分钟';
+  var minutes = taskMinutes(cap);
   var html = '<dl class="budget-result">'
-    + '<div><dt>预计可生成</dt><dd><strong>' + cap.toFixed(0) + '</strong> ' + u
-    + '<small>约 ' + _dur + ' 素材</small></dd></div>'
+    + '<div><dt>预计可生成</dt><dd><strong>' + minutes.toFixed(1) + '</strong> ' + u + '</dd></div>'
     + '<div><dt>对应会员</dt><dd>' + best.plat + ' ' + best.tier
     + (best.label ? ' · ' + best.label : '') + '<small>首期实付 ¥'
     + best.pc[k].toLocaleString('zh-CN', {maximumFractionDigits:2}) + '</small></dd></div>'
-    + '<div><dt>用满积分时的单条成本</dt><dd><strong>¥'
-    + (best.pc[k] / cap).toFixed(2) + '</strong> / 条</dd></div></dl>';
+    + '<div><dt>用满积分时的每分钟成本</dt><dd><strong>¥'
+    + (best.pc[k] / minutes).toFixed(2) + '</strong> / 分钟</dd></div></dl>';
   var higher = priced.filter(function(p){ return p.cp[k] * mo > cap + 1e-9; })
                      .sort(function(x, y){ return x.pc[k] - y.pc[k]; })[0];
   if(higher){
     html += '<p class="budget-next">预算再加 <strong>¥' + (higher.pc[k] - b).toLocaleString('zh-CN', {maximumFractionDigits:2})
-      + '</strong> 可升到 ' + (higher.cp[k] * mo).toFixed(0) + ' ' + u + '（'
+      + '</strong> 可升到 ' + taskMinutes(higher.cp[k] * mo).toFixed(1) + ' ' + u + '（'
       + higher.plat + ' ' + higher.tier + (higher.label ? ' · ' + higher.label : '')
       + '，合计 ¥' + higher.pc[k].toLocaleString('zh-CN', {maximumFractionDigits:2}) + '）</p>';
   } else {
@@ -1991,10 +1984,10 @@ function renderRec(src, force){
          single.p.tier + (single.n > 1 ? ' \u00d7 ' + single.n : '') + '</td>'
       +  '<td class="num strong" data-l="该周期支出">' + money(single.total) + '</td>'
       +  '<td class="num" data-l="实际产能">' + capShow(PK, single.cap) + '</td>'
-      +  '<td class="num" data-l="单条成本">' + money(single.total / N) + '</td></tr>';
+      +  '<td class="num" data-l="每分钟成本">¥' + (single.total / taskMinutes(N * CAPMONTHS[PK])).toFixed(2) + '</td></tr>';
   } else {
     h += '<tr><td>单一账号最省</td><td colspan="4" class="sub">'
-      + '月产 ' + N + ' 条超出任何单档产能 —— 1 个账号做不到，必须走组合订阅</td></tr>';
+      + '目标 ' + reqShow(PK, N) + ' 超出单账号产能，可查看组合订阅。</td></tr>';
   }
   if(combo){
     h += '<tr><td>组合订阅最省<br><span class="sub">可跨平台 + 同平台多账号</span></td>'
@@ -2002,7 +1995,7 @@ function renderRec(src, force){
       +  '<td class="num strong" data-l="该周期支出">' + money(combo.total) + '</td>'
       +  '<td class="num" data-l="实际产能">' + capShow(PK, combo.cap)
       +  ' <span class="sub">合计产能</span></td>'
-      +  '<td class="num" data-l="单条成本">' + money(combo.total / N) + '</td></tr>';
+      +  '<td class="num" data-l="每分钟成本">¥' + (combo.total / taskMinutes(N * CAPMONTHS[PK])).toFixed(2) + '</td></tr>';
   }
   var rec = document.getElementById('rec');
   if(rec) rec.innerHTML = h;
@@ -2060,10 +2053,10 @@ function rerank(src){
       /* 单账号口径：做不到就直说「这一个账号最多能做多少条」，
          而不是含糊的「产能过低」—— 用户要的是「为什么不行」。 */
       if(r.__t == null){
-        c2.textContent = '单账号最多 ' + parseFloat(r.dataset.c).toFixed(1) + ' 条 · 不够 ' + N;
+        c2.textContent = '单账号最多 ' + capShow(PK, parseFloat(r.dataset.c)) + ' · 目标 ' + reqShow(PK, N);
       } else {
         /* ⚠ 与 _sub_deliver 同源：__t 是该周期总额，必须除以 (月产量 × 月数) */
-        c2.textContent = '该产量 ' + money(r.__t / (N * CAPMONTHS[PK])) + '/条 · 1 个账号';
+        c2.textContent = '该用量 ¥' + (r.__t / taskMinutes(N * CAPMONTHS[PK])).toFixed(2) + '/分钟 · 1 个账号';
       }
     }
   });
@@ -2085,10 +2078,8 @@ function rerank(src){
          直接输出会在整周期下写出「92 条/月」——而用户看到的滑块是「1104 条/年」。 */
       var mx = 0;
       rs.forEach(function(r){ var c = parseFloat(r.dataset.c) || 0; if(c > mx) mx = c; });
-      var em = capMul(PK), u = capUnit(PK);
-      var f1 = function(v){ var x = v * em; return x >= 100 ? x.toFixed(0) : x.toFixed(1); };
-      cv.textContent = '0 / ' + rs.length + ' 档可用 —— 目标 ' + f1(NMON) + ' ' + u
-        + ' 超出单账号上限 ' + f1(mx) + ' ' + u
+      cv.textContent = '0 / ' + rs.length + ' 档可用，目标 ' + reqShow(PK, NMON)
+        + ' 超出单账号上限 ' + capShow(PK, mx)
         + '。请把产量降到该值以下，或用下方「组合订阅」多账号。';
       cv.style.color = '#FF8A5B';
     } else {
@@ -2118,15 +2109,14 @@ function sortBy(k, el){
 var CDATA = __CDATA__;
 var MI = {cost: 0, cap: 1, sec: 2, pay: 3};
 var CM = {
-  cost: {lb: '单条成本', low: true,  f: function(v){ return '\u00a5' + v.toFixed(2); }},
+  cost: {lb: '每分钟成本', low: true, f: function(v){ return '\u00a5' + (v * (60 / SECC)).toFixed(2) + '/分钟'; }},
   /* ⚠ 产能值必须随【产能口径】缩放，并在后面给出换算好的总时长 ——
      此前固定输出「91.00 条」，切到「整个周期」毫无反应，用户还得自己乘月数、
      自己乘单条时长。 */
   cap:  {lb: '每月可生成', low: false, f: function(v){
-    var x = v * capMul(CT.k), sec = x * SECC;
-    var dur = sec >= 3600 ? (sec / 3600).toFixed(1) + ' 小时'
-                          : Math.round(sec / 60) + ' 分钟';
-    return x.toFixed(2) + ' ' + capUnit(CT.k) + ' \u00b7 ' + dur;
+    var x = v * capMul(CT.k);
+    return (x * SECC / 60).toLocaleString('zh-CN', {maximumFractionDigits:2}) + ' 分钟'
+      + ' · 折合 ' + x.toFixed(2) + ' 条';
   }},
   sec:  {lb: '元/秒', low: true,  f: function(v){ return v.toFixed(3); }},
   pay:  {lb: '该周期实付', low: true,  f: function(v){ return '\u00a5' + Math.round(v).toLocaleString(); }}
@@ -2278,8 +2268,8 @@ function renderPareto(){
 
 /* 指标元信息：标题、副标、轴方向 —— 用户要求「切指标时标题要变成解释标题」 */
 var METAM = {
-  cost: ['单条成本', '按用满订阅积分时的平均单条成本排名，越低越省。'],
-  cap:  ['可生成条数', '按订阅积分可生成的条数排名，越多越靠前。'],
+  cost: ['每分钟成本', '按用满订阅积分时折合的每分钟成本排名。'],
+  cap:  ['可生成时长', '按订阅积分可生成的累计时长排名。'],
   sec:  ['每秒成本', '按每秒视频的成本排名，越低越省。'],
   pay:  ['周期实付', '按选定会员周期的首期实付排名，越低越省。']
 };
@@ -2315,7 +2305,7 @@ document.addEventListener('DOMContentLoaded', function(){
   function onSlide(el){
     if(!el) return;
     el.addEventListener('input', function(){
-      NMON = sliderToN(parseInt(el.value, 10) || 1);   /* NMON 的唯一更新点 */
+      NMON = sliderToN(el.valueAsNumber);
       CQ_LAST = null;
       syncSlider(false);                                /* 量程/文字跟上，不回写 value */
       linkN(NMON, el);
@@ -2330,9 +2320,11 @@ document.addEventListener('DOMContentLoaded', function(){
   var nIn = document.getElementById('nv');
   if(nIn){
     var applyN = function(){
-      var raw = parseInt(nIn.value, 10);
-      if(isNaN(raw)) { syncSlider(false); return; }
-      NMON = sliderToN(Math.max(0, Math.min(200 * capMul(PK), raw)));
+      if(!nIn.validity.valid || !Number.isFinite(nIn.valueAsNumber)) {
+        nIn.value = nToSlider(NMON);
+        return;
+      }
+      NMON = sliderToN(nIn.valueAsNumber);
       CQ_LAST = null;
       syncSlider(true);
       linkN(NMON, null);
@@ -2588,7 +2580,7 @@ def nav(active):
     resource_group = " current" if active in {"glossary", "prompts"} else ""
     desktop = (f'<details class="nav-group{cost_group}"><summary>成本榜</summary>'
                f'<div class="nav-submenu">{items["home"]}<a href="index.html#benchmark-board">完整榜单</a>'
-               f'</div></details>{items["compare"]}{items["cost"]}{items["cycles"]}'
+               f'</div></details>{items["compare"]}{items["cost"]}{items["promotions"]}{items["cycles"]}'
                f'<details class="nav-group{resource_group}"><summary>资料</summary>'
                f'<div class="nav-submenu">{items["glossary"]}{items["prompts"]}</div></details>')
     mobile = "".join(items.values())
@@ -2650,8 +2642,8 @@ for _k, _lbl, _mo, _f in PERIODS:
         + table([("#", "v"), ("平台", None), (T("jifenDang", "档位"), None), (PT_HEAD[_k][0], "p"),
                  ('<span data-caph="1">' + T("yueChanNeng") + '</span><br>'
                  '<span class=hm>该周期积分 ÷ 单条消耗</span>', "v"),
-                 (T("danTiaoChengBen") + "<br><span class=hm>用满产能 / 该产量</span>", "v"),
-                 (T("yuanMiao"), None)],
+                 (T("yuanFenZhong", "每分钟成本") + "<br><span class=hm>用满产能 / 当前用量</span>", "v"),
+                 (T("danTiaoChengBen", f"{SEC_PER_CLIP} 秒成本"), None)],
                 MAIN_TB[_k], "tw scroll-y tw-main", _tid)
         + "</div>\n")
 
@@ -2753,6 +2745,9 @@ def membership_price(option, currency, price_key, renewal_key, period):
     first_month = option.get("firstMonthCredits", {}).get(period)
     if first_month is not None and first_month != option["credits"]:
         extra.append(f'首月 {first_month:,} 积分')
+    price_date = option.get("priceDates", {}).get(period)
+    if price_date:
+        extra.append(f'报价 {escape(price_date)}')
     return f'<td class="num">{cash(pay, currency)}<br><small>{" · ".join(extra)}</small></td>'
 
 
@@ -2768,34 +2763,46 @@ for plan in COST["plans"]:
             anchor = f' id="{membership_anchor(plat)}"'
             membership_platforms.add(plat)
         points = f'{monthly:,} / 月'
-        if plat == "Seko":
-            points += f'<br><small>{12 * monthly:,} / 年（年卡）</small>'
+        if "y" in UPFRONT_PERIODS.get(plat, []):
+            points = f'{12 * monthly:,} 分 / 年<br><small>年付一次到账</small>'
         if option.get("modelUnsupported"):
             points += '<br><small>不支持对比模型</small>'
+        plan_key = f"{plat}/{plan['tier']}/{monthly}"
         membership_rows += (
             f'<tr{anchor} data-membership="{escape(plat)}"><td>{plogo(plat)}{source_link(plat, REVIEW[plat]["url"])}</td>'
-            f'<td>{escape(plan["tier"])}</td><td class="num">{points}</td>'
+            f'<td>{escape(plan["tier"])}</td><td class="membership-credit-record" '
+            f'data-membership-credits="{escape(plan_key, quote=True)}">{points}</td>'
             f'{membership_price(option, currency, "m", "mRenewal", "m")}'
             f'{membership_price(option, currency, "q", "qRenewal", "q")}'
             f'{membership_price(option, currency, "price", "renewal", "y")}</tr>'
         )
 
 def membership_details(back_href=None):
-    back_link = f'\n      <a href="{escape(back_href, quote=True)}">返回当前榜单</a>' if back_href else ""
+    back_link = f'\n      <a id="membership-back" href="{escape(back_href, quote=True)}">返回成本榜</a>' if back_href else ""
     return f"""
 <details id="membership-prices" style="margin:14px 0">
   <summary>{len(PLATFORMS)} 家平台会员价格与积分档<span class="chev">›</span></summary>
   <div class="dbody">
-    <p>月付、季付和年付均显示整个周期的首期价格。¥ 为人民币，$ 为美元。首购、优惠券和续费条件见各平台活动及截图。</p>
+    <p>月付、季付和年付均列整个周期的报价快照。¥ 为人民币，$ 为美元。最新优惠见<a href="promotions.html">限时活动</a>。</p>
     <div class="record-tools">
       <label class="record-filter">平台
         <select id="membership-platform">
           <option value="">全部平台</option>
           {"".join(f'<option>{escape(p)}</option>' for p in PLATFORMS)}
         </select>
-      </label>{back_link}
+      </label>
+      <div class="membership-credit-controls" id="membership-credit-controls" hidden>
+        <label class="record-filter">生成规格<select id="membership-credit-spec">
+          {"".join(f'<option value="{i}">{escape(label)}</option>' for i, label in enumerate(CANVAS["columns"]))}
+        </select></label>
+        <label class="record-filter">产能周期<select id="membership-credit-period">
+          {"".join(f'<option value="{key}">{label}</option>' for key, label, _, _ in PERIODS)}
+        </select></label>
+        <span>Seedance 2.5 · 16:9 · 全能参考 · {SEC_PER_CLIP} 秒/次</span>
+      </div>{back_link}
     </div>
-    {table([("平台", None), ("会员", None), ("基础积分", None), ("月付", None), ("季付", None), ("年付", None)], membership_rows, "tw records-table")}
+    {table([("平台", None), ("会员", None), ("积分与产能", None), ("月付", None), ("季付", None), ("年付", None)], membership_rows, "tw records-table")}
+    <p class="canvas-footnote">按基础额度估算整条视频。分月发放的全周期产能按月取整，一次到账的按全期额度取整。</p>
   </div>
 </details>
 """
@@ -2848,7 +2855,10 @@ for plat, readings in CANVAS["rows"].items():
             if "label" in reading:
                 note = (f'<small class="canvas-meta">{source_link(reading["label"], reading["url"])}'
                         f' · {escape(reading["date"])}</small><small class="canvas-meta">{escape(reading["detail"])}</small>')
-        cells.append(f'<td {column} data-canvas-credit="{credits}"><strong>{credits:,}</strong>{note}{links}</td>')
+        minute_credits = credits * PER_MINUTE
+        cells.append(f'<td {column} data-canvas-credit="{credits}" data-canvas-minute-credit="{minute_credits:g}">'
+                     f'<strong>{minute_credits:,.0f} 积分/分钟</strong>'
+                     f'<small class="canvas-meta">{SEC_PER_CLIP} 秒扣 {credits:,} 分</small>{note}{links}</td>')
     canvas_rows += f'<tr><th scope="row">{platform_label}</th>{"".join(cells)}</tr>'
     for key, label, months, _ in PERIODS:
         options = [r for r in COMPARISON_ROWS if r["plat"] == plat and key in r["byP"]]
@@ -2869,33 +2879,36 @@ for plat, readings in CANVAS["rows"].items():
             provenance = '<small class="canvas-meta">扣分沿用留档</small>' if isinstance(reading, dict) and "sourceDate" in reading else ""
             if isinstance(reading, dict) and "label" in reading:
                 provenance = f'<small class="canvas-meta">{escape(reading["label"])} · {escape(reading["detail"])}</small>'
-            cells.append(f'<td {column} data-canvas-cost="{price:.2f}"><strong>¥{f2(price)}</strong>{provenance}</td>')
+            minute_cost = price * PER_MINUTE
+            cells.append(f'<td {column} data-canvas-cost="{price:.2f}" data-canvas-minute-cost="{minute_cost:.2f}">'
+                         f'<strong>¥{f2(minute_cost)}/分钟</strong>'
+                         f'<small class="canvas-meta">{SEC_PER_CLIP} 秒 ¥{f2(price)}</small>{provenance}</td>')
         canvas_cost_rows += (
             f'<tr data-canvas-period="{key}"><th scope="row">{platform_label}'
             f'<small class="canvas-unfiltered-period"> · {label}</small></th>{"".join(cells)}</tr>'
         )
 CANVAS_DETAILS = f"""
 <details id="canvas-comparison">
-  <summary>画布扣分与单条成本<span class="chev">›</span></summary>
+  <summary>画布扣分与每分钟成本<span class="chev">›</span></summary>
   <div class="dbody" id="canvas-data">
-    <p class="canvas-context">比较基准为 Seedance 2.5、30 秒、16:9、全能参考。费率折算的适用条件见各格，补证更新于 {CANVAS["date"]}。</p>
+    <p class="canvas-context">参考规格为 Seedance 2.5、16:9、全能参考、{SEC_PER_CLIP} 秒/次。每分钟指标按相同任务的累计时长折算。</p>
     <div class="canvas-controls" hidden>
       <label class="record-filter">模型<select id="canvas-model">
         {"".join(f'<option value="{i}">{name}</option>' for i, name in enumerate(canvas_model_names))}
       </select></label>
       <label class="record-filter">对比项<select id="canvas-measure">
-        <option value="credits">生成扣分</option><option value="cost">单条成本</option>
+        <option value="credits">每分钟积分</option><option value="cost">每分钟成本</option>
       </select></label>
-      <label class="record-filter" id="canvas-period-field" hidden>会员周期<select id="canvas-period">
+      <div id="canvas-period-field" hidden><label class="record-filter">会员周期<select id="canvas-period">
         {"".join(f'<option value="{key}">{label}</option>' for key, label, _, _ in PERIODS)}
-      </select></label>
+      </select></label></div>
     </div>
     <div data-canvas-view="credits">
-      {canvas_table(canvas_rows, "不同分辨率的生成扣分")}
+      {canvas_table(canvas_rows, "各分辨率的分钟积分与原始任务扣分")}
       <p class="canvas-footnote">「需会员」表示采集账号看不到扣分。划线数字为画布当时显示的原扣分。</p>
     </div>
     <div data-canvas-view="cost">
-      {canvas_table(canvas_cost_rows, "各平台各周期最低单条成本")}
+      {canvas_table(canvas_cost_rows, "各平台各周期最低每分钟成本")}
       <p class="canvas-footnote">仅在费率适用的档位内，按所选周期最低单位积分成本估算。金额为人民币。</p>
     </div>
     <h3>其他规格与用户样本</h3>
@@ -2911,7 +2924,7 @@ src_rows = "".join(
     f'<tr><td>{source_link(x["page"], x.get("url"))}</td><td style="white-space:normal">{escape(x["data"])}</td></tr>'
     for x in COST["sources"])
 
-offer_rows = ""
+review_rows = ""
 for plat, review in REVIEW.items():
     state = BASELINE_READINGS[plat]
     reading_label = f'{CPV[plat]:,}' if plat in CPV else canvas_states.get(state, state)
@@ -2921,47 +2934,21 @@ for plat, review in REVIEW.items():
     if isinstance(state, dict) and "label" in state:
         date_label = f'<br><small>{escape(state["date"])} · {escape(state["label"])}</small>'
     note = review.get("creditNote", "")
-    offer_rows += (
+    sources = " · ".join(source_link(s["label"], s["url"]) for s in review.get("priceSources", []))
+    review_rows += (
         f'<tr><td>{source_link(plat, review["url"])}'
         f'<br><small>报价 {review["priceDate"]}</small></td>'
-        f'<td style="white-space:normal">{escape(review["offer"])}'
+        f'<td style="white-space:normal">{escape(review["pricingNote"])}'
+        + (f'<br><small>{sources}</small>' if sources else "")
         + (f'<br><small>{escape(note)}</small>' if note else "")
         + f'</td><td class="num">{reading_label}{date_label}</td></tr>'
     )
-offer_benefit_rows = ""
-for benefit in COST.get("offerBenefits", []):
-    key = benefit["period"]
-    r = next(r for r in COMPARISON_ROWS if r["plat"] == benefit["platform"] and
-             r["monthly"] == benefit["credits"] and key in r["byP"])
-    p = r["byP"][key]
-    extra_credits = benefit.get("bonusCredits", 0)
-    extra_clips = benefit.get("bonusClips", 0)
-    gift = f"{extra_credits:,} 积分" if extra_credits else f"{extra_clips} 条"
-    bonus_attr = ""
-    costs = '<td class="num">扣分待核实</td><td class="num">—</td>'
-    if "per" in r and (not extra_clips or benefit.get("resolution") == DEFAULT_RESOLUTION):
-        baseline_clips = p["cap"] * MONTHOF[key]
-        cost_with_bonus = p["payCNY"] / (baseline_clips + extra_credits / r["per"] + extra_clips)
-        bonus_attr = f' data-bonus-cost="{cost_with_bonus:.2f}"'
-        costs = f'<td class="num">¥{f2(p["perVideo"])}</td><td class="num strong">¥{f2(cost_with_bonus)}</td>'
-    elif extra_clips:
-        costs = '<td class="num" colspan="2">赠送条数仅适用 720p</td>'
-    offer_benefit_rows += (
-        f'<tr{bonus_attr}><td>{r["plat"]} {tname(r)}</td>'
-        f'<td>{"年付" if key == "y" else "季付"}</td>'
-        f'<td class="num">{CU[r["cur"]]}{p["pay"]:,}</td><td>{gift}</td>'
-        f'{costs}</tr>'
-    )
 
-OFFER_DETAILS = f"""
-<details id="offers" style="margin:14px 0">
-  <summary>平台活动、生成积分与数据出处<span class="chev">›</span></summary>
+REVIEW_DETAILS = f"""
+<details id="pricing-sources" style="margin:14px 0">
+  <summary>平台报价与积分来源<span class="chev">›</span></summary>
   <div class="dbody">
-    {table([("平台官网", None), ("活动与订阅政策", None), (BASELINE_LABEL + " / 30 秒", None)], offer_rows, "tw")}
-    <h3>可量化赠送对首期成本的影响</h3>
-    <p>同规格赠送计入首期估算，假设积分和赠送条数均在有效期内用完。即梦 720p 赠片单独列示。</p>
-    {table([("平台与档位", None), ("周期", None), ("首期实付", None), ("已核对赠送", None),
-            ("基础成本 / 条", None), ("计入该赠送 / 条", None)], offer_benefit_rows, "tw")}
+    {table([("平台官网", None), ("价格口径与采集说明", None), (BASELINE_LABEL + " / 30 秒", None)], review_rows, "tw")}
   </div>
 </details>
 """ if REVIEW else ""
@@ -3070,10 +3057,11 @@ def kpis_for(key):
     #   标签行＝「季付最优 · 即梦超级」  说明行＝「¥8,189 换 273 条」
     # 档位名去掉「会员」与积分档后缀（表里有全称），否则两行都放不下。
     _short = best["tier"].replace("会员", "")
-    out = [(f'{_pn}最优 · {best["plat"]}{_short}', f'¥{f2(_b["perVideo"])}',
-            f'¥{_b["payCNY"]:,.0f} 换 {_b["cap"] * _mo:,.0f} 条', True)]
+    out = [(f'{_pn}最优 · {best["plat"]}{_short}', f'¥{f2(_b["perVideo"] * PER_MINUTE)}/分钟',
+            f'¥{_b["payCNY"]:,.0f} 换 {_b["cap"] * _mo / PER_MINUTE:,.1f} 分钟', True)]
     _u = {"y": "/年", "q": "/季", "m": "/月"}[key]
-    for n, lbl in ((30, "30 条/月 · 最省"), (90, "90 条/月 · 最省")):
+    for n in (30, 90):
+        lbl = f"{n / PER_MINUTE:g} 分钟/月 · 最省"
         c = cheapest_for(n)
         if c:
             # data-n 供前端按产能口径幂等重建标签 —— 没有它就只能单向替换，
@@ -3147,6 +3135,7 @@ for _k, _lbl, _mo, _f in PERIODS:
 # ═══════════ 反查结果的服务端初始态（N=30）═══════════
 _init_s = best_single(30)
 _init_c = best_combo(30)
+_init_annual_minutes = CQ_DEFAULT * MONTHOF["y"] / PER_MINUTE
 _init_combo_html = ""
 if _init_s:
     _init_combo_html += (
@@ -3155,8 +3144,8 @@ if _init_s:
         f'{_init_s["row"]["plat"]} {_init_s["row"]["tier"]}'
         f'{" × " + str(_init_s["n"]) if _init_s["n"] > 1 else ""}</td>'
         f'<td class="num strong" data-l="该周期支出">¥{_init_s["total"]:,.0f}</td>'
-        f'<td class="num" data-l="实际产能">{_init_s["cap"]:.1f} 条/月</td>'
-        f'<td class="num" data-l="单条成本">¥{_init_s["total"]/30:,.0f}</td></tr>')
+        f'<td class="num" data-l="实际产能">{_init_s["cap"] / PER_MINUTE:.1f} 分钟/月</td>'
+        f'<td class="num" data-l="每分钟成本">¥{_init_s["total"] / _init_annual_minutes:,.2f}</td></tr>')
 if _init_c:
     _lbl = '<span class="combo-plus">+</span>'.join(
         f'<span class="dot" style="background:{u["r"]["color"]}"></span>'
@@ -3168,9 +3157,9 @@ if _init_c:
         f'<tr><td>组合订阅最省<br><span class="sub">可跨平台 + 同平台多账号</span></td>'
         f'<td data-l="档位组合">{_lbl}<span class="combo-note">共 {_acct} 个账号 · {_np} 个平台</span></td>'
         f'<td class="num strong" data-l="该周期支出">¥{_init_c["total"]:,.0f}</td>'
-        f'<td class="num" data-l="实际产能">{_init_c["cap"]:.1f} 条/月 '
+        f'<td class="num" data-l="实际产能">{_init_c["cap"] / PER_MINUTE:.1f} 分钟/月 '
         f'<span class="sub">合计产能</span></td>'
-        f'<td class="num" data-l="单条成本">¥{_init_c["total"]/30:,.0f}</td></tr>')
+        f'<td class="num" data-l="每分钟成本">¥{_init_c["total"] / _init_annual_minutes:,.2f}</td></tr>')
 
 
 
@@ -3351,7 +3340,7 @@ def page(title, desc, nav_html, body, cost_js=False, canon=None, extra_css="", e
 
 METRIC_IDX = {"cost": 0, "cap": 1, "sec": 2, "pay": 3}
 METRIC_LOW = {"cost": True, "cap": False, "sec": True, "pay": True}   # 越低越好?
-METRIC_UNIT = {"cost": "元/条", "cap": "条/月", "sec": "元/秒", "pay": "元"}
+METRIC_UNIT = {"cost": "元/分钟", "cap": "分钟/月", "sec": "元/秒", "pay": "元"}
 # 两轴＝（月产能 × 当前指标），两个轴都按【优度】画 —— 右上角永远最好。
 # ⚠ 曾经的配对是「该周期实付 × 当前指标」，但实付与产能强正相关：
 #   花得多才做得多，于是点云从左上斜到右下，**【右上角是空的】**，
@@ -3368,9 +3357,9 @@ def _title(m):
 
 def _fmt_axis(metric, v):
     if metric == "cost":
-        return f"¥{v:,.2f}"
+        return f"¥{v * PER_MINUTE:,.2f}/分钟"
     if metric == "cap":
-        return f"{v:,.2f} 条"
+        return f"{v / PER_MINUTE:,.2f} 分钟"
     if metric == "sec":
         return f"{v:.3f}"
     return f"¥{v:,.0f}"
@@ -3494,7 +3483,7 @@ cycles_body = f"""
     <div class="cycle-toolbar">
       <div class="cycle-axis">
         <div class="segv" id="metricSeg" role="group" aria-label="排名指标">
-          <button type="button" class="on" data-m="cost" aria-pressed="true">单条成本</button>
+          <button type="button" class="on" data-m="cost" aria-pressed="true">每分钟成本</button>
           <button type="button" data-m="cap" aria-pressed="false">每月可生成</button>
           <button type="button" data-m="sec" aria-pressed="false">元/秒</button>
           <button type="button" data-m="pay" aria-pressed="false">该周期实付</button>
@@ -3531,12 +3520,12 @@ cycles_body = f"""
       </details>
     </div>
     <header class="cycle-board-head">
-      <div><h2 id="cycTitle">单条成本排名</h2><p class="vsub" id="cycSub">用满订阅积分时的平均单条成本。</p></div>
+      <div><h2 id="cycTitle">每分钟成本排名</h2><p class="vsub" id="cycSub">用满订阅积分时的平均每分钟成本。</p></div>
       <span id="cycChip">{len(ROWS)} 档</span>
-      <span id="cycNow">单条成本 · 月付 · 最优在前</span>
+      <span id="cycNow">每分钟成本 · 月付 · 最优在前</span>
     </header>
   <div class="cycle-columns">
-    <span>平台与档位</span><span>相对表现 · 越长越好</span><span id="cycMetricColumn">单条成本</span>
+    <span>平台与档位</span><span>相对表现 · 越长越好</span><span id="cycMetricColumn">每分钟成本</span>
   </div>
   <div class="chart" id="chart">{chart_rows("cost", _DEFAULT_K)}</div>
   </div>
@@ -3548,7 +3537,8 @@ cycles_body = f"""
   <div class="dbody">
     {membership_details().strip()}
     {CANVAS_DETAILS.strip()}
-    {OFFER_DETAILS.strip()}
+    {REVIEW_DETAILS.strip()}
+    <p id="offers"><a href="promotions.html">查看限时活动与归档</a></p>
   </div>
 </details>
 
@@ -3598,8 +3588,8 @@ cycles_body = f"""
     <div class="dbody">
       <b>归一化链条：</b><br>
       ① <code>本币/积分 = 该周期实付总额 ÷ (该周期月积分 × 周期月数)</code>　<span style="color:#8A9098">年付取 12、季付取 3、月付取 1</span><br>
-      ② <code>单条成本 = 本币/积分 × 每条消耗积分</code> ← 唯一可跨平台比较的价格<br>
-      ③ <code>月产能 = 月积分 ÷ 每条消耗积分</code><br>
+      ② <code>单条成本 = 本币/积分 × 每条消耗积分</code>。每分钟成本为单条成本 × 60 ÷ {SEC_PER_CLIP}。<br>
+      ③ <code>月产能 = 月积分 ÷ 每条消耗积分</code>。月产能对应的分钟数为条数 × {SEC_PER_CLIP} ÷ 60。<br>
       ④ USD 档位按 <code>1 USD = {RATE} CNY</code>（{COST["fx"]["asOf"]} CFETS 中间价）折算<br><br>
       <b>数据范围：</b>已覆盖 <b>{SCOPE["current"]}</b>（{SCOPE_COVERED}）；{SCOPE_PENDING}尚未纳入。<br><br>
       <b>口径校验：</b>{COST["officialRateNote"]}
@@ -3620,9 +3610,9 @@ cycles_body = f"""
     <summary>单条积分消耗与规格<span class="chev">›</span></summary>
     <div class="dbody">
       <p>{SPEC}</p>
-      {table([("平台", None), ("单条积分", None)],
+      {table([("平台", None), ("每分钟积分", None), (f"{SEC_PER_CLIP} 秒积分", None)],
              "".join(f'<tr><td><span class="dot" style="background:{COLOR[p]}"></span>{p}</td>'
-                     f'<td class="num strong">{CPV[p]:,}</td></tr>' for p in CPV), "tw")}
+                     f'<td class="num strong">{CPV[p] * PER_MINUTE:,.0f}</td><td class="num">{CPV[p]:,}</td></tr>' for p in CPV), "tw")}
     </div>
   </details>
   <details>
@@ -3644,15 +3634,27 @@ cycles_body = f"""
 {foot()}
 """
 
-HOME_VIEW, HOME_JS = compare_view(COMPARISON_ROWS, CANVAS["rows"], UPDATED, PERIODS, COLOR, PLAT_LG, records_page="cost.html")
+OVERVIEW_PRICE_EXAMPLES = {
+    campaign["platform"]: {
+        "href": "promotions.html#" + campaign["id"],
+        "detail": f'720p 活动参考 · 低至 ${campaign["minimumUsdPerSecond"] * 60:.2f}/分钟',
+    }
+    for campaign in PROMOTIONS["campaigns"] if "minimumUsdPerSecond" in campaign
+}
+HOME_VIEW, HOME_JS = compare_view(COMPARISON_ROWS, CANVAS["rows"], UPDATED, PERIODS, COLOR, PLAT_LG,
+                                  UPFRONT_PERIODS, SEC_PER_CLIP, records_page="cost.html",
+                                  price_examples=OVERVIEW_PRICE_EXAMPLES)
 WORKSPACE_VIEW, WORKSPACE_JS = compare_view(
-    COMPARISON_ROWS, CANVAS["rows"], UPDATED, PERIODS, COLOR, PLAT_LG, records_page="cost.html", workspace=True
+    COMPARISON_ROWS, CANVAS["rows"], UPDATED, PERIODS, COLOR, PLAT_LG, UPFRONT_PERIODS, SEC_PER_CLIP,
+    records_page="cost.html", workspace=True
 )
-MEMBERSHIP_VIEW, MEMBERSHIP_JS = membership_budget_view(COMPARISON_ROWS, CANVAS["rows"], PERIODS, COLOR, PLAT_LG)
+MEMBERSHIP_DATA = compare_dataset(COMPARISON_ROWS, CANVAS["rows"], PERIODS, COLOR, PLAT_LG, "cost.html",
+                                  UPFRONT_PERIODS, SEC_PER_CLIP)
+MEMBERSHIP_VIEW, MEMBERSHIP_JS = membership_budget_view(MEMBERSHIP_DATA)
 RECORD_PANELS = [
     ("membership-prices", "会员价格", membership_details('index.html#compare-results')),
     ("canvas-comparison", "画布扣分", CANVAS_DETAILS),
-    ("offers", "活动优惠", OFFER_DETAILS),
+    ("pricing-sources", "数据口径", REVIEW_DETAILS),
     ("pricing-evidence", "采集截图", EVIDENCE_DETAILS),
 ]
 RECORD_TABS = "".join(f'<a href="#{key}">{name}</a>' for key, name, content in RECORD_PANELS if content)
@@ -3664,7 +3666,7 @@ cost_body = f"""
     <h1 id="compare-records-title">会员报价与来源</h1>
     <p>按预算看能生成多少条，再核对会员报价与画布扣分。</p></div>
     <nav class="compare-jump-links" aria-label="价格页导航">
-      <a href="index.html">查看成本榜</a><a href="#record-sections">原始报价与来源</a>
+      <a href="promotions.html">限时活动</a><a href="#record-sections">原始报价与来源</a>
     </nav>
   </header>
 {MEMBERSHIP_VIEW}
@@ -3674,13 +3676,13 @@ cost_body = f"""
   <div class="record-panels" id="record-panels">
 {RECORD_CONTENT}
   </div>
-  <p class="records-note">{BASELINE_NOTE}</p>
+  <p class="records-note" id="offers">{BASELINE_NOTE} <a href="promotions.html">查看限时活动与归档</a></p>
 </main>
 <details id="more" class="compare-advanced">
   <summary>进阶对比与多账号方案<span class="chev">›</span></summary>
   <div class="dbody"><a href="cycles.html">查看动态排名及完整计算方法</a></div>
   <div class="mobar">
-    <span class="mosum" id="moSum">全档位对比 · 年付 · 30 条/月 · 6/6 平台</span>
+    <span class="mosum" id="moSum">全档位对比 · 月付 · {30 / PER_MINUTE:g} 分钟/月</span>
     <button type="button" id="moOpen" aria-label="调整周期、月产量与平台筛选"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M1 4.2h7M11.6 4.2H14M1 10.8h2.4M7 10.8h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9.8" cy="4.2" r="1.9" stroke="currentColor" stroke-width="1.7"/><circle cx="5.2" cy="10.8" r="1.9" stroke="currentColor" stroke-width="1.7"/></svg>调整</button>
   </div>
 <div class="app">
@@ -3711,7 +3713,7 @@ cost_body = f"""
   <div class="sgroup" data-mo="both">
     <div class="sgt">产能显示单位<span class="sgchip">每月</span></div>
     <div class="segv" id="capSeg" role="tablist" aria-label="产能口径">
-      <button type="button" class="on" data-cap="m" role="tab">每月<s>按 91 条/月显示</s></button>
+      <button type="button" class="on" data-cap="m" role="tab">每月<s>按月显示生成分钟</s></button>
       <button type="button" data-cap="p" role="tab">整个周期<s>按 ×3 / ×12 显示</s></button>
     </div>
     <div class="srow" style="margin-top:8px">
@@ -3719,35 +3721,34 @@ cost_body = f"""
     </div>
   </div>
   <div class="sgroup" data-mo="both">
-    <div class="sgt" id="nLbl">月产量</div>
-    <input type="range" id="tgt" class="cqr" min="1" max="200" step="1" value="30" aria-label="月产量">
+    <div class="sgt" id="nLbl">月生成时长</div>
+    <input type="range" id="tgt" class="cqr" min="{1 / PER_MINUTE:g}" max="{200 / PER_MINUTE:g}" step="{1 / PER_MINUTE:g}" value="{30 / PER_MINUTE:g}" aria-label="目标生成分钟数">
     <div class="srow">
-      <span class="nval"><input type="number" id="nv" class="nvi" min="1" max="2400" step="1"
-        inputmode="numeric" aria-label="产量"><i id="nU">条/月</i></span>
-      <span class="sub" id="ndur">900 秒 ≈ 15 分钟</span>
+      <span class="nval"><input type="number" id="nv" class="nvi" min="0.01" max="{200 / PER_MINUTE:g}" step="0.01"
+        inputmode="decimal" aria-label="生成分钟数"><i id="nU">分钟/月</i></span>
+      <span class="sub" id="ndur">按 30 次生成 · {30 / PER_MINUTE:g} 分钟</span>
     </div>
     <span class="presets" id="presets">
-      <button type="button" class="cqp" data-n="5">5</button>
-      <button type="button" class="cqp on" data-n="30">30</button>
-      <button type="button" class="cqp" data-n="100">100</button>
+      <button type="button" class="cqp" data-n="10">{10 / PER_MINUTE:g} 分钟</button>
+      <button type="button" class="cqp on" data-n="30">{30 / PER_MINUTE:g} 分钟</button>
+      <button type="button" class="cqp" data-n="60">{60 / PER_MINUTE:g} 分钟</button>
     </span>
   </div>
   <div class="sgroup" data-mo="lookup">
     <div class="sgt">按项目反查<span class="sgchip">总量 ÷ 工期</span></div>
     <div class="pj" id="pjBox">
-      <div class="pjh">只知道总量和截止日也能用<span>—— 结果写进上面的月产量</span></div>
+      <div class="pjh">按项目需要的总分钟数与工期计算<span>结果可应用到月生成时长</span></div>
       <div class="prow">
         <span class="budlbl">总量</span>
-        <span class="nval"><input type="number" id="pjN" class="nvi budn" min="1" step="1"
-          inputmode="numeric" value="60" aria-label="总产量"><i>条</i></span>
+        <span class="nval"><input type="number" id="pjN" class="nvi budn" min="0.01" step="0.01"
+          inputmode="decimal" value="30" aria-label="总生成分钟数" required><i>分钟</i></span>
         <span class="budlbl">工期</span>
         <span class="nval"><input type="number" id="pjM" class="nvi budn" min="1" step="1"
-          inputmode="numeric" value="3" aria-label="工期月数"><i>个月</i></span>
+          inputmode="numeric" value="3" aria-label="工期月数" required><i>个月</i></span>
       </div>
-      <button type="button" class="pjgo" id="pjGo">算出月产量并应用</button>
-      <div class="pjout" id="pjOut">= 20 条/月</div>
-      <div class="pjnote">填的是<b>需生成条数</b>（请先按自己的经验把成片条数放大，含废片余量）——
-        本站不替你估算出片率。</div>
+      <button type="button" class="pjgo" id="pjGo">应用月生成时长</button>
+      <div class="pjout" id="pjOut">= 10 分钟/月</div>
+      <div class="pjnote">填写<b>需生成的总时长</b>，将计划重做的时长一并计入。</div>
     </div>
   </div>
   <div class="sgroup" data-mo="rank">
@@ -3806,10 +3807,10 @@ cost_body = f"""
 
 <div class="vpanel on" data-view="all" id="table">
   <div class="reco">
-    <div class="recot">按左栏月产量反查 · 最省方案<span>1 条 = {SEC_PER_CLIP} 秒；改月产量或周期，这里即时重算</span></div>
+    <div class="recot">按月生成分钟数反查 · 最省方案<span>以每次 {SEC_PER_CLIP} 秒核算完整任务</span></div>
     <div class="tw tw-rec"><table><thead><tr>
       <th>方案类型</th><th>档位组合</th><th class="ctr">该周期支出</th>
-      <th class="ctr">实际产能</th><th class="ctr">单条成本</th></tr></thead>
+      <th class="ctr">实际产能</th><th class="ctr">每分钟成本</th></tr></thead>
       <tbody id="rec">{_init_combo_html}</tbody></table></div>
 
 
@@ -3820,11 +3821,11 @@ cost_body = f"""
       <summary>组合订阅怎么算的<span class="chev">›</span></summary>
       <div class="dbody">
         跨平台混合求解（无界背包）：允许不同平台档位叠加、同一档位可多份，最多 {4} 份。
-        多账号运营成本未计入，且按各档月产能向下取整（保守估计）。全场单档上限 {MAX_CAP:.0f} 条/月。
+        按各档可生成的整次任务估算，全场单档上限约 {MAX_CAP / PER_MINUTE:.1f} 分钟/月。
       </div>
     </details>
   </div>
-    <div class="vptitle">全部档位 · 按「该周期支出」排名<span>名次＝<b style="color:#D1FE17">该周期总支出</b>由低到高（你实际要掏的钱），不是单条成本 —— 所以单价更低但档位更贵的会排在后面。<br>条形越长＝越省；上行＝用满产能的固有单价，下行＝按你当前产量的实际每条 · <b id="coverN" style="color:#D1FE17">—</b><br><b style="color:#D1FE17">测试口径</b>：{SPEC}<br><b style="color:#D1FE17">{T("koujing", "口径")}＝{T("danZhangHao", "单账号单平台")}</b>：1 个平台 + 1 个账号能做出你设定的月产量才算可用；做不到的<b>整行置灰</b>，但<b>名次照常给出</b> —— 名次只反映该周期实付（档位固有属性，与产量无关），否则月产量一旦越过单账号上限，全表零名次、只剩一片灰。需要多账号时请用下方组合订阅。想看<b>按单价</b>排名请到「三周期全清单 · 动态排名」。</span></div>
+    <div class="vptitle">全部档位 · 按当前周期支出排名<span>名次按首期实付向下排列。每分钟成本上行按用满积分估算，下行按所填时长和完整任务估算。<br><b style="color:#D1FE17">参考规格</b> {SPEC}<br>以单平台、单账号核对目标时长。额度不足的档位置灰，<b id="coverN" style="color:#D1FE17">—</b>。</span></div>
   {PT_TABLES}
 </div>
 </div>
@@ -4292,13 +4293,19 @@ PAGES = {
                        extra_js=HOME_JS + DISCLOSURE_JS),
     "cost.html": page("会员报价与来源", f"{len(ROWS)} 个可比较的会员档位，附实测画布扣分、平台活动、采集截图与进阶对比。",
                       nav("cost"), cost_body, cost_js=True, canon="cost", extra_css=COMPARE_CSS,
-                      extra_js=MEMBERSHIP_JS + DISCLOSURE_JS, self_imgs=bool(EVIDENCE)),
-    "compare.html": page("会员方案对比", "按统一规格并排比较会员方案的实付、月产能、单条成本和画布积分。",
+                      extra_js=MEMBERSHIP_JS + DISCLOSURE_JS + RECORD_CHOICES_JS, self_imgs=bool(EVIDENCE)),
+    "promotions.html": page("限时活动", "AI 视频平台的会员折扣、积分消耗优惠和权益归档。",
+                            nav("promotions"), promotions_view(PROMOTIONS, PLATFORMS, CANVAS, plogo, cash,
+                                                              source_link, table, PERIODS, SEC_PER_CLIP) + foot(),
+                            canon="promotions", extra_css=COMPARE_CSS + PROMOTION_CSS,
+                            extra_js=PROMOTION_JS),
+    "compare.html": page("会员方案对比", "按统一规格并排比较会员方案的实付、可生成时长、每分钟成本和画布积分。",
                          nav("compare"), WORKSPACE_VIEW + foot(), canon="compare",
                          extra_css=COMPARE_CSS, extra_js=WORKSPACE_JS + DISCLOSURE_JS),
     "cycles.html": page("三周期全清单", f"{len(ROWS)} 个可选积分档 × 年付/季付/月付三周期，按指标动态排名，附全部原始数据与计算方法。",
                         nav("cycles"), cycles_body, cost_js=True, canon="cycles",
-                        extra_css=COMPARE_CSS, extra_js=DISCLOSURE_JS, self_imgs=bool(EVIDENCE)),
+                        extra_css=COMPARE_CSS, extra_js=DISCLOSURE_JS + membership_ledger_js(MEMBERSHIP_DATA) + RECORD_CHOICES_JS,
+                        self_imgs=bool(EVIDENCE)),
     # ⚠ Cloudflare Pages 的 SPA 回落：输出目录里【有 404.html 就用它】，
     #   没有才回落到 index.html 并返回 200。`_redirects` 那条实测没拦住，
     #   404.html 是更可靠的开关。不挂进 nav，也不参与任何导航高亮。

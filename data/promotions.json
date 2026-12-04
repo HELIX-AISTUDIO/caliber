@@ -1,0 +1,430 @@
+{
+  "checkedAt": "2026-12-04",
+  "campaigns": [
+    {
+      "id": "higgsfield-ultra-dec",
+      "platform": "Higgsfield",
+      "title": "Ultra 年付特惠",
+      "summary": "美国区个人账户年付优惠，支持 Seedance 2.5 积分返还。",
+      "endsAt": "2026-12-08T00:00:00Z",
+      "deadlineBasis": "countdown",
+      "quotes": [
+        {"tier": "Ultra 3K", "monthlyCredits": 3000, "annual": 540, "discount": 65},
+        {"tier": "Ultra 6K", "monthlyCredits": 6000, "annual": 960, "discount": 68},
+        {"tier": "Ultra 9K", "monthlyCredits": 9000, "annual": 1380, "discount": 70}
+      ],
+      "terms": [
+        "折扣以官网对照价为基数。同期 Plus 年付 $360，Ultra 3K、6K、9K 新购首月分别为 $99、$175、$259。地区、税费和续费金额以结算条款为准。",
+        "Ultra 年付另有 Seedance 2.5 积分返还。符合条件的成功任务返 100% 至专用余额，仅可整笔抵扣后续标准版 480p 或 1080p。720p 可赚取返还积分，付款时仍用普通积分。",
+        "Flash、编辑和延长任务无法用返还余额支付。用返还余额、赠送时长或无限权益生成的任务也不累积返还。折扣倒计时与订阅后权益按各自规则执行。"
+      ],
+      "sources": [
+        {"label": "Higgsfield 定价与倒计时", "url": "https://higgsfield.ai/zh/pricing"},
+        {"label": "美元价格表", "url": "https://higgsfield.ai/pricing.md"},
+        {"label": "返积分规则", "url": "https://higgsfield.ai/seedance-cashback-program"}
+      ]
+    },
+    {
+      "id": "tapnow-dec-membership",
+      "platform": "Tapnow",
+      "title": "年付最高 5 折，季付最高 6 折",
+      "summary": "美元银行卡渠道报价，季付和年付均按整期实付列示。",
+      "endsAt": "2026-12-08T16:00:00Z",
+      "deadlineBasis": "countdown",
+      "quotes": [
+        {"tier": "Basic", "monthlyCredits": 1500, "annual": 90, "quarterly": 27},
+        {"tier": "Pro 6K", "monthlyCredits": 6000, "annual": 540, "quarterly": 144},
+        {"tier": "Ultimate 36K", "monthlyCredits": 36000, "annual": 2592, "quarterly": 756},
+        {"tier": "Max 72K", "monthlyCredits": 72000, "annual": 5184, "quarterly": 1512}
+      ],
+      "terms": [
+        "采集时官网另列 Seedance 2.5 扣分低至 7 折。所列年付的 Pro 6K、Ultimate 36K、Max 72K 分别展示 1、3、5 天 Seedance 2.5 无限用，具体资格看所选档和结算页。"
+      ],
+      "sources": [
+        {"label": "TapNow 价格与倒计时", "url": "https://app.tapnow.ai/pricing"}
+      ]
+    },
+    {
+      "id": "libtv-dec-membership",
+      "platform": "libtv",
+      "title": "年卡加赠与 Flash 消耗优惠",
+      "summary": "官网首页显示指定年卡最高减 ¥1,300，部分档位合计可享 15 个月会员并加赠积分。",
+      "endsAt": "2026-12-07T16:00:00Z",
+      "deadlineBasis": "countdown",
+      "terms": [
+        "页面宣传 Seedance 2.5 Flash 年卡低至 ¥0.05/秒、月卡低至 ¥0.25/秒。套餐、分辨率和参考条件以登录后的活动细则为准。"
+      ],
+      "sources": [
+        {"label": "LibTV 首页活动与倒计时", "url": "https://www.liblib.tv/"}
+      ]
+    },
+    {
+      "id": "jimeng-flash-dec",
+      "platform": "即梦",
+      "title": "Seedance 2.5 Flash 720p 免积分",
+      "summary": "指定高级或超级会员套餐列有 7 天权益。购买截止日和权益到账后的可用天数分别计算。",
+      "endsAt": "2026-12-08T00:00:00+08:00",
+      "deadlineBasis": "day",
+      "terms": [
+        "仅限即梦网页版的视频生成与画布，单账号同时运行 1 个任务。适用档位、参与次数及会员有效状态以官方规则为准。"
+      ],
+      "sources": [
+        {"label": "即梦官方会员权益", "url": "https://jimeng.jianying.com/?enter_from=navigation_bar&from_article_url_path=/resource/ai-character-art&from_page=article_page"}
+      ]
+    },
+    {
+      "id": "jimeng-credits-dec",
+      "platform": "即梦",
+      "title": "标准版 720p 带参扣分优惠",
+      "summary": "11 月 30 日至 12 月 14 日，指定高级和超级会员的 Seedance 2.5 标准版带参考视频分别按 6.2 折和 5 折扣积分。",
+      "endsAt": "2026-12-15T00:00:00+08:00",
+      "deadlineBasis": "day",
+      "terms": [
+        "权益依购买档位发放。官网折算的每秒人民币价格随套餐、赠分和续费条件变化。"
+      ],
+      "sources": [
+        {"label": "即梦官方活动细则", "url": "https://jimeng.jianying.com/?enter_from=navigation_bar&from_article_url_path=/resource/ai-character-art&from_page=article_page"}
+      ]
+    },
+    {
+      "id": "xiaoyunque-credits-dec",
+      "platform": "小云雀",
+      "title": "标准版 720p 带参扣分与年付加赠",
+      "summary": "11 月 30 日至 12 月 14 日，购买指定档位可获 14 天消耗优惠。高级 6.2 折，超级 5 折。",
+      "endsAt": "2026-12-15T00:00:00+08:00",
+      "deadlineBasis": "day",
+      "quotes": [
+        {"tier": "高级 10.2K", "monthlyCredits": 10150, "annual": 4250, "discount": 50},
+        {"tier": "超级 54.6K", "monthlyCredits": 54600, "annual": 19656, "discount": 55}
+      ],
+      "terms": [
+        "高级 10.2K 年付前三个月各加赠 3,000 积分。超级年付页面列示加赠 3 个月会员，前三个月各加赠 49,000 积分，第 4 月起各加赠 5,800 积分。",
+        "上述金额是采集时的首年价。12 月 14 日是消耗优惠的活动日期，年卡首购价和加赠的可领期限以结算页为准。"
+      ],
+      "sources": [
+        {"label": "小云雀会员报价与活动细则", "url": "https://xyq.jianying.com/pricing"}
+      ]
+    },
+    {
+      "id": "updream-dec-membership",
+      "platform": "updream",
+      "title": "双十二年付加赠",
+      "summary": "年卡限时 4 折，前 3 个月积分翻倍，买 1 年得 13 个月会员。",
+      "endsAt": "2026-12-12T16:00:00Z",
+      "deadlineBasis": "countdown",
+      "creditColumn": 1,
+      "quotes": [
+        {"tier": "Pro", "monthlyCredits": 19800, "annual": 949, "discount": 60},
+        {"tier": "Max", "monthlyCredits": 64800, "annual": 3109, "discount": 60},
+        {"tier": "Ultra", "monthlyCredits": 131400, "annual": 6309, "discount": 60}
+      ],
+      "terms": [
+        "月积分列的是套餐基础额度，前 3 个月活动额度分别为 39,600、129,600、262,800 分/月。",
+        "年付首购使用邀请码时，截图列出 Pro、Max、Ultra 分别额外赠送 12,000、48,000、96,000 积分。领取资格与发放规则以会员页为准。"
+      ],
+      "sources": [{"label": "updream 官网活动与倒计时", "url": "https://www.updream.cn/"}]
+    },
+    {
+      "id": "pixtv-720p-offer",
+      "platform": "PixTV",
+      "title": "Seedance 2.5 720p 限时秒价",
+      "minimumUsdPerSecond": 0.048,
+      "terms": [
+        "将官网最低秒价按 Ultra 年付单位积分倒算，约 8 分/秒，即约 240 分/30 秒。依此估算，基础月额度 70,000 分可做约 291 条，用约 69,840 分，余约 160 分。",
+        "倒算取 Ultra 年付 $5,000 ÷ 12 ÷ 70,000 分为基准。官方未明确最低秒价适用档位与任务条件，积分以生成确认页为准。"
+      ],
+      "sources": [{"label": "PixTV 官方会员价目", "url": "https://www.pixtv.ai/zh-CN/ai-marketing-video-generator"}]
+    },
+    {
+      "id": "rhtv-flash-nov",
+      "platform": "RunningHub RHTV",
+      "title": "11 月 Flash 指定会员优惠",
+      "summary": "官网留档的活动期为 11 月 17 日至 30 日。宣传指定会员低至 1 折，约 ¥0.10/秒。",
+      "endsAt": "2026-12-01T00:00:00+08:00",
+      "deadlineBasis": "day",
+      "sources": [
+        {"label": "RunningHub 官方入口", "url": "https://www.runninghub.cn/"}
+      ]
+    }
+  ],
+  "novemberArchive": {
+    "policies": [
+      {
+        "platform": "libtv",
+        "checkedAt": "2026-11-20",
+        "detail": "双 11 返场。年付指定档首 3 月额外共给 4,500–201,000 积分，66K/92K 档分别送 1/3 个月会员。免费生成只适用指定模型和时段。",
+        "url": "https://www.liblib.tv/"
+      },
+      {
+        "platform": "Neowow",
+        "checkedAt": "2026-11-20",
+        "detail": "双 11 返场。PLUS 首月 ¥30。部分档位首月额外到账，月积分按月发放并到期清零。ULTRA 年付截图价含 ¥300 会员券，两档分别加送 1 和 2 个月。",
+        "url": "https://neowow.cn/neo-tv"
+      },
+      {
+        "platform": "即梦",
+        "checkedAt": "2026-11-20",
+        "detail": "11 月 16–23 日，高级与超级会员带参考视频的 Seedance 2.5 720p 标准版分别按 6.2 折和 5 折扣积分，Flash 分别按 5.8 折和 3.7 折扣积分。指定年档按月加赠，指定季档另送 5–60 条，每账号限领一次，赠送有效期 29 天。 官网新人年付基础／标准档显示 ¥393／¥1,099，本次登录账号显示 ¥659／¥1,899，以结算页资格为准。",
+        "url": "https://jimeng.jianying.com/"
+      },
+      {
+        "platform": "小云雀",
+        "checkedAt": "2026-11-20",
+        "detail": "11 月 17–23 日，高级与超级会员带参考视频的 Seedance 2.5 720p 标准版分别按 6.2 折和 5 折扣积分，Flash 分别按 5.8 折和 3.7 折扣积分。超级会员年付显示赠 3 个月。赠分随月发放，规则详情见官网。 免费账号画布固定参数另显示标准 720p 为 600 分（划线 780）、样片 480p 为 270 分（划线 300）。",
+        "url": "https://xyq.jianying.com/pricing"
+      },
+      {
+        "platform": "Seko",
+        "checkedAt": "2026-11-20",
+        "detail": "月付首购 ¥39／220／660，页面划线价为 ¥60／300／875。年付显示 8 折，6,000／36,000／120,000 年积分一次到账，有效期一年。官网确认连续包月、包年自动续费，价格页未单列续费金额。",
+        "url": "https://seko.sensetime.com/pricing"
+      },
+      {
+        "platform": "Higgsfield",
+        "checkedAt": "2026-11-20",
+        "detail": "黑五活动页显示最高 63% 优惠。年付按页面展示的月均价乘以 12 折算，未含税费。Starter 不支持 Seedance 2.5。免积分权益按官方指定模型、入口和期限执行。",
+        "url": "https://higgsfield.ai/zh/pricing"
+      },
+      {
+        "platform": "Tapnow",
+        "checkedAt": "2026-11-20",
+        "detail": "黑五年付最高减 50%、季付最高减 40%。指定年付档赠 2、4 或 7 天 Seedance 2.5 免积分；以所选档位权益为准。采集价格为美元。",
+        "url": "https://app.tapnow.ai/pricing"
+      },
+      {
+        "platform": "updream",
+        "checkedAt": "2026-11-25",
+        "detail": "已核个人会员三档的连续包月、一次性单月及年付。部分年付活动加送 1 个月，邀请码赠分需满足活动条件。720p 会员卡的示例时长为约 102、332、674 秒。",
+        "url": "https://www.updream.cn/"
+      },
+      {
+        "platform": "RunningHub RHTV",
+        "checkedAt": "2026-11-25",
+        "detail": "已核九个积分档的月费和年付。入门、初创、畅享档的月费自动续订，专家和大师月费为一次性购买。年付按月发积分，部分年卡活动多送 1 至 3 个月。",
+        "url": "https://www.runninghub.cn/vip-rights"
+      },
+      {
+        "platform": "PixTV",
+        "checkedAt": "2026-11-25",
+        "detail": "已核个人会员四档的月付、年费实付和月积分。官方列出的 Seedance 2.5 720p 低至 $0.048/秒为限时示例。",
+        "url": "https://www.pixtv.ai/zh-CN/ai-video-generator"
+      }
+    ],
+    "benefits": [
+      {
+        "platform": "libtv",
+        "period": "y",
+        "credits": 16300,
+        "bonusCredits": 4500,
+        "tier": "高级版",
+        "price": 3999,
+        "monthlyCredits": 16300,
+        "creditsPerClip": 600
+      },
+      {
+        "platform": "libtv",
+        "period": "y",
+        "credits": 32800,
+        "bonusCredits": 15000,
+        "tier": "豪华版",
+        "price": 6999,
+        "monthlyCredits": 32800,
+        "creditsPerClip": 600
+      },
+      {
+        "platform": "libtv",
+        "period": "y",
+        "credits": 50500,
+        "bonusCredits": 30000,
+        "tier": "至尊版",
+        "price": 10299,
+        "monthlyCredits": 50500,
+        "creditsPerClip": 600
+      },
+      {
+        "platform": "libtv",
+        "period": "y",
+        "credits": 66000,
+        "bonusCredits": 45000,
+        "tier": "至尊版",
+        "price": 13499,
+        "monthlyCredits": 66000,
+        "creditsPerClip": 600
+      },
+      {
+        "platform": "libtv",
+        "period": "y",
+        "credits": 92000,
+        "bonusCredits": 201000,
+        "tier": "至尊版",
+        "price": 18299,
+        "monthlyCredits": 92000,
+        "creditsPerClip": 600
+      },
+      {
+        "platform": "即梦",
+        "period": "y",
+        "credits": 6160,
+        "bonusCredits": 3750,
+        "tier": "高级会员",
+        "price": 2599,
+        "monthlyCredits": 6160,
+        "creditsPerClip": 360
+      },
+      {
+        "platform": "即梦",
+        "period": "y",
+        "credits": 12320,
+        "bonusCredits": 12600,
+        "tier": "高级会员",
+        "price": 5199,
+        "monthlyCredits": 12320,
+        "creditsPerClip": 360
+      },
+      {
+        "platform": "即梦",
+        "period": "y",
+        "credits": 18480,
+        "bonusCredits": 27240,
+        "tier": "高级会员",
+        "price": 7019,
+        "monthlyCredits": 18480,
+        "creditsPerClip": 360
+      },
+      {
+        "platform": "即梦",
+        "period": "y",
+        "credits": 27720,
+        "bonusCredits": 41700,
+        "tier": "高级会员",
+        "price": 10529,
+        "monthlyCredits": 27720,
+        "creditsPerClip": 360
+      },
+      {
+        "platform": "即梦",
+        "period": "y",
+        "credits": 54600,
+        "bonusCredits": 147000,
+        "tier": "超级会员",
+        "price": 19656,
+        "monthlyCredits": 54600,
+        "creditsPerClip": 360
+      },
+      {
+        "platform": "小云雀",
+        "period": "y",
+        "credits": 6330,
+        "bonusCredits": 3600,
+        "tier": "高级会员",
+        "price": 2649,
+        "monthlyCredits": 6330,
+        "creditsPerClip": 300
+      },
+      {
+        "platform": "小云雀",
+        "period": "y",
+        "credits": 8600,
+        "bonusCredits": 6900,
+        "tier": "高级会员",
+        "price": 3600,
+        "monthlyCredits": 8600,
+        "creditsPerClip": 300
+      },
+      {
+        "platform": "小云雀",
+        "period": "y",
+        "credits": 10150,
+        "bonusCredits": 9000,
+        "tier": "高级会员",
+        "price": 4250,
+        "monthlyCredits": 10150,
+        "creditsPerClip": 300
+      },
+      {
+        "platform": "小云雀",
+        "period": "y",
+        "credits": 12000,
+        "bonusCredits": 11640,
+        "tier": "高级会员",
+        "price": 4999,
+        "monthlyCredits": 12000,
+        "creditsPerClip": 300
+      },
+      {
+        "platform": "小云雀",
+        "period": "y",
+        "credits": 18480,
+        "bonusCredits": 36060,
+        "tier": "高级会员",
+        "price": 7019,
+        "monthlyCredits": 18480,
+        "creditsPerClip": 300
+      },
+      {
+        "platform": "小云雀",
+        "period": "y",
+        "credits": 27720,
+        "bonusCredits": 87900,
+        "tier": "高级会员",
+        "price": 10529,
+        "monthlyCredits": 27720,
+        "creditsPerClip": 300
+      },
+      {
+        "platform": "小云雀",
+        "period": "y",
+        "credits": 54600,
+        "bonusCredits": 199200,
+        "tier": "超级会员",
+        "price": 19656,
+        "monthlyCredits": 54600,
+        "creditsPerClip": 300
+      },
+      {
+        "platform": "即梦",
+        "period": "q",
+        "credits": 12320,
+        "resolution": "720p",
+        "bonusClips": 5,
+        "tier": "高级会员",
+        "price": 1227,
+        "monthlyCredits": 12320,
+        "creditsPerClip": 360
+      },
+      {
+        "platform": "即梦",
+        "period": "q",
+        "credits": 18480,
+        "resolution": "720p",
+        "bonusClips": 15,
+        "tier": "高级会员",
+        "price": 1799,
+        "monthlyCredits": 18480,
+        "creditsPerClip": 360
+      },
+      {
+        "platform": "即梦",
+        "period": "q",
+        "credits": 27720,
+        "resolution": "720p",
+        "bonusClips": 30,
+        "tier": "高级会员",
+        "price": 2680,
+        "monthlyCredits": 27720,
+        "creditsPerClip": 360
+      },
+      {
+        "platform": "即梦",
+        "period": "q",
+        "credits": 54600,
+        "resolution": "720p",
+        "bonusClips": 60,
+        "tier": "超级会员",
+        "price": 4999,
+        "monthlyCredits": 54600,
+        "creditsPerClip": 360
+      }
+    ]
+  }
+}

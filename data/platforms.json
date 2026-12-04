@@ -55,6 +55,7 @@
   "currency": "CNY",
   "region": "cn",
   "recurring": true,
+  "upfrontCreditPeriods": ["y"],
   "tierLabel": "标准/高级/至尊"
  },
  "updream": {

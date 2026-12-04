@@ -61,7 +61,7 @@
     }
     const row = rows.querySelector(selector);
     if (row) {
-      drawPointDetail(offer, data.periods[period.value][1]);
+      drawPointDetail(offer);
       row.focus({preventScroll:true});
       row.scrollIntoView({block:'center'});
     }
@@ -84,10 +84,10 @@
     const leading = ranked.slice(0, 10);
     if (!chartView.checked || !leading.length) return;
     bars.dataset.barMetric = byBudget ? 'capacity' : 'pay';
-    const valueOf = byBudget ? offer => offer.capacity : offer => offer.pay;
-    const format = byBudget ? value => value.toLocaleString('zh-CN') + ' 条' : value => money.format(value);
+    const valueOf = byBudget ? offer => outputMinutes(offer.capacity) : offer => offer.pay;
+    const format = byBudget ? value => countText(value) + ' 分钟' : value => money.format(value);
     const top = axisMax(Math.max(...leading.map(valueOf)) * 1.06);
-    barsLabel.textContent = (byBudget ? '每月约能生成多少条 · 越高越多' : '首期实付 · 越低越省')
+    barsLabel.textContent = (byBudget ? '每月约能生成多少分钟' : '首期实付 · 越低越省')
       + (ranked.length > leading.length ? ' · 显示前 ' + leading.length + ' 名' : '');
     const axis = document.createElement('div');
     axis.className = 'compare-bar-y';
@@ -126,7 +126,7 @@
     barsFigure.hidden = false;
   }
 
-  function drawPointDetail(offer, months) {
+  function drawPointDetail(offer) {
     selected = offer;
     markPoint(offer);
     pointDetail.replaceChildren();
@@ -136,10 +136,11 @@
     const name = document.createElement('strong');
     name.append(platformLogo(offer), planName(offer));
     const summary = document.createElement('small');
-    summary.textContent = money.format(offer.pay) + ' 首期 · 约 ' + offer.capacity + ' 条/月 · '
-      + perClip.format(offer.pay / (offer.capacity * months)) + '/条'
-      + ' · ' + offer.monthlyCredits.toLocaleString('zh-CN') + ' 积分/月'
-      + ' · ' + offer.creditsPerClip.toLocaleString('zh-CN') + ' 积分/条'
+    summary.textContent = money.format(offer.pay) + ' 首期 · 约 ' + minutesText(offer.capacity) + '/月 · '
+      + perClip.format(offer.pay / outputMinutes(offer.periodCapacity)) + '/分钟'
+      + ' · ' + allowanceText(offer)
+      + ' · ' + minuteCreditsText(offer.creditsPerClip)
+      + ' · 做满用 ' + pointsText(offer.spent) + ' · 余 ' + pointsText(offer.remaining)
       + (offer.sourceLabel ? ' · ' + offer.sourceLabel + ' ' + offer.sourceDate : '');
     const link = document.createElement('button');
     link.type = 'button';
@@ -163,7 +164,7 @@
       choice.setAttribute('aria-pressed', String(peer === offer));
       choice.textContent = planName(peer);
       choice.addEventListener('click', () => {
-        drawPointDetail(peer, months);
+        drawPointDetail(peer);
         pointDetail.querySelector('[data-point-peer="' + peer.plan.id + '"]')?.focus({preventScroll:true});
       });
       related.append(choice);
@@ -171,7 +172,7 @@
     pointDetail.append(related);
   }
 
-  function drawFrontier(months) {
+  function drawFrontier() {
     plot.replaceChildren();
     frontierList.replaceChildren();
     coincidentPoints.clear();
@@ -183,7 +184,7 @@
     chartPlatforms.hidden = !hasPoints;
     const note = document.getElementById('compare-frontier-note');
     if (!hasPoints) {
-      drawPointDetail(null, months);
+      drawPointDetail(null);
       note.textContent = '当前规格和周期没有可绘图的档位。';
       return;
     }
@@ -199,7 +200,7 @@
       return button;
     }));
     const byUnit = frontier.querySelector('[name=frontier-metric]:checked').value === 'unit';
-    const xValue = offer => byUnit ? offer.pay / (offer.capacity * months) : offer.pay;
+    const xValue = offer => byUnit ? offer.pay / outputMinutes(offer.periodCapacity) : offer.pay;
     const shown = chartPlatform ? currentPoints.filter(offer => offer.plan.platform === chartPlatform) : currentPoints;
     const sorted = shown.slice().sort((a,b) => xValue(a) - xValue(b) || b.capacity - a.capacity);
     const least = xValue(sorted[0]);
@@ -208,15 +209,15 @@
     const low = isLog ? least / 1.17 : 0;
     const high = isLog ? most * 1.17 : axisMax(most * 1.05);
     const xPosition = value => (isLog ? Math.log(value / low) / Math.log(high / low) : value / high) * 100;
-    const maxVolume = axisMax(Math.max(...sorted.map(offer => offer.capacity)));
-    const yPosition = offer => offer.capacity / maxVolume * 100;
+    const maxVolume = axisMax(Math.max(...sorted.map(offer => outputMinutes(offer.capacity))));
+    const yPosition = offer => outputMinutes(offer.capacity) / maxVolume * 100;
     const leaders = [];
     for (const offer of sorted) {
       if (!leaders.length || offer.capacity > leaders[leaders.length - 1].capacity) leaders.push(offer);
     }
     note.textContent = '比较相同规格下各档位的价格和月产能，阶梯线标出同等支出或单价下的最高产能。';
     document.getElementById('compare-frontier-axis').textContent =
-      (byUnit ? '用满积分时每条成本（人民币）' : '首期实付（人民币）') + (isLog ? ' · 对数刻度' : '');
+      (byUnit ? '用满积分时的每分钟成本（人民币）' : '首期实付（人民币）') + (isLog ? ' · 对数刻度' : '');
     document.getElementById('compare-frontier-count').textContent = '图中档位 · ' + sorted.length;
     document.getElementById('compare-frontier-y').textContent = [1, .75, .5, .25, 0].map(fraction => maxVolume * fraction).join('|');
     document.getElementById('compare-frontier-x').textContent = [0, .25, .5, .75, 1].map(fraction => {
@@ -266,10 +267,10 @@
     for (const peers of positions.values()) {
       if (peers.length > 1) peers.forEach(offer => coincidentPoints.set(offer.plan.id, peers));
     }
-    const select = offer => drawPointDetail(offer, months);
+    const select = offer => drawPointDetail(offer);
     for (const offer of [...sorted.filter(offer => !onFrontier.has(offer)), ...leaders]) {
       const peers = coincidentPoints.get(offer.plan.id);
-      const label = planName(offer) + '，约 ' + offer.capacity + ' 条/月' + (peers ? '，与其他档位重合' : '');
+      const label = planName(offer) + '，约 ' + minutesText(offer.capacity) + '/月' + (peers ? '，与其他档位重合' : '');
       const dot = chartButton(offer, 'compare-plot-point', label, select);
       tint(dot, offer);
       if (peers) dot.dataset.coincident = peers.length;
@@ -279,39 +280,39 @@
       plot.append(dot);
     }
     for (const offer of sorted) {
-      const row = chartButton(offer, 'compare-frontier-item', planName(offer) + '，约 ' + offer.capacity + ' 条/月', select);
+      const row = chartButton(offer, 'compare-frontier-item', planName(offer) + '，约 ' + minutesText(offer.capacity) + '/月', select);
       tint(row, offer);
       const name = document.createElement('span');
       name.textContent = planName(offer);
       const values = document.createElement('span');
-      values.textContent = (byUnit ? perClip.format(xValue(offer)) + '/条' : money.format(offer.pay))
-        + ' · ' + offer.capacity + ' 条/月';
+      values.textContent = (byUnit ? perClip.format(xValue(offer)) + '/分钟' : money.format(offer.pay))
+        + ' · ' + minutesText(offer.capacity) + '/月';
       row.append(name, values);
       frontierList.append(row);
     }
-    drawPointDetail(shown.find(offer => offer.plan.id === selected?.plan.id) || null, months);
+    drawPointDetail(shown.find(offer => offer.plan.id === selected?.plan.id) || null);
   }
 
-  function renderCharts(offers, ranked, byBudget, months) {
+  function renderCharts(offers, ranked, byBudget) {
     currentPoints = offers.filter(offer => offer.capacity > 0);
     if (chartView.checked) drawBars(ranked, byBudget);
-    drawFrontier(months);
+    drawFrontier();
   }
 
-  frontier?.addEventListener('change', () => drawFrontier(data.periods[period.value][1]));
+  frontier?.addEventListener('change', drawFrontier);
   chartPlatforms?.addEventListener('click', event => {
     const button = event.target.closest('[data-chart-platform]');
     if (!button) return;
     chartPlatform = button.dataset.chartPlatform;
-    drawFrontier(data.periods[period.value][1]);
+    drawFrontier();
     chartPlatforms.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
   });
   function chartPreview(item, offer) {
     const inBars = item.matches('.compare-column');
     if (!inBars && !item.matches('.compare-plot-point,.compare-frontier-item')) return;
     const message = offer ? planName(offer) + ' · ' + money.format(offer.pay) + ' 首期 · '
-      + offer.capacity.toLocaleString('zh-CN') + ' 条/月 · '
-      + offer.creditsPerClip.toLocaleString('zh-CN') + ' 分/条' : (inBars ? barHelp : frontierHelp);
+      + minutesText(offer.capacity) + '/月 · '
+      + minuteCreditsText(offer.creditsPerClip) + ' · 月满产用 ' + pointsText(offer.spent) : (inBars ? barHelp : frontierHelp);
     (inBars ? barFeedback : frontierFeedback).textContent = message;
   }
 

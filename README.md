@@ -1,6 +1,6 @@
 # 画布平台 · Seedance 2.5 出片成本与性价比对比
 
-**2026 年 11 月版**。最新核对结果见[线上成本对比页](https://seedance-cost-benchmark.pages.dev/cost)和 `data/cost-seedance25.json`。各平台的订阅价格、固定规格扣分与活动有各自的来源和采集时间。下方「核心结论」保留首版历史快照。
+**2026 年 12 月版**。订阅价格与固定规格扣分见[会员报价与来源](https://seedance-cost-benchmark.pages.dev/cost)和 `data/cost-seedance25.json`。活动页由 `data/promotions.json` 生成。下方「核心结论」保留首版历史快照。
 
 站点默认口径为 **Seedance 2.5 标准版 · 480p · 16:9 · 30 秒 · 全能参考**。
 
@@ -221,7 +221,9 @@ _headers                   Cloudflare Pages 安全响应头
 
 ## 价格录入
 
-在 `data/cost-seedance25.json` 更新首期实付和有明确依据的续费金额。`platformReview` 保存价格及扣分的核对日期、官方入口和活动政策。`offerBenefits` 记录已核对数量的赠分或赠送条数，供页面估算计入赠送后的首期成本。
+在 `data/cost-seedance25.json` 更新会员报价快照、续费金额、积分及出处。`platformReview` 保存平台和报价的核对日期，各周期可通过 `priceDates` 单独标记日期。
+
+限时权益维护在 `data/promotions.json`。每项活动保留来源和带时区的 `endsAt`，独立活动页按北京时间显示时间。官网只给截止日期时，取北京时间次日零点归档。浏览器到期后自动移入历史记录，旧活动的赠送成本按其留档报价和积分重算。
 
 ## 周期结构（月付 / 季付 / 年付）
 
