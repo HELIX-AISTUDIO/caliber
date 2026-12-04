@@ -18,6 +18,8 @@
   const rankTable = document.getElementById('promotion-rank-table');
   const rankStatus = document.getElementById('promotion-ranking-status');
   const rankEmpty = document.getElementById('promotion-rank-empty');
+  const coverage = document.getElementById('promotion-ranking-coverage');
+  const coverageLink = document.getElementById('promotion-coverage-link');
   const chart = document.getElementById('promotion-chart');
   const bars = document.getElementById('promotion-chart-bars');
   const formatPay = new Intl.NumberFormat('zh-CN', {style:'currency', currency:'CNY', maximumFractionDigits:0});
@@ -83,7 +85,8 @@
       const identity = node('span', 'compare-tier-identity');
       identity.setAttribute('role', 'rowheader');
       identity.append(node('strong', 'compare-tier-name', offer.tier),
-        node('span', 'compare-tier-points', (offer.billing === 'y' ? '年付' : '季付') + ' · ' + offer.row.querySelector('time').textContent + ' 截止'));
+        node('span', 'compare-tier-points', (offer.billing === 'y' ? '年付' : '季付') + ' · '
+          + offer.row.querySelector('.promotion-offer-window').textContent.trim()));
       line.append(identity);
       [offer.payText, offer.capacityText, offer.unitText].forEach((value, i) => {
         const metric = node('span', 'compare-tier-metric', value);
@@ -159,7 +162,7 @@
     }
     reference.textContent = reference.textContent.replace(/480p|720p/, resolution);
     filter.querySelector('#compare-filter-scope').textContent = offers.find(offer => offer.platform === provider)?.platformName || '全部平台';
-    rankStatus.textContent = groups.size + ' 家平台 · ' + matching.length + ' 档活动';
+    rankStatus.textContent = groups.size + ' 家上榜 · ' + matching.length + ' 档活动';
     ranking.querySelector('#promotion-order').textContent = defaultLabel + (descending ? '从高到低' : '从低到高');
     for (const button of rankTable.querySelectorAll('[data-sort]')) {
       const heading = button.closest('th');
@@ -324,6 +327,11 @@
     nav.querySelector('[data-campaign-count=active]').textContent = activeIds.size;
     nav.querySelector('[data-campaign-count=unconfirmed]').textContent = unconfirmedList.childElementCount;
     nav.querySelector('[data-campaign-unconfirmed]').hidden = unconfirmed.hidden;
+    for (const row of coverage.querySelectorAll('[data-promotion-coverage]')) {
+      const campaign = campaigns.find(item => item.card.id === row.dataset.promotionCoverage);
+      row.hidden = !activeIds.has(campaign.card.id) && Number.isFinite(campaign.end);
+    }
+    coverageLink.hidden = coverage.hidden = !coverage.querySelector('li:not([hidden])');
     refreshRanking();
     if (Number.isFinite(next)) {
       timer = setTimeout(refreshCampaigns, Math.min(next - now, 2147483647));

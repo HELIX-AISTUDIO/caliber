@@ -38,10 +38,15 @@ def campaign_credits(reading, tier, period):
     return reading
 
 
-def campaign_capacity(monthly_credits, credits, months, double_months=0):
-    monthly_clips = monthly_credits // credits
-    doubled_clips = (2 * monthly_credits) // credits
-    return monthly_clips, (months - double_months) * monthly_clips + double_months * doubled_clips
+def campaign_capacity(quote, credits, months, double_months=0):
+    monthly_credits = quote["monthlyCredits"]
+    quotas = [monthly_credits * (2 if month < double_months else 1) for month in range(months)]
+    if months == 12:
+        for bonus in quote.get("annualCreditBonuses", []):
+            start = bonus["startMonth"] - 1
+            for month in range(start, min(start + bonus["months"], months)):
+                quotas[month] += bonus["credits"]
+    return monthly_credits // credits, sum(quota // credits for quota in quotas), sum(quotas)
 
 
 def minute_cost(pay, period_clips, clip_seconds):
@@ -65,7 +70,7 @@ def quote_card(quote, currency, cash, credits, clip_seconds, double_months):
     usage = ""
     if credits is not None:
         monthly_credits = quote["monthlyCredits"]
-        clips, period_clips = campaign_capacity(monthly_credits, credits, 12, double_months)
+        clips, period_clips, _ = campaign_capacity(quote, credits, 12, double_months)
         rest = monthly_credits - clips * credits
         monthly_capacity = f"{clips * clip_seconds / 60:g} 分钟"
         usage = f'<li><b>{tier}</b><span>每月 {clips:,} 次 · 用 {clips * credits:,} 分 · 余 {rest:,} 分</span></li>'
@@ -92,7 +97,8 @@ def campaign_card(campaign, platform, canvas, plogo, cash, source_link, clip_sec
     if campaign.get("endsAt"):
         end, basis = campaign_end(campaign)
         time_value = end if campaign["deadlineBasis"] == "day" else campaign["endsAt"]
-        deadline = (f'<span class="campaign-cutoff">截至 <time datetime="{escape(time_value)}" '
+        deadline_label = "720p 扣分优惠截至" if campaign.get("quoteDeadlineUnconfirmed") else "截至"
+        deadline = (f'<span class="campaign-cutoff">{deadline_label} <time datetime="{escape(time_value)}" '
                     f'title="{escape(basis)}">{end}</time></span>')
     display = escape(DISPLAY_NAMES.get(campaign["platform"], campaign["platform"]))
     quotes = campaign.get("quotes", [])
@@ -117,7 +123,8 @@ def campaign_card(campaign, platform, canvas, plogo, cash, source_link, clip_sec
             f'<span class="campaign-basis-meta"><small>单价按年付折算</small>'
             f'<strong>{approximate}{credits * 60 / clip_seconds:,.0f} 积分/分钟</strong></span></div>'
         )
-        allocation = f"含前 {double_months} 个月翻倍额度" if double_months else "使用基础积分"
+        allocation = ("含可核实的首年按月赠分" if double_months or any(q.get("annualCreditBonuses") for q in quotes)
+                      else "使用基础积分")
         usage_detail = (
             f'<div class="campaign-usage-detail"><p>{resolution} · {clip_seconds} 秒扣 {approximate}{credits:,} 分。'
             f'每分钟成本按首年实付除以 12 个月可生成时长（{allocation}）。</p>'
@@ -206,15 +213,25 @@ def campaign_ranking(campaigns, platforms, canvas, plogo, cash, periods, clip_se
     fx_rate = Decimal(str(fx["rate"]))
     period_info = {key: (label, months) for key, label, months, _ in periods}
     for campaign in campaigns:
-        if not campaign.get("endsAt") or campaign.get("quoteDeadlineUnconfirmed") or not campaign.get("quotes"):
+        if not campaign.get("endsAt") or not campaign.get("quotes"):
+            continue
+        if campaign.get("quoteDeadlineUnconfirmed") and not campaign.get("quoteCheckedAt"):
             continue
         platform = campaign["platform"]
         currency = platforms[platform]["currency"]
         deadline, _ = campaign_end(campaign)
         deadline_time = deadline if campaign["deadlineBasis"] == "day" else campaign["endsAt"]
+        if campaign.get("quoteDeadlineUnconfirmed"):
+            checked_at = escape(campaign["quoteCheckedAt"])
+            date_note = (f'首购价 {checked_at} 核对 · 截止待确认；720p 扣分至 '
+                         f'<time datetime="{escape(deadline_time)}">{deadline}</time>')
+        else:
+            date_note = f'截至 <time datetime="{escape(deadline_time)}">{deadline}</time>'
         for resolution in RESOLUTIONS:
             column = canvas["columns"].index(f"标准版 {resolution}")
             reading = canvas["rows"][platform][column]
+            if campaign.get("rankingUseListCredits") and isinstance(reading, dict) and "original" in reading:
+                reading = {**reading, "credits": reading["original"], "label": "按画布划线扣分"}
             for quote in campaign["quotes"]:
                 for period, price_key in (("y", "annual"), ("q", "quarterly")):
                     credits = campaign_credits(reading, quote["tier"], period)
@@ -224,7 +241,7 @@ def campaign_ranking(campaigns, platforms, canvas, plogo, cash, periods, clip_se
                     pay = Decimal(str(quote[price_key]))
                     pay_cny = pay * fx_rate if currency == "USD" else pay
                     double_months = campaign.get("doubleCreditsMonths", 0) if period == "y" else 0
-                    monthly_clips, total_clips = campaign_capacity(quote["monthlyCredits"], credits, months, double_months)
+                    monthly_clips, total_clips, total_credits = campaign_capacity(quote, credits, months, double_months)
                     if not total_clips:
                         continue
                     unit = minute_cost(pay_cny, total_clips, clip_seconds)
@@ -232,13 +249,14 @@ def campaign_ranking(campaigns, platforms, canvas, plogo, cash, periods, clip_se
                                 if isinstance(reading, dict) else "")
                     meta = " · ".join(filter(None, (label, evidence)))
                     bonus = f"<small>前 {double_months} 月积分翻倍已计入</small>" if double_months else ""
+                    if period == "y" and quote.get("annualCreditBonuses"):
+                        bonus = "<small>已计入首年按月赠分</small>"
                     original_pay = f"<small>{cash(pay, currency)}</small>" if currency == "USD" else ""
                     platform_name = escape(DISPLAY_NAMES.get(platform, platform))
                     key = escape(campaign["id"])
                     upfront = cash(pay_cny.quantize(Decimal("1"), rounding=ROUND_HALF_UP), "CNY")
                     rounded_unit = cash(unit.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP), "CNY")
                     duration = Decimal(monthly_clips * clip_seconds) / 60
-                    total_credits = quote["monthlyCredits"] * (months + double_months)
                     ranked_platforms[platform] = DISPLAY_NAMES.get(platform, platform)
                     row = f"""
         <tr data-promotion-offer="{key}" data-resolution="{resolution}" data-billing="{period}" data-tier="{escape(quote["tier"])}"
@@ -254,7 +272,7 @@ def campaign_ranking(campaigns, platforms, canvas, plogo, cash, periods, clip_se
                 <small><button class="compare-tier-toggle promotion-tier-toggle" type="button" aria-expanded="false" hidden>
                   {escape(quote["tier"])}<span class="compare-tier-count"></span>
                 </button><span class="promotion-tier-plain">{escape(quote["tier"])}</span><span>{escape(meta)}</span></small>
-                <small>截至 <time datetime="{escape(deadline_time)}">{deadline}</time></small>
+                <small class="promotion-offer-window">{date_note}</small>
               </div>
             </div>
           </td>
@@ -287,6 +305,12 @@ def campaign_ranking(campaigns, platforms, canvas, plogo, cash, periods, clip_se
         ranking_filter_option("promotion-provider", key, name, f"仅显示 {name} 的活动。")
         for key, name in ranked_platforms.items()
     )
+    coverage_rows = "".join(
+        f'<li data-promotion-coverage="{escape(campaign["id"])}" hidden>'
+        f'<a href="#{escape(campaign["id"])}">{escape(DISPLAY_NAMES.get(campaign["platform"], campaign["platform"]))}</a>'
+        f'<span>{escape(campaign["rankingNote"])}</span></li>'
+        for campaign in campaigns if campaign.get("rankingNote")
+    )
     return f"""
   <section class="benchmark-page promotion-ranking" id="promotion-ranking" aria-labelledby="promotion-ranking-title">
     <header class="benchmark-board-title">
@@ -309,7 +333,7 @@ def campaign_ranking(campaigns, platforms, canvas, plogo, cash, periods, clip_se
           </fieldset>
         </div>
         <div class="board-guide"><span>每家平台默认展示一档，展开可查看该平台的活动档位。</span>
-          <a href="#promotion-rank-method">计算口径说明 <span aria-hidden="true">→</span></a></div>
+          <a id="promotion-coverage-link" href="#promotion-ranking-coverage" hidden>其他平台为何未上榜 <span aria-hidden="true">→</span></a></div>
         <div class="compare-toolbar">
           {ranking_view_choices()}
           <label class="compare-search"><input id="promotion-search" type="search" placeholder="搜索平台或档位" aria-label="搜索平台或档位" autocomplete="off"></label>
@@ -358,12 +382,16 @@ def campaign_ranking(campaigns, platforms, canvas, plogo, cash, periods, clip_se
       </figure>
     </div>
     <p class="campaign-empty" id="promotion-rank-empty" hidden>当前没有这个规格下可核算的有效活动。可切换分辨率或查看下方的活动明细。</p>
+    <section class="promotion-ranking-coverage" id="promotion-ranking-coverage" aria-labelledby="promotion-coverage-title" hidden>
+      <h3 id="promotion-coverage-title">已收录活动，暂未上榜</h3>
+      <ul>{coverage_rows}</ul>
+    </section>
     <noscript><p>启用 JavaScript 后可根据活动截止时间查看榜单。</p></noscript>
     <div class="compare-sr-only" id="promotion-share-status" role="status"></div>
     <details class="promotion-rank-method" id="promotion-rank-method">
       <summary>计算口径与上榜条件</summary>
-      <p>以整期实付除以整期可生成分钟数。积分按每个月可完成的任务数向下取整，updream 前 3 个月的翻倍额度已计入。基础月产能展示平常月份的额度。</p>
-      <p>含报价、明确有效期及所选规格扣分依据的档位方可上榜。留档费率与会员示例会单独标明。小云雀的年付首购价有效期待确认，价格、返积分、邀请码赠分和宣传最低秒价均可在下方活动明细查看。</p>
+      <p>以整期实付除以整期可生成分钟数，每月按完整任务取整。计入 updream 翻倍额度、小云雀首年已核实的按月赠分。基础月产能按套餐基础额度计算。</p>
+      <p>榜单按所选规格的画布扣分估算。小云雀首购价来自官网当日核对，截止待确认。720p 按画布划线扣分估算整年，14 天带参扣分优惠、额外赠送会员月份、返积分及邀请码奖励见活动详情。</p>
       <p>美元按 {escape(fx["asOf"])} 的快照汇率折算（1 美元 = {fx_rate} 元人民币）。首期实付显示到整元，排序使用原始精度。</p>
     </details>
   </section>

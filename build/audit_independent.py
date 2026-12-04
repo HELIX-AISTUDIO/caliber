@@ -240,7 +240,7 @@ if bonus_expected:
 
 ranked_promotions = []
 for campaign in ACTIVITIES["campaigns"]:
-    if not campaign.get("endsAt") or campaign.get("quoteDeadlineUnconfirmed"):
+    if not campaign.get("endsAt") or (campaign.get("quoteDeadlineUnconfirmed") and not campaign.get("quoteCheckedAt")):
         continue
     platform = campaign["platform"]
     fx = Fraction(str(RATE)) if P[platform]["currency"] == "USD" else 1
@@ -255,10 +255,15 @@ for campaign in ACTIVITIES["campaigns"]:
                 if price_key not in offer or rules.get("tier", tier) != tier or rules.get("period", billing) != billing:
                     continue
                 quota = offer["monthlyCredits"]
-                task_credits = rules["credits"]
+                task_credits = (rules.get("original", rules["credits"])
+                                if campaign.get("rankingUseListCredits") else rules["credits"])
                 gift_months = campaign.get("doubleCreditsMonths", 0) if billing == "y" else 0
+                gifts = offer.get("annualCreditBonuses", []) if billing == "y" else []
                 full_period = sum(
-                    (quota * (2 if month < gift_months else 1)) // task_credits for month in range(MONTHS[billing])
+                    (quota * (2 if month <= gift_months else 1) + sum(
+                        bonus["credits"] for bonus in gifts
+                        if bonus["startMonth"] <= month < bonus["startMonth"] + bonus["months"]
+                    )) // task_credits for month in range(1, MONTHS[billing] + 1)
                 )
                 if full_period:
                     pay = Fraction(str(offer[price_key])) * fx

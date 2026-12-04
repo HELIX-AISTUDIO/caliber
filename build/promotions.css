@@ -20,6 +20,11 @@
 .promotion-tier-source { font-size: var(--type-caption); }
 .promotion-ranking .compare-column { text-decoration: none; }
 .promotion-ranking .compare-bar-figure fieldset { width: fit-content; margin: 8px 0; }
+.promotion-ranking-coverage { margin: 13px 0 0; padding: 12px 15px; border-radius: var(--card-radius); background: var(--toolbar-bg); }
+.promotion-ranking-coverage h3 { margin: 0 0 6px; font-size: var(--type-label); }
+.promotion-ranking-coverage ul { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.promotion-ranking-coverage li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 9px; color: var(--studio-muted); font-size: var(--type-caption); }
+.promotion-ranking-coverage a { font-weight: 650; }
 .promotion-ranking .promotion-rank-method { margin: 10px 0 0; border: 0; background: transparent !important; }
 .promotion-rank-method summary { min-height: 40px; padding: 7px 0; color: var(--studio-muted); font-size: var(--type-label); }
 .promotion-rank-method p { margin: 0 0 10px; max-width: 76ch; color: var(--studio-muted); font-size: var(--type-caption); }
