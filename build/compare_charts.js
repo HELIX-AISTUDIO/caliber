@@ -85,7 +85,7 @@
     if (!chartView.checked || !leading.length) return;
     bars.dataset.barMetric = byBudget ? 'capacity' : 'pay';
     const valueOf = byBudget ? offer => outputMinutes(offer.capacity) : offer => offer.pay;
-    const format = byBudget ? value => countText(value) + ' 分钟' : value => money.format(value);
+    const format = byBudget ? value => countText(value) + ' 分钟' : value => upfrontMoney.format(value);
     const top = axisMax(Math.max(...leading.map(valueOf)) * 1.06);
     barsLabel.textContent = (byBudget ? '每月约能生成多少分钟' : '首期实付 · 越低越省')
       + (ranked.length > leading.length ? ' · 显示前 ' + leading.length + ' 名' : '');
@@ -136,7 +136,7 @@
     const name = document.createElement('strong');
     name.append(platformLogo(offer), planName(offer));
     const summary = document.createElement('small');
-    summary.textContent = money.format(offer.pay) + ' 首期 · 约 ' + minutesText(offer.capacity) + '/月 · '
+    summary.textContent = upfrontMoney.format(offer.pay) + ' 首期 · 约 ' + minutesText(offer.capacity) + '/月 · '
       + perClip.format(offer.pay / outputMinutes(offer.periodCapacity)) + '/分钟'
       + ' · ' + allowanceText(offer)
       + ' · ' + minuteCreditsText(offer.creditsPerClip)
@@ -222,7 +222,7 @@
     document.getElementById('compare-frontier-y').textContent = [1, .75, .5, .25, 0].map(fraction => maxVolume * fraction).join('|');
     document.getElementById('compare-frontier-x').textContent = [0, .25, .5, .75, 1].map(fraction => {
       const tick = isLog ? low * (high / low) ** fraction : high * fraction;
-      return byUnit ? perClip.format(tick) : money.format(Math.round(tick));
+      return byUnit ? perClip.format(tick) : upfrontMoney.format(tick);
     }).join('|');
     for (const id of ['compare-frontier-y', 'compare-frontier-x']) {
       const axis = document.getElementById(id);
@@ -285,7 +285,7 @@
       const name = document.createElement('span');
       name.textContent = planName(offer);
       const values = document.createElement('span');
-      values.textContent = (byUnit ? perClip.format(xValue(offer)) + '/分钟' : money.format(offer.pay))
+      values.textContent = (byUnit ? perClip.format(xValue(offer)) + '/分钟' : upfrontMoney.format(offer.pay))
         + ' · ' + minutesText(offer.capacity) + '/月';
       row.append(name, values);
       frontierList.append(row);
@@ -310,7 +310,7 @@
   function chartPreview(item, offer) {
     const inBars = item.matches('.compare-column');
     if (!inBars && !item.matches('.compare-plot-point,.compare-frontier-item')) return;
-    const message = offer ? planName(offer) + ' · ' + money.format(offer.pay) + ' 首期 · '
+    const message = offer ? planName(offer) + ' · ' + upfrontMoney.format(offer.pay) + ' 首期 · '
       + minutesText(offer.capacity) + '/月 · '
       + minuteCreditsText(offer.creditsPerClip) + ' · 月满产用 ' + pointsText(offer.spent) : (inBars ? barHelp : frontierHelp);
     (inBars ? barFeedback : frontierFeedback).textContent = message;

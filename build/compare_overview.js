@@ -53,7 +53,7 @@
     }
     const rows = document.getElementById('profile-rows');
     rows.replaceChildren(...sample.map((offer, index) => {
-      const value = byBudget ? countText(outputMinutes(offer.capacity)) : money.format(offer.pay);
+      const value = byBudget ? countText(outputMinutes(offer.capacity)) : upfrontMoney.format(offer.pay);
       const label = '查看 ' + planName(offer) + '，' + value + (byBudget ? ' 分钟/月' : '');
       const button = chartButton(offer, 'profile-row', label, revealRank);
       const identity = document.createElement('span');
@@ -138,7 +138,7 @@
     const caseList = document.getElementById('overview-cases');
     const providerList = document.getElementById('overview-platforms');
     const measure = byBudget ? '预算' : '用量';
-    const resultFor = offer => byBudget ? minutesText(offer.capacity) + '/月' : money.format(offer.pay);
+    const resultFor = offer => byBudget ? minutesText(offer.capacity) + '/月' : upfrontMoney.format(offer.pay);
     overview.hidden = false;
     document.getElementById('overview-usage-title').textContent = byBudget ? '常用预算' : '常用月用量';
     document.getElementById('overview-provider-title').textContent = byBudget ? '各平台预算内产能' : '各平台达标档位';

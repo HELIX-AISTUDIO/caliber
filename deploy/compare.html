@@ -1157,6 +1157,7 @@ body :is(a,button,input,select,summary,[tabindex]):focus-visible { outline: 2px 
 #compare-grid td:first-child small span { white-space: nowrap; }
 .compare-credits-detail::before { content: "·"; margin-right: 5px; }
 #compare-grid td.compare-rate-cell { color: var(--studio-muted); font-size: var(--type-label); }
+.compare-membership-total { display: block; margin-top: 3px; font-size: var(--type-caption); line-height: 1.35; }
 .compare-task-detail summary { cursor: pointer; color: var(--studio-muted); }
 #compare-grid tbody td { padding-block: 17px; }
 .compare-credit-usage {
@@ -2749,7 +2750,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
     if (!chartView.checked || !leading.length) return;
     bars.dataset.barMetric = byBudget ? 'capacity' : 'pay';
     const valueOf = byBudget ? offer => outputMinutes(offer.capacity) : offer => offer.pay;
-    const format = byBudget ? value => countText(value) + ' 分钟' : value => money.format(value);
+    const format = byBudget ? value => countText(value) + ' 分钟' : value => upfrontMoney.format(value);
     const top = axisMax(Math.max(...leading.map(valueOf)) * 1.06);
     barsLabel.textContent = (byBudget ? '每月约能生成多少分钟' : '首期实付 · 越低越省')
       + (ranked.length > leading.length ? ' · 显示前 ' + leading.length + ' 名' : '');
@@ -2800,7 +2801,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
     const name = document.createElement('strong');
     name.append(platformLogo(offer), planName(offer));
     const summary = document.createElement('small');
-    summary.textContent = money.format(offer.pay) + ' 首期 · 约 ' + minutesText(offer.capacity) + '/月 · '
+    summary.textContent = upfrontMoney.format(offer.pay) + ' 首期 · 约 ' + minutesText(offer.capacity) + '/月 · '
       + perClip.format(offer.pay / outputMinutes(offer.periodCapacity)) + '/分钟'
       + ' · ' + allowanceText(offer)
       + ' · ' + minuteCreditsText(offer.creditsPerClip)
@@ -2886,7 +2887,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
     document.getElementById('compare-frontier-y').textContent = [1, .75, .5, .25, 0].map(fraction => maxVolume * fraction).join('|');
     document.getElementById('compare-frontier-x').textContent = [0, .25, .5, .75, 1].map(fraction => {
       const tick = isLog ? low * (high / low) ** fraction : high * fraction;
-      return byUnit ? perClip.format(tick) : money.format(Math.round(tick));
+      return byUnit ? perClip.format(tick) : upfrontMoney.format(tick);
     }).join('|');
     for (const id of ['compare-frontier-y', 'compare-frontier-x']) {
       const axis = document.getElementById(id);
@@ -2949,7 +2950,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
       const name = document.createElement('span');
       name.textContent = planName(offer);
       const values = document.createElement('span');
-      values.textContent = (byUnit ? perClip.format(xValue(offer)) + '/分钟' : money.format(offer.pay))
+      values.textContent = (byUnit ? perClip.format(xValue(offer)) + '/分钟' : upfrontMoney.format(offer.pay))
         + ' · ' + minutesText(offer.capacity) + '/月';
       row.append(name, values);
       frontierList.append(row);
@@ -2974,7 +2975,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
   function chartPreview(item, offer) {
     const inBars = item.matches('.compare-column');
     if (!inBars && !item.matches('.compare-plot-point,.compare-frontier-item')) return;
-    const message = offer ? planName(offer) + ' · ' + money.format(offer.pay) + ' 首期 · '
+    const message = offer ? planName(offer) + ' · ' + upfrontMoney.format(offer.pay) + ' 首期 · '
       + minutesText(offer.capacity) + '/月 · '
       + minuteCreditsText(offer.creditsPerClip) + ' · 月满产用 ' + pointsText(offer.spent) : (inBars ? barHelp : frontierHelp);
     (inBars ? barFeedback : frontierFeedback).textContent = message;
@@ -3057,7 +3058,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
     }
     const rows = document.getElementById('profile-rows');
     rows.replaceChildren(...sample.map((offer, index) => {
-      const value = byBudget ? countText(outputMinutes(offer.capacity)) : money.format(offer.pay);
+      const value = byBudget ? countText(outputMinutes(offer.capacity)) : upfrontMoney.format(offer.pay);
       const label = '查看 ' + planName(offer) + '，' + value + (byBudget ? ' 分钟/月' : '');
       const button = chartButton(offer, 'profile-row', label, revealRank);
       const identity = document.createElement('span');
@@ -3142,7 +3143,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
     const caseList = document.getElementById('overview-cases');
     const providerList = document.getElementById('overview-platforms');
     const measure = byBudget ? '预算' : '用量';
-    const resultFor = offer => byBudget ? minutesText(offer.capacity) + '/月' : money.format(offer.pay);
+    const resultFor = offer => byBudget ? minutesText(offer.capacity) + '/月' : upfrontMoney.format(offer.pay);
     overview.hidden = false;
     document.getElementById('overview-usage-title').textContent = byBudget ? '常用预算' : '常用月用量';
     document.getElementById('overview-provider-title').textContent = byBudget ? '各平台预算内产能' : '各平台达标档位';
@@ -3228,6 +3229,9 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
 
     const countText = value => value.toLocaleString('zh-CN');
   const pointsText = value => countText(value) + ' 分';
+  const upfrontMoney = new Intl.NumberFormat('zh-CN', {
+    style: 'currency', currency: 'CNY', maximumFractionDigits: 0,
+  });
   const minuteScale = 60 / data.clipSeconds;
   const perMinute = perClipValue => perClipValue * minuteScale;
   const outputMinutes = clips => clips * data.clipSeconds / 60;
@@ -3691,7 +3695,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
       }
       identity.append(points);
       line.append(identity);
-      const values = [money.format(offer.pay), minutesText(offer.capacity), displayUnit(offer)];
+      const values = [upfrontMoney.format(offer.pay), minutesText(offer.capacity), displayUnit(offer)];
       values.forEach((value, index) => {
         const metric = document.createElement('span');
         metric.className = 'compare-tier-metric';
@@ -3790,7 +3794,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
       header.append(cell);
     }
     const metrics = [
-      ['pay', '首期实付', ({quote}) => quote ? money.format(quote[0]) : '—', ({quote}) => quote?.[0]],
+      ['pay', '首期实付', ({quote}) => quote ? upfrontMoney.format(quote[0]) : '—', ({quote}) => quote?.[0]],
       ['unit', '每分钟成本', ({offer}) => offer ? (fits(offer) ? perClip.format(minuteCost(offer)) : reasonFor(offer)) : '—'],
       ['clip-cost', data.clipSeconds + ' 秒成本', ({offer}) => offer && fits(offer) ? perClip.format(minuteCost(offer) / minuteScale) : '—'],
       ['credits', '基础积分', ({plan}) => {
@@ -3979,7 +3983,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
       const label = document.createElement('span');
       label.textContent = byBudget ? '预算内最多可做' : '达标首期最低';
       const answer = document.createElement('strong');
-      answer.textContent = byBudget ? minutesText(best.capacity) + '/月' : money.format(best.pay);
+      answer.textContent = byBudget ? minutesText(best.capacity) + '/月' : upfrontMoney.format(best.pay);
       lead.append(label, answer);
       const context = document.createElement('div');
       context.className = 'compare-answer-context';
@@ -3988,7 +3992,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
       scope.textContent = scenario + ' · ' + cycle[0];
       const caption = document.createElement('small');
       caption.textContent = nameOf(best.plan.platform) + ' ' + best.plan.tier
-        + (byBudget ? ' · 实付 ' + money.format(best.pay) : '')
+        + (byBudget ? ' · 实付 ' + upfrontMoney.format(best.pay) : '')
         + (best.sourceLabel ? ' · ' + best.sourceLabel : '');
       const usage = document.createElement('small');
       usage.className = 'compare-answer-credits';
@@ -4111,11 +4115,14 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
       title.append(identity);
       const matchedOffer = index < ranked.length;
       const unit = matchedOffer ? minuteCost(offer) : null;
-      addMetric(tr, 'pay', money.format(offer.pay), offer.pay, payMax, true);
+      addMetric(tr, 'pay', upfrontMoney.format(offer.pay), offer.pay, payMax, true);
       addMetric(tr, 'capacity', minutesText(offer.capacity), offer.capacity, volumeMax, false);
       const rateCell = tr.insertCell();
       rateCell.className = 'compare-rate-cell';
-      rateCell.textContent = countText(perMinute(offer.creditsPerClip));
+      const membershipTotal = document.createElement('small');
+      membershipTotal.className = 'compare-membership-total';
+      membershipTotal.textContent = offer.periodLabel + '共 ' + pointsText(offer.periodCredits);
+      rateCell.append(countText(perMinute(offer.creditsPerClip)), membershipTotal);
       addMetric(tr, 'unit', matchedOffer ? perClip.format(unit) : reasonFor(offer),
         unit, unitMax, false);
       const pickCell = tr.insertCell();

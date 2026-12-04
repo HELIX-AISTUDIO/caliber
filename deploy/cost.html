@@ -1157,6 +1157,7 @@ body :is(a,button,input,select,summary,[tabindex]):focus-visible { outline: 2px 
 #compare-grid td:first-child small span { white-space: nowrap; }
 .compare-credits-detail::before { content: "·"; margin-right: 5px; }
 #compare-grid td.compare-rate-cell { color: var(--studio-muted); font-size: var(--type-label); }
+.compare-membership-total { display: block; margin-top: 3px; font-size: var(--type-caption); line-height: 1.35; }
 .compare-task-detail summary { cursor: pointer; color: var(--studio-muted); }
 #compare-grid tbody td { padding-block: 17px; }
 .compare-credit-usage {
@@ -3795,6 +3796,9 @@ document.addEventListener('DOMContentLoaded', function(){
 
     const countText = value => value.toLocaleString('zh-CN');
   const pointsText = value => countText(value) + ' 分';
+  const upfrontMoney = new Intl.NumberFormat('zh-CN', {
+    style: 'currency', currency: 'CNY', maximumFractionDigits: 0,
+  });
   const minuteScale = 60 / data.clipSeconds;
   const perMinute = perClipValue => perClipValue * minuteScale;
   const outputMinutes = clips => clips * data.clipSeconds / 60;

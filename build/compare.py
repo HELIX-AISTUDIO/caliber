@@ -517,6 +517,9 @@ RECORD_CHOICES_JS = Path(__file__).with_name("record_choices.js").read_text(enco
 COMPARE_OFFER = r"""
   const countText = value => value.toLocaleString('zh-CN');
   const pointsText = value => countText(value) + ' 分';
+  const upfrontMoney = new Intl.NumberFormat('zh-CN', {
+    style: 'currency', currency: 'CNY', maximumFractionDigits: 0,
+  });
   const minuteScale = 60 / data.clipSeconds;
   const perMinute = perClipValue => perClipValue * minuteScale;
   const outputMinutes = clips => clips * data.clipSeconds / 60;
@@ -854,7 +857,7 @@ COMPARE_JS = r"""
       }
       identity.append(points);
       line.append(identity);
-      const values = [money.format(offer.pay), minutesText(offer.capacity), displayUnit(offer)];
+      const values = [upfrontMoney.format(offer.pay), minutesText(offer.capacity), displayUnit(offer)];
       values.forEach((value, index) => {
         const metric = document.createElement('span');
         metric.className = 'compare-tier-metric';
@@ -953,7 +956,7 @@ COMPARE_JS = r"""
       header.append(cell);
     }
     const metrics = [
-      ['pay', '首期实付', ({quote}) => quote ? money.format(quote[0]) : '—', ({quote}) => quote?.[0]],
+      ['pay', '首期实付', ({quote}) => quote ? upfrontMoney.format(quote[0]) : '—', ({quote}) => quote?.[0]],
       ['unit', '每分钟成本', ({offer}) => offer ? (fits(offer) ? perClip.format(minuteCost(offer)) : reasonFor(offer)) : '—'],
       ['clip-cost', data.clipSeconds + ' 秒成本', ({offer}) => offer && fits(offer) ? perClip.format(minuteCost(offer) / minuteScale) : '—'],
       ['credits', '基础积分', ({plan}) => {
@@ -1142,7 +1145,7 @@ COMPARE_JS = r"""
       const label = document.createElement('span');
       label.textContent = byBudget ? '预算内最多可做' : '达标首期最低';
       const answer = document.createElement('strong');
-      answer.textContent = byBudget ? minutesText(best.capacity) + '/月' : money.format(best.pay);
+      answer.textContent = byBudget ? minutesText(best.capacity) + '/月' : upfrontMoney.format(best.pay);
       lead.append(label, answer);
       const context = document.createElement('div');
       context.className = 'compare-answer-context';
@@ -1151,7 +1154,7 @@ COMPARE_JS = r"""
       scope.textContent = scenario + ' · ' + cycle[0];
       const caption = document.createElement('small');
       caption.textContent = nameOf(best.plan.platform) + ' ' + best.plan.tier
-        + (byBudget ? ' · 实付 ' + money.format(best.pay) : '')
+        + (byBudget ? ' · 实付 ' + upfrontMoney.format(best.pay) : '')
         + (best.sourceLabel ? ' · ' + best.sourceLabel : '');
       const usage = document.createElement('small');
       usage.className = 'compare-answer-credits';
@@ -1274,11 +1277,14 @@ COMPARE_JS = r"""
       title.append(identity);
       const matchedOffer = index < ranked.length;
       const unit = matchedOffer ? minuteCost(offer) : null;
-      addMetric(tr, 'pay', money.format(offer.pay), offer.pay, payMax, true);
+      addMetric(tr, 'pay', upfrontMoney.format(offer.pay), offer.pay, payMax, true);
       addMetric(tr, 'capacity', minutesText(offer.capacity), offer.capacity, volumeMax, false);
       const rateCell = tr.insertCell();
       rateCell.className = 'compare-rate-cell';
-      rateCell.textContent = countText(perMinute(offer.creditsPerClip));
+      const membershipTotal = document.createElement('small');
+      membershipTotal.className = 'compare-membership-total';
+      membershipTotal.textContent = offer.periodLabel + '共 ' + pointsText(offer.periodCredits);
+      rateCell.append(countText(perMinute(offer.creditsPerClip)), membershipTotal);
       addMetric(tr, 'unit', matchedOffer ? perClip.format(unit) : reasonFor(offer),
         unit, unitMax, false);
       const pickCell = tr.insertCell();
