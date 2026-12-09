@@ -44,6 +44,13 @@
       "id": "higgsfield-runtime-2026",
       "platform": "Higgsfield",
       "title": "RUN:TIME 48 小时黑客松",
+      "visual": {
+        "theme": "higgs-runtime",
+        "kicker": "黑 客 松",
+        "display": "RUN:TIME",
+        "subtitle": "48 小时 AI 视频黑客松 · 45–90 秒",
+        "watermark": "48H"
+      },
       "category": "hackathon",
       "format": "线上 · 个人赛",
       "entryFee": "免费",
@@ -80,6 +87,13 @@
       "platform": "可灵",
       "coHost": "WaytoAGI",
       "title": "Kling Image 4.0「界面之外」创作大赛",
+      "visual": {
+        "theme": "kling-beyond",
+        "kicker": "KLING IMAGE 4.0",
+        "display": "界面之外",
+        "subtitle": "原生 8K 视觉与多图一致性创作赛",
+        "watermark": "8K"
+      },
       "category": "contest",
       "format": "线上 · 个人 / 团队",
       "entryFee": "免费",
@@ -116,6 +130,13 @@
       "platform": "Tapnow",
       "coHost": "MetaMorph",
       "title": "MetaMorph × TapNow AI 短片赛（冬季赛）",
+      "visual": {
+        "theme": "tapnow-arena",
+        "kicker": "TAPNOW ARENA · WINTER",
+        "display": "MetaMorph",
+        "subtitle": "30 秒–10 分钟公开画布短片赛",
+        "watermark": "ARENA"
+      },
       "category": "contest",
       "format": "线上 · 个人 / 团队",
       "entryFee": "免费",
@@ -151,6 +172,13 @@
       "id": "libtv-drama-theater-2026",
       "platform": "libtv",
       "title": "「抓马剧场」AI 短剧创作挑战赛",
+      "visual": {
+        "theme": "libtv-drama",
+        "kicker": "LIBTV · AI 短剧计划",
+        "display": "抓马剧场",
+        "subtitle": "50 万+ 热门 IP 授权 · 剧情短剧招募",
+        "watermark": "DRAMA"
+      },
       "category": "challenge",
       "format": "线上 · 创作者 / 工作室",
       "entryFee": "免费",
@@ -185,6 +213,13 @@
       "id": "libtv-mobile-film-2026",
       "platform": "libtv",
       "title": "「手机出大片」移动端创作挑战赛",
+      "visual": {
+        "theme": "libtv-mobile",
+        "kicker": "LIBTV APP · 线上挑战",
+        "display": "手机出大片",
+        "subtitle": "移动端无限画布 · 影视/广告/概念片",
+        "watermark": "MOBILE"
+      },
       "category": "challenge",
       "format": "线上 · 个人 / 团队",
       "entryFee": "免费",
@@ -219,6 +254,13 @@
       "id": "jimeng-short-drama-2026",
       "platform": "即梦",
       "title": "即梦 AI 短剧创作计划「让灵感在光影里发生」",
+      "visual": {
+        "theme": "jimeng-drama",
+        "kicker": "即梦 AI · 12 周短剧计划",
+        "display": "让灵感在光影里发生",
+        "subtitle": "开放原创与官方 IP 改编双赛道",
+        "watermark": "JIMENG"
+      },
       "category": "contest",
       "format": "线上 · 认证 PUGC 创作者",
       "entryFee": "免费",
@@ -256,6 +298,13 @@
       "id": "runway-aif-2027",
       "platform": "Runway",
       "title": "Runway AI Festival 2027（AIF）",
+      "visual": {
+        "theme": "runway-aif",
+        "kicker": "RUNWAY · AIF 2027",
+        "display": "AI Festival",
+        "subtitle": "纽约 / 东京全球展映 · 3–10 分钟叙事短片",
+        "watermark": "2027"
+      },
       "category": "festival",
       "format": "线上投稿 · 多城线下展映",
       "entryFee": "免费",
@@ -292,6 +341,13 @@
       "id": "libtv-mobile-hackathon-bj-2026",
       "platform": "libtv",
       "title": "首届手机 AI 黑客松（北京站）",
+      "visual": {
+        "theme": "libtv-hack",
+        "kicker": "BEIJING · 3H 线下黑客松",
+        "display": "手机 AI 黑客松",
+        "subtitle": "北京现场 3 小时极限组队创作",
+        "watermark": "3H"
+      },
       "category": "hackathon",
       "format": "线下 · 3 小时限时赛（北京）",
       "entryFee": "免费（入围制，约 50 人）",
@@ -326,6 +382,13 @@
       "id": "higgsfield-film-festival-2026",
       "platform": "Higgsfield",
       "title": "Higgsfield Global Film Festival / Talent Contest",
+      "visual": {
+        "theme": "higgs-film",
+        "kicker": "HIGGSFIELD · GLOBAL FILM",
+        "display": "Talent Contest",
+        "subtitle": "百万美元原生 AI 叙事短片大赛",
+        "watermark": "$1M"
+      },
       "category": "festival",
       "format": "线上 · 个人 / 团队",
       "entryFee": "免费",
@@ -359,6 +422,13 @@
       "platform": "RunningHub RHTV",
       "coHost": "华语科幻星云奖 · 金瞳奖",
       "title": "RunningHub 全球 AIGC 长片创作大赛",
+      "visual": {
+        "theme": "rhtv-scifi",
+        "kicker": "RUNNINGHUB × 星云奖",
+        "display": "全球 AIGC 长片大赛",
+        "subtitle": "影视级长片与 ComfyUI / RHTV 工作流",
+        "watermark": "550W"
+      },
       "category": "contest",
       "format": "线上 · 个人 / 团队",
       "entryFee": "免费",
@@ -396,6 +466,13 @@
       "platform": "Seko",
       "coHost": "上海广播电视台 · 静安区政府",
       "title": "「创所未见」2026 年度 AI 短片计划",
+      "visual": {
+        "theme": "seko-unseen",
+        "kicker": "SEKO × SMG · 年度短片",
+        "display": "创所未见",
+        "subtitle": "四大赛道 · 城市地标大屏展映",
+        "watermark": "2026"
+      },
       "category": "contest",
       "format": "线上 · 个人 / 团队",
       "entryFee": "免费",
@@ -429,6 +506,13 @@
       "id": "pixverse-pixlight-2026",
       "platform": "PixVerse",
       "title": "PixLight 2026 全球 AI 电影大赛",
+      "visual": {
+        "theme": "pixverse-light",
+        "kicker": "PIXVERSE · GLOBAL FILM",
+        "display": "PixLight 2026",
+        "subtitle": "故事优先 · 创作者保留完整 IP 归属",
+        "watermark": "LIGHT"
+      },
       "category": "festival",
       "format": "线上 · 个人 / 团队",
       "entryFee": "免费",

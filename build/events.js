@@ -12,16 +12,32 @@
   const upcomingTab = document.getElementById('events-tab-upcoming');
   const liveRegion = document.getElementById('events-announce');
 
+  const dialog = document.getElementById('event-dialog');
+  const dialogBanner = document.getElementById('event-dialog-banner');
+  const dialogMark = document.getElementById('event-dialog-mark');
+  const dialogKicker = document.getElementById('event-dialog-kicker');
+  const dialogTitle = document.getElementById('event-dialog-title');
+  const dialogSub = document.getElementById('event-dialog-sub');
+  const dialogBody = document.getElementById('event-dialog-body');
+  const dialogClose = document.getElementById('event-dialog-close');
+
   const URGENT_MS = 72 * 3600 * 1000;
   let activeTab = 'live';
   let timer;
+  let lastTrigger = null;
 
   const items = [...list.querySelectorAll('[data-event-card]')].map(el => ({
     el,
     id: el.id,
     platform: el.dataset.platform || '',
     platformName: el.dataset.platformName || '',
+    provider: el.dataset.provider || '',
+    catLabel: el.dataset.catLabel || '',
+    format: el.dataset.format || '',
+    fee: el.dataset.fee || '',
     category: el.dataset.category || '',
+    dlgBg: el.dataset.dlgBg || '#0e1014',
+    dlgAccent: el.dataset.dlgAccent || '#d1fe17',
     title: el.dataset.title || '',
     start: el.dataset.startsAt ? Date.parse(el.dataset.startsAt) : NaN,
     end: el.dataset.endsAt ? Date.parse(el.dataset.endsAt) : NaN,
@@ -30,8 +46,8 @@
     url: el.dataset.sourceUrl || '',
     searchText: (el.dataset.search || '').toLowerCase(),
     remain: el.querySelector('[data-event-remain]'),
-    trigger: el.querySelector('.event-trigger'),
-    panel: el.querySelector('.event-panel'),
+    markNode: el.querySelector('.poster-brand .comparison-mark, .poster-brand .poster-ext-mark'),
+    detailTpl: el.querySelector('template[data-event-detail]'),
   }));
 
   const params = new URLSearchParams(location.search);
@@ -48,16 +64,23 @@
 
   search.value = params.get('q') || '';
 
-  function formatRemain(ms, prefix) {
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function formatTimer(ms, urgentStyle, prefix) {
     if (ms <= 0) return '已结束';
     const totalMinutes = Math.floor(ms / 60000);
+    const totalHours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+    if (urgentStyle && totalHours < 100) {
+      return pad2(totalHours) + 'H : ' + pad2(minutes) + 'M';
+    }
     const days = Math.floor(totalMinutes / 1440);
     const hours = Math.floor((totalMinutes % 1440) / 60);
-    const minutes = totalMinutes % 60;
     if (days >= 7) return prefix + days + ' 天';
     if (days >= 1) return prefix + days + ' 天 ' + hours + ' 小时';
-    if (hours >= 1) return prefix + hours + ' 小时 ' + minutes + ' 分';
-    return prefix + Math.max(1, minutes) + ' 分钟';
+    return pad2(hours) + 'H : ' + pad2(minutes) + 'M';
   }
 
   function currentCategory() {
@@ -76,11 +99,6 @@
       if (!tokens.every(tok => item.searchText.includes(tok))) return false;
     }
     return true;
-  }
-
-  function setExpanded(item, expanded) {
-    item.trigger.setAttribute('aria-expanded', String(expanded));
-    item.panel.hidden = !expanded;
   }
 
   function refresh() {
@@ -111,18 +129,21 @@
       } else if (hasStart && now < item.start) {
         bucket = 'upcoming';
         state = 'upcoming';
-        text = formatRemain(item.start - now, '距开赛 ');
+        text = formatTimer(item.start - now, false, '距开赛 ');
         nextTick = Math.min(nextTick, Math.max(1000, item.start - now));
       } else {
         const remain = hasEnd ? item.end - now : Infinity;
-        state = remain <= URGENT_MS ? 'closing' : 'active';
-        text = Number.isFinite(remain) ? formatRemain(remain, '剩 ') : '征集中';
+        const urgent = remain <= URGENT_MS;
+        state = urgent ? 'closing' : 'active';
+        text = Number.isFinite(remain) ? formatTimer(remain, urgent, '剩 ') : '征集中';
         if (Number.isFinite(remain)) {
           nextTick = Math.min(nextTick, Math.max(1000, remain));
         }
       }
 
       item.bucket = bucket;
+      item.state = state;
+      item.timerText = text;
       item.el.dataset.state = state;
       if (item.remain) item.remain.textContent = text;
       groups[bucket].push(item);
@@ -149,18 +170,68 @@
 
     const visible = ordered.filter(it => matchesFilter(it, category, platform, query));
     const visibleSet = new Set(visible);
+    const groupSections = [...list.querySelectorAll('[data-event-group]')];
 
     for (const item of items) {
       item.el.hidden = !visibleSet.has(item);
     }
-    visible.forEach((item, idx) => {
-      if (list.children[idx] !== item.el) {
-        list.insertBefore(item.el, list.children[idx] ?? null);
-      }
-    });
+
+    for (const section of groupSections) {
+      const catKey = section.dataset.eventGroup;
+      const grid = section.querySelector('[data-group-grid]');
+      const badge = section.querySelector('[data-group-count]');
+      const groupItems = visible.filter(it => it.category === catKey);
+      groupItems.forEach((item, idx) => {
+        if (grid.children[idx] !== item.el) {
+          grid.insertBefore(item.el, grid.children[idx] ?? null);
+        }
+      });
+      if (badge) badge.textContent = String(groupItems.length);
+      section.hidden = groupItems.length === 0;
+    }
 
     empty.hidden = visible.length > 0;
     timer = setTimeout(refresh, Math.min(nextTick, 60000));
+  }
+
+  function openDetail(item, triggerEl) {
+    if (!item || !dialog) return;
+    lastTrigger = triggerEl || item.el.querySelector('.poster-surface');
+    dialogBanner.style.setProperty('--dlg-bg', item.dlgBg);
+    dialogBanner.style.setProperty('--dlg-accent', item.dlgAccent);
+    dialogMark.replaceChildren();
+    if (item.markNode) {
+      dialogMark.append(item.markNode.cloneNode(true));
+    }
+    dialogKicker.textContent = [item.provider, item.catLabel, item.format].filter(Boolean).join(' · ');
+    dialogTitle.textContent = item.title;
+    dialogSub.textContent = [
+      '截稿 ' + item.deadlineLabel,
+      item.timerText,
+      item.fee ? '报名' + item.fee : '',
+    ].filter(Boolean).join(' · ');
+
+    dialogBody.replaceChildren();
+    if (item.detailTpl) {
+      const frag = item.detailTpl.content.cloneNode(true);
+      const calBtn = frag.querySelector('.event-cal-btn');
+      if (calBtn && item.state === 'expired') calBtn.hidden = true;
+      dialogBody.append(frag);
+    }
+
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
+    dialogClose.focus({ preventScroll: true });
+  }
+
+  function closeDetail() {
+    if (!dialog || !dialog.open) return;
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+    if (lastTrigger) lastTrigger.focus({ preventScroll: true });
   }
 
   function escapeIcs(text) {
@@ -228,10 +299,7 @@
       activeTab = item.bucket;
       refresh();
     }
-    setExpanded(item, true);
-    item.el.classList.add('is-highlighted');
-    item.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(() => item.el.classList.remove('is-highlighted'), 2200);
+    openDetail(item);
   }
 
   controls.addEventListener('submit', event => event.preventDefault());
@@ -258,6 +326,18 @@
   document.getElementById('events-clear-empty')?.addEventListener('click', resetFilters);
 
   list.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-open-event]');
+    if (!trigger) return;
+    const item = items.find(c => c.id === trigger.dataset.openEvent);
+    if (item) openDetail(item, trigger);
+  });
+
+  dialogClose.addEventListener('click', closeDetail);
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) {
+      closeDetail();
+      return;
+    }
     const calBtn = event.target.closest('[data-ics-id]');
     if (calBtn) {
       const item = items.find(c => c.id === calBtn.dataset.icsId);
@@ -267,14 +347,10 @@
         calBtn.textContent = '已导出 .ics';
         setTimeout(() => { calBtn.textContent = orig; }, 2000);
       }
-      return;
     }
-    const trigger = event.target.closest('.event-trigger');
-    if (!trigger) return;
-    const item = items.find(c => c.trigger === trigger);
-    if (item) {
-      setExpanded(item, trigger.getAttribute('aria-expanded') !== 'true');
-    }
+  });
+  dialog.addEventListener('close', () => {
+    if (lastTrigger) lastTrigger.focus({ preventScroll: true });
   });
 
   refresh();

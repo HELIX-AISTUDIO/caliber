@@ -600,7 +600,7 @@ def main():
                 continue
             clean_ev = {
                 k: add[k] for k in (
-                    "id", "platform", "coHost", "title", "category", "format",
+                    "id", "platform", "coHost", "title", "visual", "category", "format",
                     "entryFee", "region", "startsAt", "endsAt", "deadlineBasis",
                     "deadlineNote", "prize", "prizeShort", "prizeDetail", "summary",
                     "specs", "tools", "eligibility", "submission", "timeline",

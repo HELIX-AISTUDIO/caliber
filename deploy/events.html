@@ -24,7 +24,7 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23171717%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M7%2018.5%2011%2016v8H7zm7-4.5%204-2.5V24h-4zm7-4.5L25%207v17h-4z%22%2F%3E%3C%2Fsvg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23171717%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M7%2018.5%2011%2016v8H7zm7-4.5%204-2.5V24h-4zm7-4.5L25%207v17h-4z%22%2F%3E%3C%2Fsvg%3E">
 <!-- ============================================================
-     HX-CLB-WORK-20260921-A215F0AB　|　HX-CLB-ED-20261204-7B0543E7
+     HX-CLB-WORK-20260921-A215F0AB　|　HX-CLB-ED-20261204-B6DB4A4A
      © 2026 HELIX AI Studio. 保留所有权利 / All Rights Reserved.
      数据更新日期：2026-12-04　作者：HELIX AI Studio
      本页内容（含全部价格数据、归一化模型、边际成本与达标阶梯算法、结论文字及版面设计）为作者原创成果。未经书面许可，禁止：复制或转载全文/部分内容、二次发布或镜像托管、用于商业用途、用于任何 AI 模型的训练或微调、移除或篡改版权声明与溯源指纹。允许：转发原始链接、引用结论并注明出处。
@@ -34,7 +34,7 @@
 <meta name="rights" content="本页内容（含全部价格数据、归一化模型、边际成本与达标阶梯算法、结论文字及版面设计）为作者原创成果。未经书面许可，禁止：复制或转载全文/部分内容、二次发布或镜像托管、用于商业用途、用于任何 AI 模型的训练或微调、移除或篡改版权声明与溯源指纹。允许：转发原始链接、引用结论并注明出处。">
 <meta name="dcterms.rights" content="© 2026 HELIX AI Studio. 保留所有权利 / All Rights Reserved.">
 <meta name="fingerprint" content="HX-CLB-WORK-20260921-A215F0AB">
-<meta name="edition" content="HX-CLB-ED-20261204-7B0543E7">
+<meta name="edition" content="HX-CLB-ED-20261204-B6DB4A4A">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
@@ -2135,7 +2135,7 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   .theme-toggle, .compare-picked, .workspace-tray { display: none !important; }
   body { background-image: none; }
 }
-.events-page { padding-bottom: clamp(36px, 5vw, 72px); }
+.events-page { padding-bottom: clamp(40px, 5vw, 76px); }
 .events-page [hidden] { display: none !important; }
 .events-page [id] { scroll-margin-top: 92px; }
 
@@ -2145,7 +2145,7 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   align-items: flex-end;
   justify-content: space-between;
   gap: 8px 24px;
-  margin-bottom: clamp(20px, 2.6vw, 28px);
+  margin-bottom: clamp(18px, 2.4vw, 26px);
 }
 .events-header h1 {
   margin: 0 0 6px;
@@ -2177,7 +2177,7 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 14px;
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .events-tabs {
@@ -2204,27 +2204,20 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   white-space: nowrap;
   transition: background var(--studio-feedback) var(--studio-ease), color var(--studio-feedback) var(--studio-ease);
 }
-.events-tabs button:hover {
-  color: var(--studio-ink);
-}
+.events-tabs button:hover { color: var(--studio-ink); }
 .events-tabs button[aria-pressed=true] {
   background: var(--studio-panel);
   color: var(--studio-ink);
   font-weight: 670;
   box-shadow: 0 1px 2px var(--studio-shadow);
 }
-[data-theme=dark] .events-tabs button[aria-pressed=true] {
-  color: var(--studio-accent);
-}
+[data-theme=dark] .events-tabs button[aria-pressed=true] { color: var(--studio-accent); }
 .events-tabs .events-tab-count {
   font-size: .75rem;
   color: var(--studio-muted);
   font-variant-numeric: tabular-nums;
 }
-.events-tabs button[aria-pressed=true] .events-tab-count {
-  color: currentColor;
-  opacity: .8;
-}
+.events-tabs button[aria-pressed=true] .events-tab-count { color: currentColor; opacity: .82; }
 
 .events-types {
   display: flex;
@@ -2242,17 +2235,8 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   overflow: hidden;
   clip-path: inset(50%);
 }
-.events-types label {
-  position: relative;
-  display: inline-flex;
-  cursor: pointer;
-}
-.events-types input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
+.events-types label { position: relative; display: inline-flex; cursor: pointer; }
+.events-types input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .events-types span {
   display: inline-flex;
   align-items: center;
@@ -2265,22 +2249,10 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   white-space: nowrap;
   transition: background var(--studio-feedback) var(--studio-ease), color var(--studio-feedback) var(--studio-ease);
 }
-.events-types label:hover span {
-  color: var(--studio-ink);
-  background: var(--studio-control);
-}
-.events-types input:checked + span {
-  background: var(--studio-select);
-  color: var(--studio-ink);
-  font-weight: 650;
-}
-[data-theme=dark] .events-types input:checked + span {
-  color: var(--studio-accent);
-}
-.events-types input:focus-visible + span {
-  outline: 2px solid var(--studio-accent);
-  outline-offset: 2px;
-}
+.events-types label:hover span { color: var(--studio-ink); background: var(--studio-control); }
+.events-types input:checked + span { background: var(--studio-select); color: var(--studio-ink); font-weight: 650; }
+[data-theme=dark] .events-types input:checked + span { color: var(--studio-accent); }
+.events-types input:focus-visible + span { outline: 2px solid var(--studio-accent); outline-offset: 2px; }
 
 .events-bar-right {
   display: flex;
@@ -2289,18 +2261,9 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   margin-left: auto;
   min-width: 0;
 }
-.events-bar-right .compare-search {
-  width: 210px;
-  min-width: 0;
-}
-.events-bar-right .compare-search input {
-  min-height: 40px;
-  font-size: var(--type-label);
-}
-.events-bar-right .compare-options > summary {
-  min-height: 40px;
-  white-space: nowrap;
-}
+.events-bar-right .compare-search { width: 210px; min-width: 0; }
+.events-bar-right .compare-search input { min-height: 40px; font-size: var(--type-label); }
+.events-bar-right .compare-options > summary { min-height: 40px; white-space: nowrap; }
 .events-reset-link {
   min-height: 36px;
   padding: 4px 10px;
@@ -2313,183 +2276,606 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   cursor: pointer;
   white-space: nowrap;
 }
-.events-reset-link:hover {
-  color: var(--studio-ink);
-  background: var(--studio-control);
-}
+.events-reset-link:hover { color: var(--studio-ink); background: var(--studio-control); }
 
-.events-ledger {
-  border-top: 1px solid var(--studio-line);
-}
-
-.events-head {
+/* ── 按分类分组的矩形海报框 ── */
+.events-groups {
   display: grid;
-  grid-template-columns: minmax(0, 1.85fr) 88px minmax(120px, .72fr) minmax(154px, .78fr) 32px;
+  gap: clamp(28px, 3.6vw, 42px);
+}
+.events-group {
+  display: grid;
+  gap: 14px;
+}
+.events-group-head {
+  display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 11px 12px;
-  border-bottom: 1px solid var(--studio-line);
+  gap: 10px;
+}
+.events-group-head h2 {
+  margin: 0;
+  color: var(--studio-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.events-group-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: var(--studio-control);
   color: var(--studio-muted);
   font-size: .75rem;
-  font-weight: 620;
-  letter-spacing: .02em;
+  font-weight: 660;
+  font-variant-numeric: tabular-nums;
 }
-.events-head-end {
-  text-align: right;
+.events-group-line {
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--studio-line);
 }
-
-.event-row {
-  border-bottom: 1px solid var(--studio-line);
-}
-.event-row.is-highlighted {
-  background: color-mix(in srgb, var(--studio-accent) 7%, transparent);
-}
-
-.event-trigger {
+.events-gallery {
   display: grid;
-  grid-template-columns: minmax(0, 1.85fr) 88px minmax(120px, .72fr) minmax(154px, .78fr) 32px;
-  align-items: center;
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 20px);
+}
+
+.event-poster {
+  --ev-bg: #0c0d10;
+  --ev-bg-2: #14161c;
+  --ev-accent: #d1fe17;
+  --ev-accent-2: #8ef03c;
+  --ev-ink: #f7f8fa;
+  --ev-muted: rgba(244, 246, 250, .68);
+  --ev-border: rgba(255, 255, 255, .12);
+  --ev-btn-bg: var(--ev-accent);
+  --ev-btn-ink: #111;
+  --ev-font: "Caliber UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ev-weight: 800;
+  --ev-track: -.025em;
+  --ev-transform: none;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--ev-bg);
+  border: 1px solid var(--ev-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+  color: var(--ev-ink);
+  transition: transform var(--studio-reveal) var(--studio-ease), border-color var(--studio-reveal) var(--studio-ease), box-shadow var(--studio-reveal) var(--studio-ease);
+}
+[data-theme=dark] .event-poster {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .34);
+}
+.event-poster:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--ev-accent) 56%, rgba(255, 255, 255, .2));
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .26);
+}
+.event-poster[data-state=expired] {
+  filter: saturate(.8);
+}
+.event-poster[data-state=expired]:hover {
+  filter: saturate(1);
+}
+
+.poster-surface {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
   width: 100%;
-  padding: 18px 12px;
+  height: 100%;
+  min-height: 252px;
+  padding: clamp(18px, 2vw, 24px) clamp(20px, 2.2vw, 26px);
   border: 0;
   background: transparent;
   color: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background var(--studio-feedback) var(--studio-ease);
 }
-.event-trigger:hover {
-  background: var(--studio-control);
-}
-.event-trigger:focus-visible {
-  outline: 2px solid var(--studio-accent);
-  outline-offset: -2px;
+.poster-surface:focus-visible {
+  outline: 2px solid var(--ev-accent);
+  outline-offset: -3px;
 }
 
-.event-main {
+/* 背景巨型隐约水印（致敬 RUN:TIME 官站暗字层次） */
+.poster-watermark {
+  position: absolute;
+  inset: auto -3% -10% auto;
+  z-index: 0;
+  font-family: "Caliber Wordmark", "Geist", sans-serif;
+  font-size: clamp(5.8rem, 9.5vw, 9.2rem);
+  font-weight: 900;
+  line-height: .82;
+  letter-spacing: -.04em;
+  color: rgba(255, 255, 255, .042);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.poster-top {
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+.poster-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   min-width: 0;
 }
-.event-main .comparison-mark,
-.event-ext-mark {
+.poster-brand .comparison-mark,
+.poster-ext-mark {
+  --comparison-mark-size: 30px;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+}
+.poster-ext-mark {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  border: 1.5px solid var(--ext-color, rgba(255, 255, 255, .25));
+  font-family: var(--toolbar-font);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1;
+}
+.poster-brand-name {
+  color: rgba(255, 255, 255, .92);
+  font-size: var(--type-label);
+  font-weight: 640;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.poster-cat {
+  color: var(--ev-muted);
+  font-size: .75rem;
+  font-weight: 540;
+  white-space: nowrap;
+}
+
+.poster-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .12);
+  color: #fff;
+  font-family: "Geist", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: .75rem;
+  font-weight: 660;
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.event-poster[data-state=closing] .poster-timer {
+  background: color-mix(in srgb, var(--ev-accent) 22%, rgba(0, 0, 0, .45));
+  border-color: color-mix(in srgb, var(--ev-accent) 60%, transparent);
+  color: color-mix(in srgb, var(--ev-accent) 70%, #fff);
+}
+.event-poster[data-state=expired] .poster-timer {
+  background: rgba(255, 255, 255, .05);
+  border-color: rgba(255, 255, 255, .08);
+  color: rgba(255, 255, 255, .52);
+}
+
+.poster-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  margin-block: auto;
+}
+.poster-kicker {
+  color: var(--ev-accent);
+  font-family: "Geist", var(--toolbar-font);
+  font-size: .72rem;
+  font-weight: 650;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.poster-display {
+  margin: 0;
+  color: var(--ev-ink);
+  font-family: var(--ev-font);
+  font-size: clamp(1.75rem, 2.7vw, 2.55rem);
+  font-weight: var(--ev-weight);
+  line-height: 1.1;
+  letter-spacing: var(--ev-track);
+  text-transform: var(--ev-transform);
+  text-wrap: balance;
+}
+.poster-sub {
+  margin: 2px 0 0;
+  color: var(--ev-muted);
+  font-size: var(--type-label);
+  line-height: 1.45;
+}
+
+.poster-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 18px;
+  width: 100%;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+}
+.poster-stats {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  min-width: 0;
+}
+.poster-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.poster-stat + .poster-stat {
+  padding-left: 18px;
+  border-left: 1px solid rgba(255, 255, 255, .14);
+}
+.poster-stat span {
+  color: var(--ev-muted);
+  font-size: .72rem;
+  font-weight: 540;
+}
+.poster-stat strong {
+  color: #fff;
+  font-size: clamp(.95rem, 1.35vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.poster-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 15px;
+  border-radius: 999px;
+  background: var(--ev-btn-bg);
+  color: var(--ev-btn-ink);
+  font-size: var(--type-caption);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: opacity var(--studio-feedback) var(--studio-ease), transform var(--studio-feedback) var(--studio-ease);
+}
+.event-poster:hover .poster-cta {
+  opacity: .94;
+  transform: translateX(2px);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   每场赛事专属官网视觉主题（色板 + 光感 + 字形排印）
+   ══════════════════════════════════════════════════════════════════ */
+
+/* 1. Higgsfield RUN:TIME — 纯黑幕布 + 玫粉金属宽体字标（1:1 呼应官网截图） */
+.event-poster[data-theme-id="higgs-runtime"] {
+  --ev-bg: #050507;
+  --ev-accent: #f466b4;
+  --ev-accent-2: #ffb3de;
+  --ev-border: rgba(244, 102, 180, .34);
+  --ev-btn-bg: linear-gradient(180deg, #ffa8da 0%, #e1429a 58%, #b62578 100%);
+  --ev-btn-ink: #ffffff;
+  --ev-font: "Caliber Wordmark", "Geist", sans-serif;
+  --ev-weight: 900;
+  --ev-track: .16em;
+  --ev-transform: uppercase;
+  background:
+    radial-gradient(62% 72% at 50% 42%, rgba(235, 68, 160, .20) 0%, rgba(168, 28, 106, .06) 46%, transparent 74%),
+    linear-gradient(180deg, #060508 0%, #09060b 100%);
+}
+.event-poster[data-theme-id="higgs-runtime"] .poster-kicker {
+  color: #f3b7d8;
+  letter-spacing: .55em;
+}
+.event-poster[data-theme-id="higgs-runtime"] .poster-display {
+  color: #ff9dd5;
+  background: linear-gradient(180deg, #ffffff 0%, #ffd4ec 28%, #f35fb2 64%, #9b2268 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(244, 102, 180, .32));
+}
+.event-poster[data-theme-id="higgs-runtime"] .poster-stat strong {
+  font-family: "Geist", ui-monospace, monospace;
+  color: #ffd9ee;
+  letter-spacing: .04em;
+}
+.event-poster[data-theme-id="higgs-runtime"] .poster-cta {
+  box-shadow: 0 6px 20px rgba(225, 66, 154, .36), inset 0 1px 0 rgba(255, 255, 255, .45);
+}
+
+/* 2. 可灵 Kling Image 4.0「界面之外」— 极黑精密网格 + 电光青绿 */
+.event-poster[data-theme-id="kling-beyond"] {
+  --ev-bg: #070d12;
+  --ev-accent: #22d3ee;
+  --ev-border: rgba(34, 211, 238, .24);
+  --ev-btn-bg: #22d3ee;
+  --ev-btn-ink: #051821;
+  --ev-font: "Caliber UI", "PingFang SC", sans-serif;
+  --ev-weight: 820;
+  --ev-track: .06em;
+  background:
+    radial-gradient(75% 75% at 88% 12%, rgba(14, 165, 233, .28) 0%, rgba(45, 212, 191, .10) 44%, transparent 72%),
+    linear-gradient(rgba(56, 189, 248, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, .05) 1px, transparent 1px),
+    #070d12;
+  background-size: 100% 100%, 28px 28px, 28px 28px, 100% 100%;
+}
+.event-poster[data-theme-id="kling-beyond"] .poster-display {
+  color: #e6fbff;
+}
+
+/* 3. TapNow × MetaMorph — 炭黑竞技场 + 官站青蓝 #5bbad5 × 朱红 #da532c 撞色 */
+.event-poster[data-theme-id="tapnow-arena"] {
+  --ev-bg: #121316;
+  --ev-accent: #5bbad5;
+  --ev-border: rgba(91, 186, 213, .24);
+  --ev-btn-bg: #f4f5f7;
+  --ev-btn-ink: #121316;
+  --ev-font: "Geist", "Caliber UI", sans-serif;
+  --ev-weight: 760;
+  --ev-track: -.03em;
+  background:
+    radial-gradient(64% 68% at 12% 18%, rgba(91, 186, 213, .24) 0%, transparent 66%),
+    radial-gradient(58% 66% at 92% 86%, rgba(218, 83, 44, .24) 0%, transparent 68%),
+    #121316;
+}
+
+/* 4. LibTV 抓马剧场 — 深靛底 + 官站冰青 #44CADC × 戏剧粉紫 #F072B6 */
+.event-poster[data-theme-id="libtv-drama"] {
+  --ev-bg: #120e17;
+  --ev-accent: #f0bbdd;
+  --ev-border: rgba(240, 187, 221, .24);
+  --ev-btn-bg: linear-gradient(135deg, #44cadc 0%, #f095cd 100%);
+  --ev-btn-ink: #0f1115;
+  --ev-font: "Caliber UI", "PingFang SC", sans-serif;
+  --ev-weight: 840;
+  --ev-track: .02em;
+  background:
+    radial-gradient(68% 72% at 88% 18%, rgba(240, 114, 182, .24) 0%, transparent 64%),
+    radial-gradient(62% 70% at 14% 88%, rgba(42, 201, 222, .22) 0%, transparent 66%),
+    #120e17;
+}
+
+/* 5. LibTV 手机出大片 — 午夜青黑 + 官站冰青极光 #7AD1DD → #1AC2D9 */
+.event-poster[data-theme-id="libtv-mobile"] {
+  --ev-bg: #0b1417;
+  --ev-accent: #5fccdb;
+  --ev-border: rgba(95, 204, 219, .24);
+  --ev-btn-bg: #44cadc;
+  --ev-btn-ink: #06181c;
+  --ev-font: "Caliber UI", "PingFang SC", sans-serif;
+  --ev-weight: 800;
+  --ev-track: -.01em;
+  background:
+    radial-gradient(76% 70% at 78% 10%, rgba(42, 201, 222, .26) 0%, rgba(17, 183, 205, .08) 46%, transparent 74%),
+    linear-gradient(155deg, #0c171b 0%, #091013 100%);
+}
+
+/* 6. 即梦 AI 短剧创作计划 — 深海夜幕 + 官站电光蓝 #038FFD × 暖光橙 #FE6F00 */
+.event-poster[data-theme-id="jimeng-drama"] {
+  --ev-bg: #0b1322;
+  --ev-accent: #5cb8ff;
+  --ev-border: rgba(3, 143, 253, .30);
+  --ev-btn-bg: linear-gradient(135deg, #038ffd 0%, #ff7a18 100%);
+  --ev-btn-ink: #ffffff;
+  --ev-font: "Caliber UI", "PingFang SC", sans-serif;
+  --ev-weight: 820;
+  --ev-track: -.015em;
+  background:
+    radial-gradient(66% 78% at 14% 20%, rgba(3, 143, 253, .28) 0%, transparent 65%),
+    radial-gradient(62% 72% at 90% 82%, rgba(254, 111, 0, .24) 0%, transparent 66%),
+    #0b1322;
+}
+.event-poster[data-theme-id="jimeng-drama"] .poster-kicker { color: #ffab66; }
+
+/* 7. Runway AI Festival 2027 — 美术馆纯黑 + 官站真实五色胶片条 + 电影衬线大标题 */
+.event-poster[data-theme-id="runway-aif"] {
+  --ev-bg: #0a0a0c;
+  --ev-accent: #df8c4a;
+  --ev-border: rgba(255, 255, 255, .14);
+  --ev-btn-bg: #ffffff;
+  --ev-btn-ink: #0a0a0c;
+  --ev-font: Georgia, "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
+  --ev-weight: 600;
+  --ev-track: -.01em;
+  background:
+    linear-gradient(90deg, #be1d1d 0% 20%, #df8c4a 20% 40%, #b4a10c 40% 60%, #50bbee 60% 80%, #8647a0 80% 100%) top / 100% 3px no-repeat,
+    radial-gradient(70% 65% at 86% 24%, rgba(190, 29, 29, .14) 0%, rgba(134, 71, 160, .10) 45%, transparent 74%),
+    #0a0a0c;
+}
+.event-poster[data-theme-id="runway-aif"] .poster-display {
+  font-style: italic;
+  letter-spacing: .01em;
+}
+.event-poster[data-theme-id="runway-aif"] .poster-kicker {
+  color: #d4d4d8;
+}
+
+/* 8. LibTV 手机 AI 黑客松（北京站）— 暗夜青绿 + 等宽计时器气场 */
+.event-poster[data-theme-id="libtv-hack"] {
+  --ev-bg: #091214;
+  --ev-accent: #2ac9de;
+  --ev-border: rgba(42, 201, 222, .24);
+  --ev-btn-bg: #2ac9de;
+  --ev-btn-ink: #071417;
+  --ev-font: "Geist", "Caliber UI", sans-serif;
+  --ev-weight: 780;
+  --ev-track: .02em;
+  background:
+    radial-gradient(66% 70% at 82% 22%, rgba(42, 201, 222, .22) 0%, transparent 66%),
+    #091214;
+}
+
+/* 9. Higgsfield Global Film Festival — 纯黑影展聚光灯 + 品牌荧光绿 #D1FE17 */
+.event-poster[data-theme-id="higgs-film"] {
+  --ev-bg: #0a0b0d;
+  --ev-accent: #d1fe17;
+  --ev-border: rgba(209, 254, 23, .22);
+  --ev-btn-bg: #d1fe17;
+  --ev-btn-ink: #111408;
+  --ev-font: Georgia, "Songti SC", "Noto Serif SC", serif;
+  --ev-weight: 700;
+  --ev-track: -.015em;
+  background:
+    radial-gradient(66% 72% at 84% 16%, rgba(209, 254, 23, .16) 0%, transparent 66%),
+    #0a0b0d;
+}
+
+/* 10. RunningHub 全球 AIGC 长片大赛 — 暗夜苔绿 + 星云科幻金绿 */
+.event-poster[data-theme-id="rhtv-scifi"] {
+  --ev-bg: #0c100a;
+  --ev-accent: #b8dc62;
+  --ev-border: rgba(150, 193, 68, .25);
+  --ev-btn-bg: #b8dc62;
+  --ev-btn-ink: #10170a;
+  --ev-font: "Caliber UI", "PingFang SC", sans-serif;
+  --ev-weight: 820;
+  --ev-track: .03em;
+  background:
+    radial-gradient(70% 72% at 86% 20%, rgba(133, 179, 55, .24) 0%, transparent 68%),
+    #0c100a;
+}
+
+/* 11. 商汤 Seko「创所未见」— 官站纯黑 + 标志性淡黄绿 #F8FFC0 + 文艺衬线 */
+.event-poster[data-theme-id="seko-unseen"] {
+  --ev-bg: #090a09;
+  --ev-accent: #f8ffc0;
+  --ev-border: rgba(248, 255, 192, .22);
+  --ev-btn-bg: #f8ffc0;
+  --ev-btn-ink: #11130c;
+  --ev-font: Georgia, "Songti SC", "STSong", "Noto Serif SC", serif;
+  --ev-weight: 700;
+  --ev-track: .08em;
+  background:
+    radial-gradient(64% 72% at 86% 18%, rgba(248, 255, 192, .15) 0%, transparent 66%),
+    #090a09;
+}
+
+/* 12. PixVerse PixLight 2026 — 官站星幕深紫 + 极光紫 #6851EB + 电影衬线 */
+.event-poster[data-theme-id="pixverse-light"] {
+  --ev-bg: #0d081c;
+  --ev-accent: #b49cff;
+  --ev-border: rgba(104, 81, 235, .34);
+  --ev-btn-bg: linear-gradient(135deg, #7c62ff 0%, #5640d4 100%);
+  --ev-btn-ink: #ffffff;
+  --ev-font: Georgia, "Songti SC", "Noto Serif SC", serif;
+  --ev-weight: 700;
+  --ev-track: .01em;
+  background:
+    radial-gradient(72% 76% at 84% 18%, rgba(104, 81, 235, .34) 0%, rgba(167, 139, 250, .10) 48%, transparent 74%),
+    #0d081c;
+}
+
+/* ── 规则与赛程阅读弹层（原生 <dialog>） ── */
+.event-dialog {
+  width: min(860px, calc(100vw - 24px));
+  max-height: min(86dvh, 780px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--studio-line);
+  border-radius: 24px;
+  background: var(--studio-panel);
+  color: var(--studio-text);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .38);
+  overflow: hidden;
+}
+.event-dialog::backdrop {
+  background: rgba(8, 10, 14, .66);
+  backdrop-filter: blur(4px);
+}
+.event-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.event-dialog-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(18px, 2.4vw, 26px) clamp(20px, 2.6vw, 30px);
+  background: var(--dlg-bg, #0d0f13);
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+.event-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+}
+.event-dialog-head .comparison-mark,
+.event-dialog-head .poster-ext-mark {
   --comparison-mark-size: 38px;
   width: 38px;
   height: 38px;
   flex: 0 0 38px;
 }
-.event-ext-mark {
+.event-dialog-kicker {
+  margin: 0;
+  color: var(--dlg-accent, #d1fe17);
+  font-size: var(--type-caption);
+  font-weight: 640;
+  letter-spacing: .04em;
+}
+.event-dialog-banner h2 {
+  margin: 4px 0 0;
+  color: #fff !important;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 760;
+  line-height: 1.25;
+}
+.event-dialog-sub {
+  margin: 5px 0 0;
+  color: rgba(255, 255, 255, .72) !important;
+  font-size: var(--type-caption);
+  font-variant-numeric: tabular-nums;
+}
+.event-dialog-close {
   display: inline-grid;
   place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, .18);
   border-radius: 50%;
-  background: #fff;
-  color: #171717;
-  border: 1.5px solid var(--ext-color, var(--studio-line));
-  font-family: var(--toolbar-font);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: -.03em;
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+  font-size: 18px;
   line-height: 1;
+  cursor: pointer;
 }
-.event-title-wrap {
-  min-width: 0;
-}
-.event-title {
-  display: block;
-  color: var(--studio-ink);
-  font-size: 1rem;
-  font-weight: 660;
-  line-height: 1.35;
-  letter-spacing: -.012em;
-}
-.event-sub {
-  display: block;
-  margin-top: 3px;
-  color: var(--studio-muted);
-  font-size: var(--type-caption);
-  line-height: 1.4;
-}
+.event-dialog-close:hover { background: rgba(255, 255, 255, .18); }
 
-.event-cat-cell {
-  color: var(--studio-muted);
-  font-size: var(--type-caption);
-  font-weight: 560;
-  white-space: nowrap;
-}
-
-.event-prize-cell {
-  color: var(--studio-ink);
-  font-size: .9375rem;
-  font-weight: 620;
-  line-height: 1.35;
-  font-variant-numeric: tabular-nums;
-}
-
-.event-time-cell {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.event-remain {
-  color: var(--studio-ink);
-  font-size: .9375rem;
-  font-weight: 660;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-.event-row[data-state=closing] .event-remain {
-  color: var(--data-orange);
-}
-.event-row[data-state=upcoming] .event-remain {
-  color: var(--data-blue);
-}
-.event-row[data-state=expired] .event-remain {
-  color: var(--studio-muted);
-  font-weight: 540;
-}
-.event-date {
-  color: var(--studio-muted);
-  font-size: .75rem;
-  line-height: 1.35;
-  white-space: nowrap;
-}
-
-.event-chevron {
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  color: var(--studio-muted);
-}
-.event-chevron::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  margin-top: -3px;
-  border: solid currentColor;
-  border-width: 0 1.6px 1.6px 0;
-  transform: rotate(45deg);
-  transition: transform var(--studio-reveal) var(--studio-ease);
-}
-.event-trigger[aria-expanded=true] .event-chevron::before {
-  margin-top: 3px;
-  transform: rotate(225deg);
-}
-.event-trigger:hover .event-chevron {
-  color: var(--studio-ink);
-}
-
-.event-panel {
-  margin: 0 12px 20px;
-  padding: clamp(18px, 2.2vw, 26px);
-  border-radius: var(--card-radius);
-  background: var(--studio-control);
+.event-dialog-body {
+  overflow-y: auto;
+  padding: clamp(18px, 2.4vw, 28px) clamp(20px, 2.6vw, 30px);
 }
 .event-panel-intro {
   margin: 0 0 18px;
@@ -2501,10 +2887,9 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
 .event-panel-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(240px, .85fr);
-  gap: 20px 32px;
+  gap: 20px 30px;
   align-items: start;
 }
-
 .event-specs {
   display: grid;
   gap: 10px;
@@ -2528,7 +2913,6 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   font-size: var(--type-label);
   line-height: 1.55;
 }
-
 .event-rules {
   margin: 16px 0 0;
   padding: 14px 0 0 18px;
@@ -2537,9 +2921,7 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   font-size: var(--type-caption);
   line-height: 1.6;
 }
-.event-rules li + li {
-  margin-top: 6px;
-}
+.event-rules li + li { margin-top: 6px; }
 
 .event-panel-side {
   display: flex;
@@ -2562,10 +2944,7 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   display: grid;
   gap: 10px;
 }
-.event-timeline li {
-  position: relative;
-  padding-left: 16px;
-}
+.event-timeline li { position: relative; padding-left: 16px; }
 .event-timeline li::before {
   content: "";
   position: absolute;
@@ -2619,9 +2998,7 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   font-weight: 650;
   text-decoration: none;
 }
-.event-primary-link:hover {
-  opacity: .88;
-}
+.event-primary-link:hover { opacity: .88; }
 .event-cal-btn {
   display: inline-flex;
   align-items: center;
@@ -2635,12 +3012,7 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   font-weight: 600;
   cursor: pointer;
 }
-.event-cal-btn:hover {
-  border-color: var(--studio-accent);
-}
-.event-row[data-state=expired] .event-cal-btn {
-  display: none;
-}
+.event-cal-btn:hover { border-color: var(--studio-accent); }
 .event-extra-sources {
   display: flex;
   flex-wrap: wrap;
@@ -2659,7 +3031,8 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   text-align: center;
   color: var(--studio-muted);
   font-size: var(--type-label);
-  border-bottom: 1px solid var(--studio-line);
+  border-radius: 20px;
+  background: var(--studio-control);
 }
 .events-empty button {
   margin-left: 8px;
@@ -2672,87 +3045,37 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   font-weight: 600;
   cursor: pointer;
 }
-
 .events-footnote {
-  margin: 20px 0 0;
+  margin: 22px 0 0;
   color: var(--studio-muted);
   font-size: .75rem;
   line-height: 1.6;
 }
 
 @media (max-width: 1020px) {
-  .events-bar-right {
-    width: 100%;
-    margin-left: 0;
-  }
-  .events-bar-right .compare-search {
-    flex: 1 1 200px;
-    width: auto;
-  }
-  .event-panel-side { padding-left: 18px; }
+  .events-bar-right { width: 100%; margin-left: 0; }
+  .events-bar-right .compare-search { flex: 1 1 200px; width: auto; }
 }
 
 @media (max-width: 860px) {
-  .events-head { display: none; }
-  .event-trigger {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 10px 12px;
-    padding: 16px 6px;
-  }
-  .event-main { grid-column: 1 / -1; }
-  .event-cat-cell { display: none; }
-  .event-prize-cell {
-    grid-column: 1;
-    padding-left: 52px;
-    font-size: var(--type-label);
-  }
-  .event-time-cell {
-    grid-column: 2;
-    grid-row: 2;
-  }
-  .event-chevron {
-    position: absolute;
-    display: none;
-  }
-  .event-panel {
-    margin: 0 0 18px;
-    padding: 16px;
-  }
-  .event-panel-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
-  .event-panel-side {
-    padding-left: 0;
-    padding-top: 16px;
-    border-left: 0;
-    border-top: 1px solid var(--studio-line);
-  }
+  .events-gallery { grid-template-columns: minmax(0, 1fr); }
+  .event-panel-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .event-panel-side { padding-left: 0; padding-top: 16px; border-left: 0; border-top: 1px solid var(--studio-line); }
 }
 
 @media (max-width: 560px) {
-  .event-specs > div {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2px;
-  }
-  .event-prize-cell {
-    padding-left: 0;
-  }
-  .event-main .comparison-mark,
-  .event-ext-mark {
-    width: 34px;
-    height: 34px;
-    flex-basis: 34px;
-  }
+  .poster-surface { min-height: 244px; padding: 18px; gap: 16px; }
+  .poster-stats { gap: 14px; }
+  .poster-stat + .poster-stat { padding-left: 14px; }
+  .event-specs > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .events-tabs button,
   .events-types span,
-  .event-trigger,
-  .event-chevron::before {
-    transition: none;
-  }
+  .event-poster,
+  .poster-cta { transition: none; }
+  .event-poster:hover { transform: none; }
 }
 .lg-libtv{background-image:url("data:image/png;base64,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")}
 .lg-neowow{background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAzB0lEQVR42u19ebheVX3u+661v+HM5+SczCEJkEDCWAbFgRoQxahcQPsEq/Zep6qtiKXytHrVltI+9vapLYpWrljqVPS5ggIWES2DXmctIKKEwSgkBggEkvOd4Zv2Xut3/9jTWnt/JyGQRLyezXOAnJPzffvb67d+w/t7f+8C5q/5a/6av+av+Wv+mr/mr/lr/pq/5q/5a/6av+av+Wv+mr/mr/lr/pq/frMXASgAOvnib/p+NmzYEAAbAgBBcm/z14F72AjmMIrfpEGC9G4heBYY5tO69LP1xjZs2BBs3brVbt0Ke84554wCeP7IyPjhR77kxTu2b94c/gYeOAHg4osvrj766OOvGxgcft3YxMShxx937K5t27btSn7O+T27n1w+SZx11lkr1x5+5PuWLV/948WLl08uGF/UWrJ0xafPOuus/oP8wAlAk8Shh67920WLlsvYgoUyMbFYFi1a9tDhhx/xbhFJPdV8SHgGlwIArTWOXH/MnyxbvvrBRUuWS60+KNXqQHvBgoXt8fFFncMOO+KMg+zBFACcccYZ40uWrNw2OrbQLlq8rNnXN9ju6xuUsbEJWb585bXnn3/++LMgRO37B3sW3Yu97LLLaouXrvzErt27//euyd2rH3/s8faZL31J9y1veZMyUUStdYekTX5HDtK9CQAopbQOFGZmZvj61702+NxnPxuMjoyGu3fv7szOzrzq2muvv+riiy/unw8HTzMX2bhx48LFi5dft2BiiUBXO6tXr+lceeWnIhEJ//aSv+toVZVDDln103PPPfdg7zQCwJvPPnvokFWH3aODmrzj/Au6IhLdf/8D0akv/P0IVK2JicWyYtnqD1PxWZ1fPavi/aZNm3TsXl952NKlK743vnCxqEqt9fKNZ4VbtvwyEpHo8ccfj4455rhOf9+QHHroms+IyMHeYQSAiy66aGDFitU/oQrkDW94Y1fERN1uN9q9e3f08pe/IuqrD7aXLlnZWbvu6D9M7k7Ph4A9P1Rec801ZtOmTYfee/8914Rh+ILG5FTrzf/jTcF1117DZcuWYGp6Gg8++BAefGgbgmoF1aB6B0l5BvfuYgru115fb5m1tht2jdgI1lrAgjt37mS9XudVV30Oxx1/rJqZmVGtZuuDG160YR0A82xPCtVvcvEB4D3v+YeR7//g9k+0280Tp6anWu94+59Urrji46RWCEOD4aEhPLj1IWm2mioIdDvoCx54GvFfObvRJgtT/LJ7ex73zw4TYlWcDwSEUujv70cYhliwYByXX/5x1T9Qj9rN5qHbtj38XhF51nuA4DfpAbTW5gtfuOIDMzNTZzamGq03veHNwWUfuxTdbhfdbhf1eg0A8MD9D4CArterU2MTE4/uI4Joky8ctWlTdfqHd641MCdLFK211g7AcloF3FoZqP9g25Ytm/f0gj//+c0aIn0AMDQ0gLRiIYmpqSmeeOIJ8q4/uyC45OJLOkoHrzli/bHXALgxMT4z7wH89zVHH338y6amGn86NdXonPr85wcf+fCHYKII1ljU63VoHW+gHTt2CBVZqfTNTCxcOPsUPIBOfm5OetvbguWrVj1v4cKlf7PjW9++udmc+Xa72fpMJwzfH0Xmwsiav+qG4ZXNxuz3lh+y6sIE4Ov5XLQeGoTSI4DCqpWr6dqaUgpRGOFP3v42rlu/Xk1PNeqNycmLLrjgglpigJw3gHxn2osuumjgkUce/kC73RoYGxnDZR+5jIMjw5xtNklFiEi2wtPTM4AQBDoVWw338nkUALPuOevGly5d/tZfXXvdTdONmVu63fBiE0Yvikw0aqKwG4VhJzJR29iobYxpGmtG2+3u2172so29FowA0GpNHUpwvFLpk7Vr18Y/oILWCpVKBd2wywULFuD1r3+dbrWmw7DdPvWGG256XmKM8wbgvKfccMONr42MeUGn02696/x36hNPPgHt2VlUq1WICIwxCLtdGGsQmQjWROhGUdBVXTUXUgfAXn311Vy16rA37d429c1ON/wkDM4gUBXYtoh0xNo0MdMiElhrA2utsjYSQH510yk3uTBzEkaOCgDwiV27Tg6jqDo2OhKtWXNYXOtpBYBxUghBGEU4++yzMT6x2M7ONivtdvdVKnYr8waQPATzoQ99aGC22Xp7u93iCSecqN/17gsQhRF1EFApBZCACKwx0Epj4fgERCLpdDoDT+7c2V/AADQAIWlWr117yjvf9e6vzDabnwrD6FixtgOgS4IkKyQ1VFxCxEFEACsi1lCMmFpf9RO8hPakk05Ku3wSe4PN3SAIJOp2zpyZmcFhh67C2rVr0e10Yy8lAlqAQnTabaxZezhOPfVU1Q1bYq3Z8MdvfetIkgNw3gAA/PsXvnRWpxP+XhSG4Zve9AY1NjaGZqsJkgiCAIHWUFRkUu8vXbJEAbDWRCPNyZklhVhvzj77BUMLFy7/+907d9/cbbdeGYZhaK0NrUhgxWoRkIkVKCoolXxpLdTKUOlava/+yY/80yk3AeAdd9wRkjR/8Rd/MXTqqaced9JJzz1zzZr1FzZbzVO7naY97fTTdbVWRRSFUCS0VtCBBpWCMRaB1njpS84gAGPFHHb33ZuPebZCxAe7ChClFKYnJ8+dbTaD1Yce1j1v03m01kIpBYJQUAQEQgJJErj2iCOog6qxVmqt1uyRAG6L3fLm7so1Rx317e888FFjojMEiAh0AWr6/VoRiR1LYgiSLIcoYT2oVq9+//989bvPO+9jZuNzNw7f/+gvj+8iOvMzn/n8i8IoWmNtOCbW9hlro6HhEfua17xGGWMgAAJdQaA1oADpdpG+61Hrj8LAwLAVkaGpqcZaAN/7XfcACoD8wR+8YWGr1Tyh1ZzG6adtUIuXLEYURQiCgGD8gJQiqONEMAxDnHzSiVi5chWstQjD8Hlxfb25u2rVYa+aevKJb1hrzyBVW1MJqXQCxcar7uIOUsD3RSpKBz9YvnTFBy+99GsnLll2yPvvfOjur042p746OzPzgU6386Io6i4xxgRKq25zdgbnnn0uf++E42S22YSiytPO9EMqBVjg0MNXc+GiRdLudDjTnF0zjwMk1n/nj79/dKs1u0opmheffjoBUESgtY4fnkpsxVoQQLfbxaqVh+AFL3i+uvbL1yOMohe8613vWnr4EUec05ic+WelWCWDdvpZskWnZP8f/zeuKsSKswulq1WArdt+9QlrcbSIDCeOIwLQUUpRKSqB0FqrxscX4n3vfy8BoBIEMQZQtHKtEZoQixcvwtjIMB555GGEYbRgHglMLCCU7uGtTqc+NDhkjz3uWMBab6GMMYCNXbVKQBYohXPOOZsEbLcbrfzKf9x048zU7KUitgIiJJkYcry4AqGIxA5FXAdAQuL3ERGKAJ1u53lhGD3fRFG/taZjjOkaY2CM0ZLkD9VKjbMzs7zwwj/junVHotPpoFqtQmsNTe19wPh1LUgFKi3WWlgTVRLDkt9lAxCQaLfb68JuB8uWrcD4+Dg7YQixAhMZWGMgxsBYAyJOCKvVKqIowqvOPQenv/g0mZ2e1u12+zgTWQ2BhUADlvHiC/Iv1+PH30u/w/hKk8iIRDfO4aEFokXi17PWIggCTk5O8rQNp+Gii/4crVYLYRhmKKCFhTEGURjBGokrCxBTk1NoNBqxxRF2PgmMSzWIyCqxEVYfthojoyMwxkBZBRVvHxgKlBUIAWMsoIi+eh2/3vZrhGGHxhoYE4VWrCJAK/FDj52IFB6yOJsu/jZzk2eSDFJESAVaGyeK6b8qQYCZmRmsWLYMH//4R9HX14d2u41qtQoAMMZArECspCUlrLXQOsD27dvx+OM7EVQqqNXqM9ba1Or4bPIE6iB6fzHGaKX1GKgxODDASlABBKAmEMSuXgToRiGMMejr70NfvY7rr7seG057MW659TboSoCw29U2imiNoYhNvoQCMLEHiNjEHJhm/gmRkySY/Tv1B4CC1orxl2alEmB2tomlixfji1/8AtatOxLNZhMVHUAr5Sx8bGhWLEQsjLXQWvHH/3U7pqcbrNf70FfrfyAxtihZfJVsvrQLyd+JMvDSSy+tKq36K5UqAIFK9gM14/hpBfV6HVBAq9XC9773A3ziiivwxS9eDWsNBgYGYCIDRUKS+M7Co4sxJMkdgAvCEWmh4QRkAYRx5ZE2ApRG2O1i3foj8aUv/h+sOWINZmZmUAkqiCKTGxMzVwKlNUCimnzvtltug9JaV6u19uBgbceGDRuWaN2WZnPl1I9+9KUWRKz0QDIPtnc4qAawfTtAaqWURnO2BWMNRGK3Wa/XAQAPPfQQvv6Nm/HlL1+H22+/HY2pBgYHB8AEblVU8UKSGZiXLny84FmcL2ysJCl0QwJzI5EsjAAiEUQsmrMt3HX33VhzxBrUajW0W21Ugkry2rH1KaUyLxDoADVdw3333Yfv//CHHBkeFRMZtXXbw5cDEhJsAVt3T0ws2S4iW0TZzX3VwbsWLx67/4477ggdcOugGcJBNYDnDx9iPm9MhyR+/ettmNzdwMJFC9FsNfGNr/8nrrv+etx6223Ytn07AhWgr68P4wvGEUURRARKJw8+CfXuXk49gSTuPf5r8eqmULx4PRlJ1l/S9cvKRUicDGzb9hBe85rX4m1vfSs+8IH3YvmKFbDGoBuGUCAU49eOjIW1FjF2pfG5z16Fx3buxIKxUURRqMTIMkFallqIjVNWChB1JnfOzEzftWh8ybXVvgVXb9++eZfLkTwotfnBygNIJaPjE19uN1uv7qvXo1tvvVlt3rwZH//4x3HHHXehG4YYHBhArVaLQXhrKVbimj5x+hm246xl8jPHI9ALCfH3U4PJf9F9MUlXJP2zlRgupkJjsoE1a9fggne+A6961TlYccgh3gcLwwjtdhtDQ4O4d/O9OP3FZ6LZakJrJSJWYJGmJk52KpagAqEBBiShFe+h1pcvXrjgys2bN3cPhhHwIBM/ZdGiZf+r2Zr9S4LRypUr1f0P/ALWGgwODoIkssgYB1rnBt1sXiSpttKlhAv6uSW3CB3vII5jdb6f4RD590mBJMB0Jaig3e6g3W7jkEOW49RTX4gXvvCFOPaYY7Bs+TLW+/rSMCBvecvbcOONX8Xo2AiiyAiS+ibLP/ykRZLk0CYgRp0EoXhzHyvvfOSJRx440EZwMFm1AYBwxcrD3zkzPfUxEQnDsKvr9TqsBYw1mXv3Z6/Eq5xi707xd7zzM+m1+8W/lSwnzP5C/C6UzFOkcLIL8Sql0Wq30ZqZhUAwODSAkZFRDg+PoBJUMDs7LdsffgRBoBH3HpgUIpSiYeatCoJMECzQiogB2A9ycyWonrNz5/YtB9IIeLAgYACyfPnKV7banY9aa1YTtKRSRky26CkJhNl2kVIulOZplKRykELmj9zlZ0aQJXvxL/iGUTYYpzhI3iDZnyQUESeiEBhjYUxEYywsBIpKqpVK0nlKd7jzCcRZ+NjFwLEDScxFBLYLYJBKXTc+NvLaLVu2hOj1MH4LDEABsCQxMbHoPWFk/kZE6iQN05rdSeXd8K6yiFwm04iI5M/RD67FvZ//iRAPjJXU0Pz+UAmwTasF6YnhxOEiLuXTiiafIE0NIC83iq/g5K5gbNgCAtbaSEDqCjftfuKJA8Yr1Ad68Vet2lBXQetfTGTeK7AxeAdRhd0OcWI8M0SPefbuxe60DmdCFSMA5ZSGkvX/ScV0QzJ+tvnCM/0TsywthYri/CNx2yKOV6FfXCbVhljJq4gsVUlv0p0Uyj0Ts+Q0/lOOLWQoRw3kI+1W8+YDhSAGB5L3N37kkUPTO++90hh7nkCSPj2S6Opm3Xn8lpi9kT1M5iWEu7MokrR7WEb+S+lD7pCd3cYs9lsnh/CSwsT4CkvuGGuWymUlZXZDTmmaYtCUeIOn3oKgxBVOvPz5e1Fi/wgFkYnfNhyAALh48XH9nZ2Pfg5izxWg476XpOVY6m89yhy9jF7SWJFm9dk+SNAYkTRpdAN9ZhKE3yeMd2Ucb8UxKj+pzPMKipto0gsbbvvBNZn4XlRpulCcqkYS2kvm/pLnEUcAQmziCslfHchwHRwgNQ8Tho/+MwTniqBNoJJsOKaJkFt6MUPwxHWRIukSZf+SbLeBadikm0ak3/eSwh55AvO+nYsL0CkfHSOgIC1Jxa1SUxQxW2CVGUuZBmpz+4T7ecS13sQOJA3Pk7D4v79NzSAFwIxMLPpjI/J2EdsBWOk1LJvWxErRfyj0/ob0ylltUveLoIz6iFsKsrDwHpUfSpIusk0XXPJSTQBrJfcPRSRH4lCQxX2m1u0SjvzcBQBs8l7xB6Dzd70Ib0FUIbi9Nqnv/G0pAxUAOz64dF0UdL8DYCwBOpiUWxTp1aZFFhN9G2AagTn3HAh7V4i5s05cifSqEaRcPaT5h48wFrMAp43kxiTQuXcpIJQuBO3/f2bukkSJxDwkpATnNhqP35J4alOgq6N3QbFvfYRgfxrSggULhiMTfRLgBCAhABX362MsJN1dIkXARvzmDrOiuRfum+1Q1zzS8OqU4EnMzd2x5OigkH5aR88Q6Tpp/zZKYkH+gtoCMJWGeX+VchhT/N4UAUaA1EV4xVS8+FWnhWz2obozB9sArLW8hEp+XwQdgEG27ZmibUXQRTwPkBVNyNu95bauuE+rDODsyT84f1Fy+2IWbCiOASKGcUWYWU76tlJYUXFaVCw6OSlXJg4szXTLx980irYuwO1Rd+AfgCcDAN30rfonJpZWQllHqhVCeyQsVgDSb4FQgVsA/e3GwuHvYsuWzlMNG9xPWIJZsGDRS4y1NyWtNJ2BW+4H7mkALEO1SXOGOTSWbfHSYnuhNIdbvVf0GwfO7TBLFGQPT4Xo4b29+xZnpycWL45nIZzQUoS2vVeHWOkGgT53166d/wkA4+Pj64yRlwlxBsGjRbiajHM3KYBaVsQA8iNo/M3Url03P5XWMvfTmHcwMrLwZhIvAqUjEsumlWNgoR/WO/YmkIB46aJIgdrVE86VLJ/OSy7fwBKv7OxNcXI3ws/JxesZSC/jE3chJcvj6aEYBd5CEvbcRJWEAViB2CsajV1/OjKy6BzQvI6C06C4MG9dM2TW+xKnM5Y5r5qIzCra/95oNK7bmxFwf+z+4bGJ11Ls5wF0SAZxVUvuKRcRmcugxH9ChUy/hPFIOa1iFv/puNu0aBSnbGfSVPDdMaWQXdHf5L3uvdCPkCIZJd0AHlyRNbmzxpGC2M8rpcdE5JXJ+xmBRMlfVK4PTD8X6ZijoAuRupBbFcxLGo3GQ3vKH/Qz5flhxYq+Wie8nIorQFpIynHLJruyL9d9J91eFDwgXcYm8xpM3O97uVeaXDKHd904XPRALqCYUQYTOFmcNnH2koUOY6k3wWJ0Yc+9lcLXReNhfr9pE/R4EEcIJQRgKCTjkJotvhTcSYZlxH9WEucN49D6F512678cL7BfcQAFQEamO2eROAWCbkzRTviWkCS7F4czv6cNTzrEzZS7n9Xm6YOS7AdJuSTMIOT428mcgVuf03coyY+ZUk1SEMqtUty/C8cYyCLpOGUDi1saeBVOXP+LhyskpFTkJNa0r4BIRCIKVZxLCV3iixRoJVmpm8SSpJehCCgY+5zeVrt/qoBkht68HvFAf9bHydaOJWwnh+XESdZSxC1Ns/PczCFpSIHEkRm9OEVkj6hTKCXdlmyWhJY7LVntT/HQQW+N0zJPSdZbyMvX1CgTNEP12AHM/Y7zI5Uttk1CWfxhhX5nIwv+Oc6dZiFJV4Ks7U1MI3gmoM/IxMRJCOUMCMKMQpFMx/TC8UpugG6UduJvEqvpwHI9np3z0WyyYP4wSIHS4SRe5fuSHiWliNvQ8RlEfp5AsNRRlnKilS64uC3i8vMRFL0N8xSUZUg7D4d5XhHfomzpnYHvLyjYyBuUVoMADOPOlZOVi8ex23P6GbcIXfKGULkvkPRFnIxQnKYxU2DHxf+VA/m51QJLy0YKqPLJoXQn00kkU2hX3O4+nQRRIAIl0tPT5tyW1PlR4oYf0/9P8hmoohGW712cEpJMi0IQVtJ0QBHSgtI/LiOlz9wACMAODi5ZSOCsZMNq9HCh5Ux4D4Uk3biZUr4K+znJeGMIX4qCY6mFJOCsLb2rFAD3uJ2U5KxpX8CjERWRJHGqDhYSgYzal46hFuyt2B5mlrBSxf9VLlBU5Cc4CGiaOziIOlP6AUGhoAql7h3q6/zQCdf7LQTEJYXuniqiVlFsKE41QfZKOTiX+mpO2kzCVhrXeqF7HrTbo8bP6nERSct70o8XeTLppd7Jr+R5xlwAVt5zcujp7OVimeWq4qCYLEypi7Bnipb+Xhpuio+utLWYYV428Qb/8cgj00/uDRFUTx8AUC8mqFC4vZQhA3F2gtMpcYs7pTUqgYa1FpExBAEduC/JeMqWCkplTBJvh/gwnSQjYdm2EL8/wmy3K6WhtUZkDMIoTEa7VVYFkPk8o1frFepIOh1HJ7d1XiP1LjnMnDKBRFycIs+eC1TF2KfQcQkQ7yvNvCliAakC8gBZ+eyBagcbrEENtKcgIbu6iFYS2vLHTaeuTsofRYVKpYqwG2Jycgr9/QMYHR2WsBvKzEwTgQ6S31NzgkduaVeIJfkuhltiJcYhFlQK7XYLjcYk+gf6MDo2isgazM62EFQqUEoneQWd5XSoQFL0EE7rKqtOpNThprdbs0rWg8zolI50ZhsL8CWELhchy1VisUtRlzUajz30VPoB6unwB8aeXHSEiDpCfClUOvecGYS1NqmBbZbh6iDAbLOFpcuW4YpPXI5vffMWfPO2W3HDDdfhzJecjpnZGeggcGp3mQNAiT+4UvlXDt4kDSixYm08wm2MAUTQmGpg1SEr8a+f/CRuu/UWfOubt+KGr1yPs175CszONBEEAah0Rvb0I5l4Lf5e6YJrLS6BxEfCcv/o5XhEiZjqOwTJUpU0z0qiiAFZg/Dfp6YGP+WIXO3XZpAGYEZGFr4alC+BCBnLreU9lwJO74/yxKNT7U4Hqw5ZheuuvQbrj1qPKAphjaBaqyIMQ7zj/AvwmU9/FsMjw4jCsJggOjucha3n7Mx001oLmwRarRWazTaOOeoYXHvtNTj0sNXZrH+lUoExBhf++UW48pNXytDIaBwabBJS8my/AEvTJSv3oJcXWIUs5BYuq4VO90F8glv+xiw1N0UkVErVrMjXKNEfNRqNyTRZPyAGMDy84H1Kqw+KoBt/L0EixIdhJUHlYteb4+UiwDVXfxGveMVG7J7cjf6+fgRBgE6ngyAI0GzO4syXvQI/+9nPUavWYMWWGMHsxRXwevsJyGOzRaEVi0qliptu/Cqe89yTMTk5if7+/tgo220opWFthDNf+nK5/c470DfQDxs62bvTP3bg4Zyi7jAD3ftKKX8Zg63Yv6DnYDzuI1FMRuNcmXk+aUhWrdhv2qh73szMzBP7wgdQT+fgBGqsd/GwUqfL+VfsRhMFMKUwOzODM884Axs3nonZ2SbqtXqcfCWTtu12G6OjY3j3n18ISBwuqJhJu+XEEZsZU+5p3AoheU+toQKNarWGdqeDV7/qHDznuSej1W6hr94HUsHaWKMoDLsYGBjEBRe8M1b8iExmxIV9E6dwFHHzEPG5QoXkRLzKwc3eCX+hUyMmfa+QfyPGCePFV1UjckvU1a9LFn9fiCP7ZACpS6EYtczltpIF7JuSsXxIQmuNoFKB1gEq1So2nbcJSinoQMXxVpgNY9ZqNQDgxo0beeS6dQijCJVKDUoHmQF4/bAkscuAGofFK+nsPhUsgHqthk2bNsUfnCpGsK2FNbGmT7VWRbfbwRkveTHXrFmLTjtEEARQWnk5BhKlEbpVTZbWOcmwQ08TdwiB4vU9yqq0hT/T64llTQ6SVRF7jZJoU7O5c8fT4Q7ucxUwNjY2DGKpf7OSNWRS0mOmy6fiXaiDANZaLF60CM895Tme0nZSW8TZrCLCMMTo6AjWrz8S3U4XOtEQzBtF5Q2WeQHxyZip6+y0W1iyeBGOOeroWITKqaTS0Qyl4qRv4cKFOOHE4yGIQ4bScVKYDW8k4c7ahORp8/4U0xmyJI4jrTx81DDPUaTMYCZ9Q6DPMhaSmkTFGvlwY7LvDUnM10+HOLqvHgDGmAlSxpMPwHysQgCyjOBImsAQ7U4b69etw4oVK9But2Eim0it5HOBsWBUBAA46qijY53grD7e+3icZHhA4h1srBbf6bRl/fr1WLh4Au1OK65GqKEDhVj6X0FnmT/wvOc9DyKxWogPB3tgrId55oafUsnLQhVSnkQoozris32csiDtDc0ScuHU1JPvBrZHCW/QHiRaeDAOYCimfmVzXaU6kD24W1EYYWh4GPV6HVEYIVn52HNInLE783WyaNGivIR0SC1umVkeHS+25dM8RLB48WIJggrCKIrvPCB0EHi5RZSAQgvGFmSJnlvN+AmfzOG2ewDg4nYTpUAszMNHkfGUBVp3qFnk8trKypXJj8OEN/i0TlUN9p1CLmOAqknWv+31tiyIL8Qu0JgI3TCM3SYzrWaHgOF7kCBZHEXCpJxACKzk5A5/YSQHTBIFD1CBSoHU0Er17I33mh2I781kMjZzspjoAHQpcuSDn4DKcQy6VKaioFmJgFgsE4TJc39z86HuxqGRBd8H7Y1K5LtJGNhniZlg31U+OAyIIhH2ZhRJBsLk7WELk2joTU/NotNuQ2sFJYC2EiuEBTqLInEsBiYnd6OiNbQOsl1YoHuWiGdUfpsmAYMAAjuf3BXrDGmn5WZ708x3NyYhJoRYkyWZOZuYBdaaePRgup1vFk4f8AGBfBJ2D61qP3iQACZATBA4Tqx6ixW5a2hk7BpT6VzVfKL56L5IzDyNMlAOc6sY6eXynBnJLCu3gkq1hm2/3oqdT+xEvVYHlAKCRLmb8SEfNq4GBADu+dk9ieJmYXqo9AyL2TTz8tAaRGEIEeAXv/gVGo0GatWaKKHYyCYClbG8m83GdoD77r0XgMrOAdgrdELpRXTKUyO3Hex8FZNZsox15OhmUiTGwpMRwDAZgH4OwX8Mwto3h4cXvBMrVvQli6/3lwEoAKa/f/R4KzwfgkgAlZe2+SRM0ZrFGeqs99Wx49HH8OCvHozjrlYQpeJxGEnjv4FSCpOTk/jJXXdBaRUvoLU9K6WMdeSVVXBoWBYmChFojYe2Pohf/fJBBCpAZCIYayQVqMh2mNLodDq4+6c/g0o9T5b8+YykbFy8QM1zcfzcMRQX2FcsTLO/uLIQT7Ws3OuQeLJNREuyNgRCgEcQ/NjQ1OzXBsYWHeucWsZnYgDpL1eCQP09wEMgMD7hRnpksHQOAo53eLUSa+x//ab/dMSYbILWxYvV7cZzEN/4xi34+T33IAgUOp0uTBRj+SKSRzhxeScODzC5n/jsiTgPqFaraEw2cNPXvh5rUUtKvmBGSQvDELVaFXfceSfu2XwvBgb6MqpaPm+Q5xxK9Z5TQHEEjnOlhhlukYvWUEqG7H0uN4TQm7VWACJQ2kqp05SNrh0bGzt2b6ehqadM/xqZeCPIlylKCw53oReU4fUAcjYlAKCvfwDXfuV6PPzww6hWqmi32zHUy1h6VSmNVquFK67414TUIRAxsGIy0CeN1T1xFBeVVITSMdikdYChoSFc/aUvY/fu3ejrq6PT7sQzV1rFer8mLj//7cpPYWZ2JpGEpd+D8Nq/2efMN3wmYpniAHT0C6WHwohkfEc/j5JS3sM03InKcyFxvw8FMICgSXCNsfwggMqeEkL9VJi/g4ODE0JeCWIBYmVmnbKRcvK9+K6twIRh8qG01njssR3Y+tA2nP3fzsLAwADCsAtrBX19fahWK/jQP12Kqz7/eQwPj8T6exkCWGgKeQM5ZS5//L4qW7xqtYIdj+3AY4/uwFmvfCX6+vpgIgMRodYB+vv7cdVVn8c//OOH0NfXL+7MYMYFLPV16YG5XsOvEKqKVC+/nSheEuXS5t2pIjok1ZyXJh6ZNpnMigCs6usb+E673Xxoru6g3tuR6QBspTb4VqX4R8yFHjwGvhAl3j8Kgi+SlINRFKFareInd96Bu376cxy1/iiMLVgArTQe3fEoPvKRy/Dhyz6Ker3PwRfokCR7ycb4hEr35/lOilvClaCCH/3oR7j77p9j3fqjMDo6AhJsNBr49Kc/g798z/vEGgutladAVmT851yHFNb1PTPd6o2pDmFOevX6/Ul3wXX97FUhpnw4j6DilpaM8YXYGCyo+oS8v9NufncuA+BeRr4EWNo3ONy+TZHPRWwAOl8F0p17o8fTk1IIS40AEFApTE9PY2xsHL93/PHo7+/Dffffj+3bH8bg4GD8e9Z6rtArMwskLLIs/uiPoTkuUxFT09MYGxvD0Ucfi7HREWz55RZs+cUW1Or1WAy6x+uQ7M1ohS8tUwZDY2E7oTt1JN44Ggo8yBIFXcpzrhlB1ZdcSZvJBmQVoj7YaOz8q7k6hNzL7o+Gh8c2gvxKIlqgKXBmrpLo5U3dSg8UEKWTO4j4sKUoitDtdGEB1GrVuP1r8+GONAN3iEcoDlmyxN1zZvqKOynpE2itYYxBu9OBWEGlFqBWq8Eam+sUFbyMP+ErmQSYLxtT+B2ksi8JI9DRJiY9drNLEPPkMXIcKOcXsvBcsjFcyTSGDIAaoM6fmtx5eeK5o30BgtLn9Yq46ySt3NvQe76u5XtTv5lLTGfY3IjKpA0boH+gkqiExiHC9Z9SKCd9B+MIyXlGpxyhp2T3uTBKLMMGKmJgoD/H8SMLerw/oiBAhBITlI7QpEM8LYpIZeMCFC800qOoO09XfPJ6qj1Ih3vosw3cn4hQoAXYScgP9sQMDvbgAQzGx4cQ2lOTZ6DpBjDP3XKO3Z4OYLq6fIVdJJ4lO5vJ5qOPBd7pXCRzfxEKc6Us6lLFS2JSXT8p6QYUcTtKAYBySSB08w43xrsL6w6ZOvfjsoxJP6GlI06Vk0o9uq0UqMECIBRIP4FrG40nfronVHBPBoABa1crchXi49hYGnwrjWr7+r259dKHR72loau0VoRbczeCstwrS8MT6AEVM39o9KRo3bnEXGa++MFK3b89tUly150vkC1MNdNlzHrilJzzpQX5QETZ5D3lfJEQQD/AH4YVXrI3HGCPBqANjgI5JkA3OU/HW7jywkumfcQCO8YdpnCdVeYypTgv0CP3duppb6iMPs+emVuWXAkcTsk0l7fyp9V6+xnpRQIVHwIWVz4mhabp4/3F1nbKYReW0VRxBKyzBhoLqudM4DH2i8h3CfXG5hM7H91bTyDYc+cHK+hNMpBz+eJ4wZXDeaO306W0O8tZcj486gLpBXxVfC5guR0pmTBPRhyl+ApDc80ZlhpxPX7gVRt0nX8eCljgbvs+2p8eE7+hlZaM4mpO9iKa+eqYhkRVILARriLrF05NP/LkU+EGBns55WkgG8n2UxWih4ACCpw3v5mVh3LxGijs/ZGI3u3SOefwi3p/3qBuYUfTGa18elTZTEwC3kFlc8xBii8NJUk2yIKGIXtA6yyUvm7Cy9TZqqqI3WFFLpmZ2f1vCUfgKXEDgz1XABKADhJeEPcsaSoX5dnFTwLFk1JzeAOJa5YC7TLevPSgUOm5J+bqxiTv6ZzQ4aYU9Lc/Xam6XucRlcJFxodxpGIdeF5SzmRxpks85UtPth6e/CUd5VGfMRz7CBUknLOrreHFMzO77nPEOu0z5gOQjIoe0Y/fvtH67GA68XquXVVqsyZUD2EJwAFg3c8kLIMzggwJc+RG3UVhOjxfTvKlN42niGsWTxyRQnqSxT1HsdSVihMPuXSyTxZwDR8s8maQBBZkYK39jiIvaTSe/Hay61OXv390AimYcgYQKA7Q44okutp8APegR+FSuQRlpT7JaVgp4kRXQYAFsmcp7vZg+gh6aJAVcuiSYtccyJ6PDpYRP3qVSdbZE0fBzAlHRLHbMHdekmhEpEp2MYuOCKLIPpYsfiX5737lBP4a2TGrCdzgpf62AMYoR8Y9nXwlchmXXAqC9A6GyRXgVcIkZpGPR++YKHeRrFiIje8xfZ+01s+wB/eYN5XKWdAhrdCbI8wbMiwMviL/TC7hJUsvbXJQqC0PsEpPg/GnxnsdXIFcJgcxQ1oBYjT5fK35ncHB0XMcD7BfDEAAIGLwCwGm0/N+Slq/jqwae0yt5rlBrvWTEUikeMB7miiWdXnTp29TaDiFFekdHjCn3oBPVaN/Qpin4CU9hKtkjp6z+K1nOqeOFkmxqQgle+TJLl88URpNSUi5vkYCmNl0el4AQolIF4qjSql/HRmZOAH+rOYzN4Aqw60CbI1VquLgKUUuE9lTAk7mSKvzPr4UJneLQE6P3vkexiiyHSJ7ij8+dkmv01gEnFjwCo4TSbSJ0i/MdbaNS/QtnGRfQkXFP/ewV4rr7rhkLFZT0KbiQqH9614b9ZkYgNq9e3eDSu5K/pZ1TuHOTUCk51QLvVk5p3zPcfbsPI2cWeOf/pUKLImjtkFXOW6uZC0ljkguwcCsaS75VK2AIr3oV/7uz3WOCUkjjTPjn3g0Z0glJ4WUvBmdnr4kmmcOtJvxF7wvNcc4fNzXAhBBcMbw8IKTHF3hZ5wDpAOfN+cZn5T64/QY8o7cGt0DOmyWfOcHpgry0b6ylmCWD8A/P0pKEzRSImFk2gJEWUW0cH5TgbDkjnb10jGUbOStGProimLkJZ97/AxyjyL5gTJSEqaSArUNRYebhUJPFWTIgM/Z16FftRcZOMCEN4rILwAGyRulH1wyWR3pleAUR7foIEilLFp8RqHksc4pufx/crEYmQMk4pwYj6vLQi8OuzON8NsTe3WtLiNaecIQLmOnl+Y458CgcrGtfPTNPQHZd4GKXL4/qwABoKenp5+0gs8xHq8xMV4iRf5lVtbm2juuwlaes6W1uSsZ7+YVqSQMqcS1rhKMz6Jgnx/Hs/rb7ZyJOOlrcYxszgkf6W1M7jxigalT8Ii9ZC7cZ+VVHCycclbUImDPqiLWExU7u7/LQAFAE+LT1tqtJKsJJzDDWXKlDnjKoOyl107x+mrZKV70CRXiPXX6OzVNgm3qdZ15veIxMem5jSI+VOnUHAkZSxT8Tl7RFlgSDxOH+5iUxE58F8nHvZiVpixw/XIwyWc9Oa8JbzzcG3t17k/HpGres78NwAJQrdauhyH4a2SHvNP2zvl9LTvOwW0D3aSwwK0UB2PooeKeu2fJYGQqKeQh9KB+UZ74ypwTLxY2RwSsG9AVbApbi498usfTsEcXF3DnFsrsAnIPsyYFObhUaaHwDjY5/WabtfzR3mTh8DTFonW327qrUqsfrpQ6KT4NhLpcCTpdCmGhWqQXGOiBIeK7uB4zVCgka/HCs6drLmL1/ml/7L294RGcS8ggSy1qlx9FlGfUUlg374IVQSU4QpS5mHTu7VjsQTuN/1SQmYAlVRViLpuZ2fXVfR0T3xfkiLVq5duA+n2l1KEguiR0Sfwwky72+99l6VP20IGXnhGXRdZFoQsoc04o58KT7rSm5HC9D2vRX4wy8YKIxxaZHweDQk+cBaKMk/n5HT2/YC7q4ntCy8oVQYozVQIRiQBA1Qiu6q9X3jc7O2v2FQfgvuoD10dHV1WFNyiljxWRjt9P4ByvW2QL99JVLIs6++xYcbh/pZ6zZGRUES9/8DSLHCqYw0BzBKCk1PDpdYB1+fj5sv3SFYcqHnczZ0Os2BrOaKRpTzNtJwYElBHZJZB/nGnsvjSBgnkgDSATiarVRg6rV/UXqdXJAuky01NzOD5edTBXVw0oE8QKh/A8JSOiy6X1+qaCuVnK+VvJHMQSlk4P8wkwZeHr4mnmc7+mL6orziHV9MctCUIlR48mhmp3QHBzFMk/N5uTP92bIPT+PjNIAbBDQ0PjUJV/UVR/mHy/QzozA55qqO/k2IM4wUJLxJPD2cOZbyzNBWCOuYCigpmU7sVV93Tl68vsA//Y+SyTYT4h1St89Lo/kR5Ep+y8DACQUARNQB4V4Gei5NZuFH2rOz19/9PRA9hfR8akhAMOjoz9saK6WCsuFwsDwkCgxKswpKC/WyRc0NfJkzlUP7wKm4V++Rzuukci584tEk+F+8c57ifTdbVeK5/5Zy9qA5dzGe9PlqAWkUeskYsN7eNKyayE2KVU38MzMzt29kBCntGBktwPvyvDwwvXQEXvI9QmkoOIiYsh3bYhymf7+nuKDm9CCnxDFppE/qJ4+oRl3tmcxlE4s2/uEjGhE6ejkJLrQloAmoAGxcaTUvGsu1Ai+tOBKPJ5yCJpFqGQdVj56FTjyT/bw9G8sr9OEt0fx8frTqf5ZKfd/kqt2n+zKNsUcIVSHCOpAVoRWPqscmewDQ51O11BdxQgh23JuQQVyhCh9KjO5zrsiQ6ZX3yDEL8qoAjEQmDjCogVEdsEzE1G+HdCdbOC1SKyBGB/8koRAZscDp7zQhyJ9OR9IkLqsPZhQL+j02k2nASbZch8/1zcz2cQWwCojy1dWWPn1bDqPBE5MT66hMnJuUwUGaiywy6yelg8yVVnNbi3XUxiD6eq7vNjKfC3aRNFeZUwb2Ahuyj8KiGfaTSe/JbzhpXB0dHnKahzYLERwFqA1aRMiABrmJ5GnafJCmQgFg0avLEx8+T1B/K84AN1drB7ZnrKRq0ODk6coiuyUSw3EHIMiJEcyUMk8W6iM23FYlu4zOYvDJ4Wpmx6n01YPCuoeOZgJvuaAM05LSKfxZNZAe6A4BtGy3/M7t79c2cDuJ9dAGBgYGBxpVI/xcKeJpYnE3I4iAmIqubDKhABdlPk+1pV/n737sd/cLAW/0CdSU/HGNxhxMrA2Ng6bXCq0uqlYnEiyFWuuneyHBYipgfvlE6xlR71zjkP9vXHxSVvozravkwPDc38iAIkcESeQ0K2CXivwH6Lmt+Z2rXrJw73TvVIxFyYMadlr0J9aHZiJQ0PozXLrMUQyYiUxyIl9xWM6aAs/oEygL15BQBA34IFKwKR45VVRwNyAoClAA4BuQxknb14PPGa26w7XKCPZG0x8ajf4mSYyYhOvHAsnEIpIhFEfinCzRb2xwq8I4r0zxIZVhTItE8lEettDHv+uwdt8Q+GAczF6OpVt6qBgYEJrfVK6MoRSuRwCzmUUCtEZBCxOOUohCNC1BVVhc7R8PSmdnplDCIx5U66CpgVclqBu0TsDgs+SKp7KfY+a7s/nZ6efnIusYxnkIQRcytKysFe+N+EAezJO+ztAVTGxsb6SQ52uxgmMQKoMRIjQvRTpC9ONI0ClE63Gi2MCBtKmVlr1azoaCoAGiLSMMZMz87OTgFo7+Xe7P7Mup9tF5+F98IDWfY8BUOU/58X/NlsAE/lHvkU1U2wh/Pqeh1m+Duz4PPX/DV/zV/z1/w1f81f89f8NX/NX/PX/DV/zV/z1/w1f81f89f8NX/NX/PX79D1/wAV0JLjgTzRrQAAAABJRU5ErkJggg==")}
@@ -2807,7 +3130,7 @@ i.lg-rhtv{background-size:68%}
   <header class="events-header">
     <div>
       <h1>赛事活动</h1>
-      <p>记录各 AI 平台比赛、黑客松与影展的时间及规则，截稿后自动归档。</p>
+      <p>实时追踪各 AI 平台比赛、黑客松与影展日程，点击海报查看完整规则与官方入口。</p>
     </div>
     <span class="events-updated">核对于 <time datetime="2026-12-08">2026-12-08</time></span>
   </header>
@@ -2842,44 +3165,62 @@ i.lg-rhtv{background-size:68%}
     </div>
   </form>
 
-  <section class="events-ledger" aria-label="赛事列表">
-    <div class="events-head" aria-hidden="true">
-      <span>赛事与平台</span>
-      <span>类型</span>
-      <span>奖池</span>
-      <span class="events-head-end">截稿时间</span>
-      <span></span>
-    </div>
-    <div id="events-list">
-    <article class="event-row" id="higgsfield-runtime-2026" data-event-card
+  <div class="events-groups" id="events-list">
+    <section class="events-group" data-event-group="hackathon" aria-labelledby="group-title-hackathon">
+      <header class="events-group-head">
+        <h2 id="group-title-hackathon">黑客松</h2>
+        <span class="events-group-count" data-group-count="hackathon">2</span>
+        <span class="events-group-line" aria-hidden="true"></span>
+      </header>
+      <div class="events-gallery" data-group-grid="hackathon">
+    <article class="event-poster" id="higgsfield-runtime-2026" data-event-card
              data-platform="Higgsfield"
              data-platform-name="Higgsfield"
              data-category="hackathon"
+             data-theme-id="higgs-runtime"
+             data-dlg-bg="linear-gradient(135deg, #170814 0%, #09060b 100%)"
+             data-dlg-accent="#f466b4"
              data-title="RUN:TIME 48 小时黑客松"
-             data-checked-at="2026-12-08"
+             data-provider="Higgsfield"
+             data-cat-label="黑客松"
+             data-format="线上 · 个人赛"
+             data-fee="免费"
              data-starts-at="2026-12-07T12:00:00Z"
              data-ends-at="2026-12-09T11:59:00Z"
              data-deadline-label="2026-12-09 19:59 (北京时间)"
              data-prize="$500,000 总奖池"
              data-source-url="https://higgsfield.ai/contests/runtime-contest"
-             data-search="Higgsfield RUN:TIME 48 小时黑客松 黑客松 线上 · 个人赛 全球开放 $500,000 总奖池 $500,000 5 名 Hackathon Winners 各 $50,000 + 50 名 Hackathon Awards 各 $5,000（共 55 个获奖席位） 单人 48 小时 AI 短片极限黑客松。开赛时揭晓命题约束，要求全程在 Higgsfield 竞赛项目内完成画面、配乐与配音。 45–90 秒成片，横屏（16:9）或方屏 画面、音乐、人声与对白须全流程在 Higgsfield Contest Project / Cinema Studio 内由 AI 生成 全球个人创作者，免费参与 加指定水印后公开发布至 X（附 Made in @higgsfield），并在 Higgsfield 竞赛控制台回填提交 开赛时公布具体创作命题与必含元素（如本轮开赛简报要求画面中融入绿色元素），须严格按命题落地。 须在 Higgsfield 平台内创建专属 Contest Project 完成制作，所有视觉素材、配乐与人声均须为平台内 AI 生成。 最终成片需保留指定水印并在 X 平台公开分享，同时将作品链接回填至 Higgsfield 竞赛控制台方视为有效提交。">
-      <button type="button" class="event-trigger" aria-expanded="false" aria-controls="panel-higgsfield-runtime-2026">
-        <div class="event-main">
-          <i class="comparison-mark lg-higgsfield" aria-hidden="true"></i>
-          <div class="event-title-wrap">
-            <span class="event-title">RUN:TIME 48 小时黑客松</span>
-            <span class="event-sub">Higgsfield · 线上 · 个人赛 · 报名免费</span>
+             data-search="Higgsfield RUN:TIME 48 小时黑客松 RUN:TIME 48 小时 AI 视频黑客松 · 45–90 秒 黑客松 线上 · 个人赛 全球开放 $500,000 总奖池 $500,000 5 名 Hackathon Winners 各 $50,000 + 50 名 Hackathon Awards 各 $5,000（共 55 个获奖席位） 单人 48 小时 AI 短片极限黑客松。开赛时揭晓命题约束，要求全程在 Higgsfield 竞赛项目内完成画面、配乐与配音。 45–90 秒成片，横屏（16:9）或方屏 画面、音乐、人声与对白须全流程在 Higgsfield Contest Project / Cinema Studio 内由 AI 生成 全球个人创作者，免费参与 加指定水印后公开发布至 X（附 Made in @higgsfield），并在 Higgsfield 竞赛控制台回填提交 开赛时公布具体创作命题与必含元素（如本轮开赛简报要求画面中融入绿色元素），须严格按命题落地。 须在 Higgsfield 平台内创建专属 Contest Project 完成制作，所有视觉素材、配乐与人声均须为平台内 AI 生成。 最终成片需保留指定水印并在 X 平台公开分享，同时将作品链接回填至 Higgsfield 竞赛控制台方视为有效提交。">
+      <span class="poster-watermark" aria-hidden="true">48H</span>
+      <button type="button" class="poster-surface" data-open-event="higgsfield-runtime-2026" aria-haspopup="dialog">
+        <div class="poster-top">
+          <div class="poster-brand">
+            <i class="comparison-mark lg-higgsfield" aria-hidden="true"></i>
+            <span class="poster-brand-name">Higgsfield</span>
+            <span class="poster-cat">· 黑客松</span>
           </div>
+          <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <span class="event-cat-cell">黑客松</span>
-        <span class="event-prize-cell">$500,000</span>
-        <div class="event-time-cell">
-          <span class="event-remain" data-event-remain>征集中</span>
-          <span class="event-date">12-09 19:59</span>
+        <div class="poster-hero">
+          <span class="poster-kicker">黑 客 松</span>
+          <h2 class="poster-display">RUN:TIME</h2>
+          <p class="poster-sub">48 小时 AI 视频黑客松 · 45–90 秒</p>
         </div>
-        <span class="event-chevron" aria-hidden="true"></span>
+        <div class="poster-bottom">
+          <div class="poster-stats">
+            <div class="poster-stat">
+              <span>奖池激励</span>
+              <strong>$500,000</strong>
+            </div>
+            <div class="poster-stat">
+              <span>截稿时间</span>
+              <strong>12-09 19:59</strong>
+            </div>
+          </div>
+          <span class="poster-cta">查看规则 →</span>
+        </div>
       </button>
-      <div class="event-panel" id="panel-higgsfield-runtime-2026" hidden>
+      <template data-event-detail>
         <p class="event-panel-intro">单人 48 小时 AI 短片极限黑客松。开赛时揭晓命题约束，要求全程在 Higgsfield 竞赛项目内完成画面、配乐与配音。</p>
         <div class="event-panel-grid">
           <div>
@@ -2905,373 +3246,56 @@ i.lg-rhtv{background-size:68%}
             <p class="event-panel-meta">核对于 2026-12-08 · 官方 12-07 12:00 UTC 开赛、12-09 11:59 UTC 截稿（严格 48 小时窗口）</p>
           </div>
         </div>
-      </div>
+      </template>
     </article>
-    <article class="event-row" id="kling-image4-beyond-interface" data-event-card
-             data-platform="可灵"
-             data-platform-name="可灵 Kling AI"
-             data-category="contest"
-             data-title="Kling Image 4.0「界面之外」创作大赛"
-             data-checked-at="2026-12-08"
-             data-starts-at="2026-11-18T00:00:00+08:00"
-             data-ends-at="2026-12-14T00:00:00+08:00"
-             data-deadline-label="2026-12-13 (当日截止)"
-             data-prize="见官网实时公示"
-             data-source-url="https://hackathon.waytoagi.com/kling-image4/"
-             data-search="可灵 Kling AI WaytoAGI Kling Image 4.0「界面之外」创作大赛 创作大赛 线上 · 个人 / 团队 全球开放 见官网实时公示 见官网公示 具体奖项金额与评审细则以 WaytoAGI 赛事主页当期公示为准 WaytoAGI 联合可灵 AI 推出的 Kling Image 4.0 专题创作赛，鼓励跳脱物理与数字界面限制，探索高分辨率、长文本渲染与跨图一致性视觉表达。 图片创作为主；欢迎同步提交关联视频（需附社媒发布链接与对应图片材料） 须基于可灵 Kling Image 4.0 创作，题材、画面主体与风格完全自定 全球 AI 创作者、设计爱好者与开发者，不限专业背景 在 WaytoAGI 官方赛事页面提交图片材料；含视频作品需先发社媒再回填链接 作品围绕「界面之外」主题自由发挥，鼓励结合 Kling Image 4.0 原生高分辨率直出、长文本排版渲染及多图角色/场景一致性能力。 同时欢迎结合视频延伸创作，但须将视频公开发布至社交媒体并在投稿表单回填链接，连同图片原材一并提交。 奖金与评审细则由主办方在赛事主页实时更新，参赛前请核对当期公告。">
-      <button type="button" class="event-trigger" aria-expanded="false" aria-controls="panel-kling-image4-beyond-interface">
-        <div class="event-main">
-          <i class="event-ext-mark" style="--ext-color:#0EA5E9" aria-hidden="true">KL</i>
-          <div class="event-title-wrap">
-            <span class="event-title">Kling Image 4.0「界面之外」创作大赛</span>
-            <span class="event-sub">可灵 Kling AI × WaytoAGI · 线上 · 个人 / 团队 · 报名免费</span>
-          </div>
-        </div>
-        <span class="event-cat-cell">创作大赛</span>
-        <span class="event-prize-cell">见官网公示</span>
-        <div class="event-time-cell">
-          <span class="event-remain" data-event-remain>征集中</span>
-          <span class="event-date">12-13 截止</span>
-        </div>
-        <span class="event-chevron" aria-hidden="true"></span>
-      </button>
-      <div class="event-panel" id="panel-kling-image4-beyond-interface" hidden>
-        <p class="event-panel-intro">WaytoAGI 联合可灵 AI 推出的 Kling Image 4.0 专题创作赛，鼓励跳脱物理与数字界面限制，探索高分辨率、长文本渲染与跨图一致性视觉表达。</p>
-        <div class="event-panel-grid">
-          <div>
-            <dl class="event-specs">
-              <div><dt>奖池明细</dt><dd>具体奖项金额与评审细则以 WaytoAGI 赛事主页当期公示为准</dd></div>
-              <div><dt>作品规格</dt><dd>图片创作为主；欢迎同步提交关联视频（需附社媒发布链接与对应图片材料）</dd></div>
-              <div><dt>工具要求</dt><dd>须基于可灵 Kling Image 4.0 创作，题材、画面主体与风格完全自定</dd></div>
-              <div><dt>参赛资格</dt><dd>全球 AI 创作者、设计爱好者与开发者，不限专业背景</dd></div>
-              <div><dt>提交方式</dt><dd>在 WaytoAGI 官方赛事页面提交图片材料；含视频作品需先发社媒再回填链接</dd></div>
-            </dl>
-            <ul class="event-rules"><li>作品围绕「界面之外」主题自由发挥，鼓励结合 Kling Image 4.0 原生高分辨率直出、长文本排版渲染及多图角色/场景一致性能力。</li><li>同时欢迎结合视频延伸创作，但须将视频公开发布至社交媒体并在投稿表单回填链接，连同图片原材一并提交。</li><li>奖金与评审细则由主办方在赛事主页实时更新，参赛前请核对当期公告。</li></ul>
-          </div>
-          <div class="event-panel-side">
-            <div>
-              <p class="event-side-label">赛程时间线</p>
-              <ul class="event-timeline"><li><b>2026-11-18</b><span>开放线上征集</span></li><li><b>2026-12-13</b><span>投稿截止日（北京时间）</span></li></ul>
-            </div>
-            <div class="event-panel-actions">
-              <a class="event-primary-link" href="https://hackathon.waytoagi.com/kling-image4/" target="_blank" rel="noopener noreferrer">WaytoAGI 赛事提交页 ↗</a>
-              <button type="button" class="event-cal-btn" data-ics-id="kling-image4-beyond-interface">导出日历 .ics</button>
-            </div>
-            <div class="event-extra-sources"><a href="https://app.klingai.com/cn/" target="_blank" rel="noopener noreferrer">可灵 AI 官网 ↗</a></div>
-            <p class="event-panel-meta">核对于 2026-12-08 · 官方公布活动时间为 11-18 至 12-13，按北京时间次日零点归档</p>
-          </div>
-        </div>
-      </div>
-    </article>
-    <article class="event-row" id="tapnow-metamorph-winter-2026" data-event-card
-             data-platform="Tapnow"
-             data-platform-name="TapNow"
-             data-category="contest"
-             data-title="MetaMorph × TapNow AI 短片赛（冬季赛）"
-             data-checked-at="2026-12-08"
-             data-starts-at="2026-10-29T17:00:00Z"
-             data-ends-at="2026-12-30T15:59:00Z"
-             data-deadline-label="2026-12-30 23:59 (北京时间)"
-             data-prize="£500 现金 + 20,000 Tapies"
-             data-source-url="https://app.tapnow.ai/event/72"
-             data-search="TapNow MetaMorph MetaMorph × TapNow AI 短片赛（冬季赛） 创作大赛 线上 · 个人 / 团队 全球开放 £500 现金 + 20,000 Tapies £500 + 2 万分 冬季赛冠军 £500 + 20,000 Tapies，亚军 10,000 Tapies；入围作品晋级 MetaMorph AI Award 2027 总评 MetaMorph AI Award 2027 全年四季分站赛之一，邀请创作者在公开画布中完成原创 AI 短片并角逐年度总决赛席位。 30 秒至 10 分钟原创短片 成片至少 50% 须由 TapNow 生成，且创作画布必须设为 Public 供评审核验 全球创作者，四季分站赛免费参与 可通过 FilmFreeway 了解与登记，但所有有效参赛作品必须在截止前经 TapNow Arena 正式提交 作品必须为原创，长度控制在 30 秒至 10 分钟之间。 成片内容至少 50% 使用 TapNow 生成；用于创作的 TapNow 画布须设置为公开（Public），以便组委会核验制作过程。 仅在 FilmFreeway 登记不视为完成参赛，须在截止时间前于 TapNow Arena 活动页提交完整作品。">
-      <button type="button" class="event-trigger" aria-expanded="false" aria-controls="panel-tapnow-metamorph-winter-2026">
-        <div class="event-main">
-          <i class="comparison-mark lg-tapnow" aria-hidden="true"></i>
-          <div class="event-title-wrap">
-            <span class="event-title">MetaMorph × TapNow AI 短片赛（冬季赛）</span>
-            <span class="event-sub">TapNow × MetaMorph · 线上 · 个人 / 团队 · 报名免费</span>
-          </div>
-        </div>
-        <span class="event-cat-cell">创作大赛</span>
-        <span class="event-prize-cell">£500 + 2 万分</span>
-        <div class="event-time-cell">
-          <span class="event-remain" data-event-remain>征集中</span>
-          <span class="event-date">12-30 23:59</span>
-        </div>
-        <span class="event-chevron" aria-hidden="true"></span>
-      </button>
-      <div class="event-panel" id="panel-tapnow-metamorph-winter-2026" hidden>
-        <p class="event-panel-intro">MetaMorph AI Award 2027 全年四季分站赛之一，邀请创作者在公开画布中完成原创 AI 短片并角逐年度总决赛席位。</p>
-        <div class="event-panel-grid">
-          <div>
-            <dl class="event-specs">
-              <div><dt>奖池明细</dt><dd>冬季赛冠军 £500 + 20,000 Tapies，亚军 10,000 Tapies；入围作品晋级 MetaMorph AI Award 2027 总评</dd></div>
-              <div><dt>作品规格</dt><dd>30 秒至 10 分钟原创短片</dd></div>
-              <div><dt>工具要求</dt><dd>成片至少 50% 须由 TapNow 生成，且创作画布必须设为 Public 供评审核验</dd></div>
-              <div><dt>参赛资格</dt><dd>全球创作者，四季分站赛免费参与</dd></div>
-              <div><dt>提交方式</dt><dd>可通过 FilmFreeway 了解与登记，但所有有效参赛作品必须在截止前经 TapNow Arena 正式提交</dd></div>
-            </dl>
-            <ul class="event-rules"><li>作品必须为原创，长度控制在 30 秒至 10 分钟之间。</li><li>成片内容至少 50% 使用 TapNow 生成；用于创作的 TapNow 画布须设置为公开（Public），以便组委会核验制作过程。</li><li>仅在 FilmFreeway 登记不视为完成参赛，须在截止时间前于 TapNow Arena 活动页提交完整作品。</li></ul>
-          </div>
-          <div class="event-panel-side">
-            <div>
-              <p class="event-side-label">赛程时间线</p>
-              <ul class="event-timeline"><li><b>2026-10-29</b><span>冬季赛开启征集</span></li><li><b>2026-12-30 23:59</b><span>冬季赛投稿截止（英文页示 15:59）</span></li><li><b>2027 年</b><span>四季入围作品进入年度总评</span></li></ul>
-            </div>
-            <div class="event-panel-actions">
-              <a class="event-primary-link" href="https://app.tapnow.ai/event/72" target="_blank" rel="noopener noreferrer">TapNow 官方活动页 ↗</a>
-              <button type="button" class="event-cal-btn" data-ics-id="tapnow-metamorph-winter-2026">导出日历 .ics</button>
-            </div>
-
-            <p class="event-panel-meta">核对于 2026-12-08 · TapNow 活动页标示 12-30 15:59（UTC 换算为北京时间 12-30 23:59，以活动页实时倒计时为准）</p>
-          </div>
-        </div>
-      </div>
-    </article>
-    <article class="event-row" id="libtv-drama-theater-2026" data-event-card
-             data-platform="libtv"
-             data-platform-name="LibTV"
-             data-category="challenge"
-             data-title="「抓马剧场」AI 短剧创作挑战赛"
-             data-checked-at="2026-12-08"
-             data-starts-at="2026-11-20T00:00:00+08:00"
-             data-ends-at="2027-01-01T00:00:00+08:00"
-             data-deadline-label="2026-12-31 (当日截止)"
-             data-prize="单部最高 ¥30 万激励"
-             data-source-url="https://www.liblib.tv/"
-             data-search="LibTV 「抓马剧场」AI 短剧创作挑战赛 挑战赛 线上 · 创作者 / 工作室 海内外团队 单部最高 ¥30 万激励 最高 ¥30 万 单部爆款最高 ¥15 万现金 + ¥15 万等值积分；总计 2,000 万 LibTV 积分池及 50 万+ 册合作 IP 库 LibTV 联合短剧版权方推出的 AI 短剧首期招募与创作挑战赛，开放热门 IP 授权资源，重点发掘强剧情短剧与漫剧项目。 影视短片、剧情短剧、AI 漫剧、仿真人剧（支持提交剧本改编、概念片或成片企划） 基于 LibTV 平台创作与提交 国内短剧机构、海外本土团队、出海工作室及具备短剧制作能力的 AI 创作者 通过 LibTV 官网挑战赛专区报名并提交企划或作品，通过审核后对接 IP 与宣发扶持 重点面向剧情向 AI 短剧、AI 漫剧与仿真人剧创作者及机构团队，支持选用官方提供的热门 IP 库进行改编。 爆款激励由现金与等值平台积分共同构成，并配套商单推荐与宣发资源扶持。 具体立项审核标准、分账及版权合作条款以 LibTV 官网活动专区细则为准。">
-      <button type="button" class="event-trigger" aria-expanded="false" aria-controls="panel-libtv-drama-theater-2026">
-        <div class="event-main">
-          <i class="comparison-mark lg-libtv" aria-hidden="true"></i>
-          <div class="event-title-wrap">
-            <span class="event-title">「抓马剧场」AI 短剧创作挑战赛</span>
-            <span class="event-sub">LibTV · 线上 · 创作者 / 工作室 · 报名免费</span>
-          </div>
-        </div>
-        <span class="event-cat-cell">挑战赛</span>
-        <span class="event-prize-cell">最高 ¥30 万</span>
-        <div class="event-time-cell">
-          <span class="event-remain" data-event-remain>征集中</span>
-          <span class="event-date">12-31 截止</span>
-        </div>
-        <span class="event-chevron" aria-hidden="true"></span>
-      </button>
-      <div class="event-panel" id="panel-libtv-drama-theater-2026" hidden>
-        <p class="event-panel-intro">LibTV 联合短剧版权方推出的 AI 短剧首期招募与创作挑战赛，开放热门 IP 授权资源，重点发掘强剧情短剧与漫剧项目。</p>
-        <div class="event-panel-grid">
-          <div>
-            <dl class="event-specs">
-              <div><dt>奖池明细</dt><dd>单部爆款最高 ¥15 万现金 + ¥15 万等值积分；总计 2,000 万 LibTV 积分池及 50 万+ 册合作 IP 库</dd></div>
-              <div><dt>作品规格</dt><dd>影视短片、剧情短剧、AI 漫剧、仿真人剧（支持提交剧本改编、概念片或成片企划）</dd></div>
-              <div><dt>工具要求</dt><dd>基于 LibTV 平台创作与提交</dd></div>
-              <div><dt>参赛资格</dt><dd>国内短剧机构、海外本土团队、出海工作室及具备短剧制作能力的 AI 创作者</dd></div>
-              <div><dt>提交方式</dt><dd>通过 LibTV 官网挑战赛专区报名并提交企划或作品，通过审核后对接 IP 与宣发扶持</dd></div>
-            </dl>
-            <ul class="event-rules"><li>重点面向剧情向 AI 短剧、AI 漫剧与仿真人剧创作者及机构团队，支持选用官方提供的热门 IP 库进行改编。</li><li>爆款激励由现金与等值平台积分共同构成，并配套商单推荐与宣发资源扶持。</li><li>具体立项审核标准、分账及版权合作条款以 LibTV 官网活动专区细则为准。</li></ul>
-          </div>
-          <div class="event-panel-side">
-            <div>
-              <p class="event-side-label">赛程时间线</p>
-              <ul class="event-timeline"><li><b>2026-11-20</b><span>首期招募与挑战赛启动</span></li><li><b>2026-12-31</b><span>首期征集截止日（北京时间）</span></li></ul>
-            </div>
-            <div class="event-panel-actions">
-              <a class="event-primary-link" href="https://www.liblib.tv/" target="_blank" rel="noopener noreferrer">LibTV 官网活动专区 ↗</a>
-              <button type="button" class="event-cal-btn" data-ics-id="libtv-drama-theater-2026">导出日历 .ics</button>
-            </div>
-
-            <p class="event-panel-meta">核对于 2026-12-08 · 官方公布活动时间为 11-20 至 12-31，按北京时间次日零点归档</p>
-          </div>
-        </div>
-      </div>
-    </article>
-    <article class="event-row" id="libtv-mobile-film-2026" data-event-card
-             data-platform="libtv"
-             data-platform-name="LibTV"
-             data-category="challenge"
-             data-title="「手机出大片」移动端创作挑战赛"
-             data-checked-at="2026-12-08"
-             data-starts-at="2026-11-30T00:00:00+08:00"
-             data-ends-at="2027-01-04T00:00:00+08:00"
-             data-deadline-label="2027-01-03 (当日截止)"
-             data-prize="¥20 万现金池 + 200 万+ 积分"
-             data-source-url="https://www.liblib.tv/"
-             data-search="LibTV 「手机出大片」移动端创作挑战赛 挑战赛 线上 · 个人 / 团队 国内及线上 ¥20 万现金池 + 200 万+ 积分 ¥20 万 + 积分 结合社媒传播热度、集赞表现与专业评审瓜分现金及算力积分 配合 LibTV App 移动端无限画布上线的跨年线上创作挑战赛，聚焦手机端轻量化影像创作。 设影视短片、广告片、创意美学概念片三大方向 须通过 LibTV App 移动端画布创作并发布 全体 AI 影像创作者，免费参加 前往 LibTV 官网或 App 挑战赛专区按活动指引投稿，并按要求同步社媒传播 围绕影视短片、广告片与创意美学概念片三个方向投稿，鼓励发挥移动端随时创作工作流。 综合考量作品的创意表现、技术完成度、社媒互动与专业评委意见分配 20 万元现金池及 200 万+ 积分算力。 投稿画质、时长及话题标签规范以 LibTV 活动专区当期公告为准。">
-      <button type="button" class="event-trigger" aria-expanded="false" aria-controls="panel-libtv-mobile-film-2026">
-        <div class="event-main">
-          <i class="comparison-mark lg-libtv" aria-hidden="true"></i>
-          <div class="event-title-wrap">
-            <span class="event-title">「手机出大片」移动端创作挑战赛</span>
-            <span class="event-sub">LibTV · 线上 · 个人 / 团队 · 报名免费</span>
-          </div>
-        </div>
-        <span class="event-cat-cell">挑战赛</span>
-        <span class="event-prize-cell">¥20 万 + 积分</span>
-        <div class="event-time-cell">
-          <span class="event-remain" data-event-remain>征集中</span>
-          <span class="event-date">2027-01-03 截止</span>
-        </div>
-        <span class="event-chevron" aria-hidden="true"></span>
-      </button>
-      <div class="event-panel" id="panel-libtv-mobile-film-2026" hidden>
-        <p class="event-panel-intro">配合 LibTV App 移动端无限画布上线的跨年线上创作挑战赛，聚焦手机端轻量化影像创作。</p>
-        <div class="event-panel-grid">
-          <div>
-            <dl class="event-specs">
-              <div><dt>奖池明细</dt><dd>结合社媒传播热度、集赞表现与专业评审瓜分现金及算力积分</dd></div>
-              <div><dt>作品规格</dt><dd>设影视短片、广告片、创意美学概念片三大方向</dd></div>
-              <div><dt>工具要求</dt><dd>须通过 LibTV App 移动端画布创作并发布</dd></div>
-              <div><dt>参赛资格</dt><dd>全体 AI 影像创作者，免费参加</dd></div>
-              <div><dt>提交方式</dt><dd>前往 LibTV 官网或 App 挑战赛专区按活动指引投稿，并按要求同步社媒传播</dd></div>
-            </dl>
-            <ul class="event-rules"><li>围绕影视短片、广告片与创意美学概念片三个方向投稿，鼓励发挥移动端随时创作工作流。</li><li>综合考量作品的创意表现、技术完成度、社媒互动与专业评委意见分配 20 万元现金池及 200 万+ 积分算力。</li><li>投稿画质、时长及话题标签规范以 LibTV 活动专区当期公告为准。</li></ul>
-          </div>
-          <div class="event-panel-side">
-            <div>
-              <p class="event-side-label">赛程时间线</p>
-              <ul class="event-timeline"><li><b>2026-11-30</b><span>线上挑战赛开启</span></li><li><b>2027-01-03</b><span>投稿截止日（北京时间）</span></li></ul>
-            </div>
-            <div class="event-panel-actions">
-              <a class="event-primary-link" href="https://www.liblib.tv/" target="_blank" rel="noopener noreferrer">LibTV 官网挑战赛专区 ↗</a>
-              <button type="button" class="event-cal-btn" data-ics-id="libtv-mobile-film-2026">导出日历 .ics</button>
-            </div>
-
-            <p class="event-panel-meta">核对于 2026-12-08 · 官方公布活动时间为 2026-11-30 至 2027-01-03，按北京时间次日零点归档</p>
-          </div>
-        </div>
-      </div>
-    </article>
-    <article class="event-row" id="jimeng-short-drama-2026" data-event-card
-             data-platform="即梦"
-             data-platform-name="即梦"
-             data-category="contest"
-             data-title="即梦 AI 短剧创作计划「让灵感在光影里发生」"
-             data-checked-at="2026-12-08"
-             data-starts-at="2026-10-15T00:00:00+08:00"
-             data-ends-at="2027-01-07T00:00:00+08:00"
-             data-deadline-label="2027-01-06 (当日截止)"
-             data-prize="一等奖 ¥100 万保底 + 100 万积分"
-             data-source-url="https://jimeng.jianying.com/"
-             data-search="即梦 即梦 AI 短剧创作计划「让灵感在光影里发生」 创作大赛 线上 · 认证 PUGC 创作者 中国大陆 一等奖 ¥100 万保底 + 100 万积分 ¥100 万保底起 二等奖 10 名各 ¥10 万保底 + 10 万积分；三等奖 20 名各 ¥5 万保底 + 5 万积分；另设 5 轮双周 TOP10（各 3 万积分）及 ¥20 万 DOU+ 流量池 即梦 AI 联合抖音、红果短剧与番茄小说发起的 12 周 AI 短剧专项扶持计划，支持开放原创与官方 IP 改编双赛道。 开放赛道总时长 ≥ 20 分钟；IP 改编赛道总时长 ≥ 60 分钟；单集时长均须 &gt; 30 秒 结合即梦 AI 及短剧工作室创作，限非同人衍生二创的合规 AI 短剧 短剧创作者中心【个人身份-版权人-漫剧】认证 PUGC 创作者 短剧创作者中心直接投稿、即梦网页端活动页问卷、番茄小说或红果短剧 App 搜索活动名（四选一） 仅限非同人衍生二创的 AI 短剧作品；IP 改编赛道须选用官方 IP 库，且作品仅通过短剧创作者中心上线至抖音、红果短剧等指定平台。 终极评选共遴选 100 部入围/获奖作品，除保底金与即梦积分外，优质项目可获亿级宣发曝光与品牌商单对接。 参赛账号需先完成版权人/漫剧 PUGC 身份认证，版权授权与保底结算条款以官方活动细则为准。">
-      <button type="button" class="event-trigger" aria-expanded="false" aria-controls="panel-jimeng-short-drama-2026">
-        <div class="event-main">
-          <i class="comparison-mark lg-jimeng" aria-hidden="true"></i>
-          <div class="event-title-wrap">
-            <span class="event-title">即梦 AI 短剧创作计划「让灵感在光影里发生」</span>
-            <span class="event-sub">即梦 · 线上 · 认证 PUGC 创作者 · 报名免费</span>
-          </div>
-        </div>
-        <span class="event-cat-cell">创作大赛</span>
-        <span class="event-prize-cell">¥100 万保底起</span>
-        <div class="event-time-cell">
-          <span class="event-remain" data-event-remain>征集中</span>
-          <span class="event-date">2027-01-06 截止</span>
-        </div>
-        <span class="event-chevron" aria-hidden="true"></span>
-      </button>
-      <div class="event-panel" id="panel-jimeng-short-drama-2026" hidden>
-        <p class="event-panel-intro">即梦 AI 联合抖音、红果短剧与番茄小说发起的 12 周 AI 短剧专项扶持计划，支持开放原创与官方 IP 改编双赛道。</p>
-        <div class="event-panel-grid">
-          <div>
-            <dl class="event-specs">
-              <div><dt>奖池明细</dt><dd>二等奖 10 名各 ¥10 万保底 + 10 万积分；三等奖 20 名各 ¥5 万保底 + 5 万积分；另设 5 轮双周 TOP10（各 3 万积分）及 ¥20 万 DOU+ 流量池</dd></div>
-              <div><dt>作品规格</dt><dd>开放赛道总时长 ≥ 20 分钟；IP 改编赛道总时长 ≥ 60 分钟；单集时长均须 &gt; 30 秒</dd></div>
-              <div><dt>工具要求</dt><dd>结合即梦 AI 及短剧工作室创作，限非同人衍生二创的合规 AI 短剧</dd></div>
-              <div><dt>参赛资格</dt><dd>短剧创作者中心【个人身份-版权人-漫剧】认证 PUGC 创作者</dd></div>
-              <div><dt>提交方式</dt><dd>短剧创作者中心直接投稿、即梦网页端活动页问卷、番茄小说或红果短剧 App 搜索活动名（四选一）</dd></div>
-            </dl>
-            <ul class="event-rules"><li>仅限非同人衍生二创的 AI 短剧作品；IP 改编赛道须选用官方 IP 库，且作品仅通过短剧创作者中心上线至抖音、红果短剧等指定平台。</li><li>终极评选共遴选 100 部入围/获奖作品，除保底金与即梦积分外，优质项目可获亿级宣发曝光与品牌商单对接。</li><li>参赛账号需先完成版权人/漫剧 PUGC 身份认证，版权授权与保底结算条款以官方活动细则为准。</li></ul>
-          </div>
-          <div class="event-panel-side">
-            <div>
-              <p class="event-side-label">赛程时间线</p>
-              <ul class="event-timeline"><li><b>2026-10-15</b><span>征稿启动（为期 12 周）</span></li><li><b>2026-11-12 起</b><span>双周 TOP10 激励评选（共 5 轮，单作品限获奖 1 次）</span></li><li><b>2027-01-06</b><span>征稿截止日（北京时间 24:00）</span></li><li><b>2027-01-16</b><span>入围公示截止</span></li><li><b>2027-02-02</b><span>获奖公示截止</span></li></ul>
-            </div>
-            <div class="event-panel-actions">
-              <a class="event-primary-link" href="https://jimeng.jianying.com/" target="_blank" rel="noopener noreferrer">即梦 AI 官方入口 ↗</a>
-              <button type="button" class="event-cal-btn" data-ics-id="jimeng-short-drama-2026">导出日历 .ics</button>
-            </div>
-
-            <p class="event-panel-meta">核对于 2026-12-08 · 官方截止时间为 2027-01-06 24:00（北京时间）</p>
-          </div>
-        </div>
-      </div>
-    </article>
-    <article class="event-row" id="runway-aif-2027" data-event-card
-             data-platform="Runway"
-             data-platform-name="Runway"
-             data-category="festival"
-             data-title="Runway AI Festival 2027（AIF）"
-             data-checked-at="2026-12-08"
-             data-starts-at="2026-11-18T00:00:00-05:00"
-             data-ends-at="2027-04-05T16:00:00Z"
-             data-deadline-label="2027-04-06 00:00 (北京时间)"
-             data-prize="电影赛道最高 $50,000 + 100 万 Credits"
-             data-source-url="https://aif.runwayml.com/"
-             data-search="Runway Runway AI Festival 2027（AIF） 影展 / 电影节 线上投稿 · 多城线下展映 全球开放（含受限区除外） 电影赛道最高 $50,000 + 100 万 Credits 最高 $50,000 电影赛道：Grand Prix $50,000 + 100 万分、Gold $25,000 + 50 万分、Silver $10,000 + 50 万分、Honoree×2 各 $5,000 + 10 万分、Merit×5 各 $1,000 + 10 万分；另设广告/时尚/游戏/设计赛道 Runway 旗舰级全球 AI 影像与创意节，横跨电影、广告、时尚、游戏与设计多赛道，入选作品将登陆纽约、东京与洛杉矶线下大银幕展映。 电影赛道要求 3–10 分钟完整叙事短片（题材与线性/非线性结构不限） 须包含 AI 生成视频，不强制独家使用 Runway 工具（允许混合其他生成模型） 全球年满 18 周岁个人或团队，不含法律制裁受限地区 提交视频链接（Runway/YouTube/Vimeo）、200 词内简介与 200 词内 AI 工作流说明；提交后不可修改 全程免费报名，不强制购买订阅；不限制必须独家使用 Runway 工具，但需在申请表中清晰说明 AI 在制作流程中的使用方式。 作品一经最终提交不可再编辑修改，建议提前核对视频外链访问权限与字幕完整性。 古巴、伊朗、朝鲜、俄罗斯、叙利亚及乌克兰特定受限地区居民无法参赛，完整法律细则以官网为准。">
-      <button type="button" class="event-trigger" aria-expanded="false" aria-controls="panel-runway-aif-2027">
-        <div class="event-main">
-          <i class="event-ext-mark" style="--ext-color:#111111" aria-hidden="true">RW</i>
-          <div class="event-title-wrap">
-            <span class="event-title">Runway AI Festival 2027（AIF）</span>
-            <span class="event-sub">Runway · 线上投稿 · 多城线下展映 · 报名免费</span>
-          </div>
-        </div>
-        <span class="event-cat-cell">影展 / 电影节</span>
-        <span class="event-prize-cell">最高 $50,000</span>
-        <div class="event-time-cell">
-          <span class="event-remain" data-event-remain>征集中</span>
-          <span class="event-date">2027-04-06 00:00</span>
-        </div>
-        <span class="event-chevron" aria-hidden="true"></span>
-      </button>
-      <div class="event-panel" id="panel-runway-aif-2027" hidden>
-        <p class="event-panel-intro">Runway 旗舰级全球 AI 影像与创意节，横跨电影、广告、时尚、游戏与设计多赛道，入选作品将登陆纽约、东京与洛杉矶线下大银幕展映。</p>
-        <div class="event-panel-grid">
-          <div>
-            <dl class="event-specs">
-              <div><dt>奖池明细</dt><dd>电影赛道：Grand Prix $50,000 + 100 万分、Gold $25,000 + 50 万分、Silver $10,000 + 50 万分、Honoree×2 各 $5,000 + 10 万分、Merit×5 各 $1,000 + 10 万分；另设广告/时尚/游戏/设计赛道</dd></div>
-              <div><dt>作品规格</dt><dd>电影赛道要求 3–10 分钟完整叙事短片（题材与线性/非线性结构不限）</dd></div>
-              <div><dt>工具要求</dt><dd>须包含 AI 生成视频，不强制独家使用 Runway 工具（允许混合其他生成模型）</dd></div>
-              <div><dt>参赛资格</dt><dd>全球年满 18 周岁个人或团队，不含法律制裁受限地区</dd></div>
-              <div><dt>提交方式</dt><dd>提交视频链接（Runway/YouTube/Vimeo）、200 词内简介与 200 词内 AI 工作流说明；提交后不可修改</dd></div>
-            </dl>
-            <ul class="event-rules"><li>全程免费报名，不强制购买订阅；不限制必须独家使用 Runway 工具，但需在申请表中清晰说明 AI 在制作流程中的使用方式。</li><li>作品一经最终提交不可再编辑修改，建议提前核对视频外链访问权限与字幕完整性。</li><li>古巴、伊朗、朝鲜、俄罗斯、叙利亚及乌克兰特定受限地区居民无法参赛，完整法律细则以官网为准。</li></ul>
-          </div>
-          <div class="event-panel-side">
-            <div>
-              <p class="event-side-label">赛程时间线</p>
-              <ul class="event-timeline"><li><b>2026-11-18</b><span>开放全球投稿</span></li><li><b>2027-04-06 00:00</b><span>投稿截止（美东 04-05 12:00 PM EDT）</span></li><li><b>2027-06-10</b><span>纽约线下展映</span></li><li><b>2027-07-02</b><span>东京线下展映（洛杉矶场次待公布）</span></li></ul>
-            </div>
-            <div class="event-panel-actions">
-              <a class="event-primary-link" href="https://aif.runwayml.com/" target="_blank" rel="noopener noreferrer">Runway AI Festival 官网 ↗</a>
-              <button type="button" class="event-cal-btn" data-ics-id="runway-aif-2027">导出日历 .ics</button>
-            </div>
-
-            <p class="event-panel-meta">核对于 2026-12-08 · 官方截止时间 2027-04-05 12:00 PM ET（EDT），折合北京时间 2027-04-06 00:00</p>
-          </div>
-        </div>
-      </div>
-    </article>
-    <article class="event-row" id="libtv-mobile-hackathon-bj-2026" data-event-card
+    <article class="event-poster" id="libtv-mobile-hackathon-bj-2026" data-event-card
              data-platform="libtv"
              data-platform-name="LibTV"
              data-category="hackathon"
+             data-theme-id="libtv-hack"
+             data-dlg-bg="linear-gradient(135deg, #0b1b1e 0%, #091214 100%)"
+             data-dlg-accent="#2ac9de"
              data-title="首届手机 AI 黑客松（北京站）"
-             data-checked-at="2026-12-08"
+             data-provider="LibTV"
+             data-cat-label="黑客松"
+             data-format="线下 · 3 小时限时赛（北京）"
+             data-fee="免费（入围制，约 50 人）"
              data-starts-at="2026-12-01T11:00:00+08:00"
              data-ends-at="2026-12-07T23:59:00+08:00"
              data-deadline-label="2026-12-07 23:59 (北京时间)"
              data-prize="金奖 iPhone Duo + 5 万积分等"
              data-source-url="https://www.liblib.tv/"
-             data-search="LibTV 首届手机 AI 黑客松（北京站） 黑客松 线下 · 3 小时限时赛（北京） 北京线下 金奖 iPhone Duo + 5 万积分等 iPhone / iPad + 积分 入围即享 1 万积分与现场无限算力；金奖 iPhone Duo (256G) + 5 万分/人、银奖 iPad Pro 11&quot; + 3 万分/人、铜奖 ¥5,000 + 2 万分/人 配合 LibTV 移动端 App 推出的 3 小时线下极限黑客松，选手在北京跳海酒吧安定门店现场自由组队，用手机或平板完成创作。 现场 3 小时限时完成 AI 影像作品，每组上限 2 人 全程须使用 LibTV App 制作，选手自备兼容手机或平板设备 线上报名筛选约 50 名创作者赴北京线下参赛 12-04 报名截止，12-07 现场完赛并评选；12-08 至 12-15 开启人气奖展映公示 线下实作阶段严格限定 3 小时内使用 LibTV 移动端 App 完成作品，现场自由组队（每组至多 2 人）。 线下比赛与主评审已于 12 月 7 日结束，当前（12 月 8 日至 15 日）处于人气奖展映与公示阶段。">
-      <button type="button" class="event-trigger" aria-expanded="false" aria-controls="panel-libtv-mobile-hackathon-bj-2026">
-        <div class="event-main">
-          <i class="comparison-mark lg-libtv" aria-hidden="true"></i>
-          <div class="event-title-wrap">
-            <span class="event-title">首届手机 AI 黑客松（北京站）</span>
-            <span class="event-sub">LibTV · 线下 · 3 小时限时赛（北京） · 报名免费（入围制，约 50 人）</span>
+             data-search="LibTV 首届手机 AI 黑客松（北京站） 手机 AI 黑客松 北京现场 3 小时极限组队创作 黑客松 线下 · 3 小时限时赛（北京） 北京线下 金奖 iPhone Duo + 5 万积分等 iPhone / iPad + 积分 入围即享 1 万积分与现场无限算力；金奖 iPhone Duo (256G) + 5 万分/人、银奖 iPad Pro 11&quot; + 3 万分/人、铜奖 ¥5,000 + 2 万分/人 配合 LibTV 移动端 App 推出的 3 小时线下极限黑客松，选手在北京跳海酒吧安定门店现场自由组队，用手机或平板完成创作。 现场 3 小时限时完成 AI 影像作品，每组上限 2 人 全程须使用 LibTV App 制作，选手自备兼容手机或平板设备 线上报名筛选约 50 名创作者赴北京线下参赛 12-04 报名截止，12-07 现场完赛并评选；12-08 至 12-15 开启人气奖展映公示 线下实作阶段严格限定 3 小时内使用 LibTV 移动端 App 完成作品，现场自由组队（每组至多 2 人）。 线下比赛与主评审已于 12 月 7 日结束，当前（12 月 8 日至 15 日）处于人气奖展映与公示阶段。">
+      <span class="poster-watermark" aria-hidden="true">3H</span>
+      <button type="button" class="poster-surface" data-open-event="libtv-mobile-hackathon-bj-2026" aria-haspopup="dialog">
+        <div class="poster-top">
+          <div class="poster-brand">
+            <i class="comparison-mark lg-libtv" aria-hidden="true"></i>
+            <span class="poster-brand-name">LibTV</span>
+            <span class="poster-cat">· 黑客松</span>
           </div>
+          <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <span class="event-cat-cell">黑客松</span>
-        <span class="event-prize-cell">iPhone / iPad + 积分</span>
-        <div class="event-time-cell">
-          <span class="event-remain" data-event-remain>征集中</span>
-          <span class="event-date">12-07 23:59</span>
+        <div class="poster-hero">
+          <span class="poster-kicker">BEIJING · 3H 线下黑客松</span>
+          <h2 class="poster-display">手机 AI 黑客松</h2>
+          <p class="poster-sub">北京现场 3 小时极限组队创作</p>
         </div>
-        <span class="event-chevron" aria-hidden="true"></span>
+        <div class="poster-bottom">
+          <div class="poster-stats">
+            <div class="poster-stat">
+              <span>奖池激励</span>
+              <strong>iPhone / iPad + 积分</strong>
+            </div>
+            <div class="poster-stat">
+              <span>截稿时间</span>
+              <strong>12-07 23:59</strong>
+            </div>
+          </div>
+          <span class="poster-cta">查看规则 →</span>
+        </div>
       </button>
-      <div class="event-panel" id="panel-libtv-mobile-hackathon-bj-2026" hidden>
+      <template data-event-detail>
         <p class="event-panel-intro">配合 LibTV 移动端 App 推出的 3 小时线下极限黑客松，选手在北京跳海酒吧安定门店现场自由组队，用手机或平板完成创作。</p>
         <div class="event-panel-grid">
           <div>
@@ -3297,93 +3321,289 @@ i.lg-rhtv{background-size:68%}
             <p class="event-panel-meta">核对于 2026-12-08 · 线下黑客松已于 12-07 完赛；12-08 至 12-15 为人气奖展映公示期</p>
           </div>
         </div>
-      </div>
-    </article>
-    <article class="event-row" id="higgsfield-film-festival-2026" data-event-card
-             data-platform="Higgsfield"
-             data-platform-name="Higgsfield"
-             data-category="festival"
-             data-title="Higgsfield Global Film Festival / Talent Contest"
-             data-checked-at="2026-12-08"
-             data-starts-at=""
-             data-ends-at="2026-11-27T00:00:00Z"
-             data-deadline-label="2026-11-27 (当日截止)"
-             data-prize="$1,000,000 总奖池"
-             data-source-url="https://higgsfield.ai/"
-             data-search="Higgsfield Higgsfield Global Film Festival / Talent Contest 影展 / 电影节 线上 · 个人 / 团队 全球开放 $1,000,000 总奖池 $1,000,000 设 20 个奖项，含 $200,000 一等奖、专项分类奖与观众选择奖 Higgsfield 百万美元级平台原生 AI 短片大赛，聚焦 3–7 分钟完整叙事短片，由国际影视及概念艺术评委评审。 3–7 分钟完整 AI 生成短片 所有视频与图像须在比赛窗口期内原生生成于 Higgsfield 平台 全球创作者 已在竞赛期内通过 Higgsfield 官方渠道完成投稿，结果已于 12 月 3 日公布 要求全部画面素材在指定比赛窗口内于 Higgsfield 原生生成，用于区分过往存量素材。 评审团涵盖影视工业从业者与知名概念艺术家（如 Jama Jurabayev 等），聚焦叙事与电影感完成度。">
-      <button type="button" class="event-trigger" aria-expanded="false" aria-controls="panel-higgsfield-film-festival-2026">
-        <div class="event-main">
-          <i class="comparison-mark lg-higgsfield" aria-hidden="true"></i>
-          <div class="event-title-wrap">
-            <span class="event-title">Higgsfield Global Film Festival / Talent Contest</span>
-            <span class="event-sub">Higgsfield · 线上 · 个人 / 团队 · 报名免费</span>
+      </template>
+    </article></div>
+    </section>
+    <section class="events-group" data-event-group="contest" aria-labelledby="group-title-contest">
+      <header class="events-group-head">
+        <h2 id="group-title-contest">创作大赛</h2>
+        <span class="events-group-count" data-group-count="contest">5</span>
+        <span class="events-group-line" aria-hidden="true"></span>
+      </header>
+      <div class="events-gallery" data-group-grid="contest">
+    <article class="event-poster" id="kling-image4-beyond-interface" data-event-card
+             data-platform="可灵"
+             data-platform-name="可灵 Kling AI"
+             data-category="contest"
+             data-theme-id="kling-beyond"
+             data-dlg-bg="linear-gradient(135deg, #071923 0%, #070d12 100%)"
+             data-dlg-accent="#22d3ee"
+             data-title="Kling Image 4.0「界面之外」创作大赛"
+             data-provider="可灵 Kling AI × WaytoAGI"
+             data-cat-label="创作大赛"
+             data-format="线上 · 个人 / 团队"
+             data-fee="免费"
+             data-starts-at="2026-11-18T00:00:00+08:00"
+             data-ends-at="2026-12-14T00:00:00+08:00"
+             data-deadline-label="2026-12-13 (当日截止)"
+             data-prize="见官网实时公示"
+             data-source-url="https://hackathon.waytoagi.com/kling-image4/"
+             data-search="可灵 Kling AI WaytoAGI Kling Image 4.0「界面之外」创作大赛 界面之外 原生 8K 视觉与多图一致性创作赛 创作大赛 线上 · 个人 / 团队 全球开放 见官网实时公示 见官网公示 具体奖项金额与评审细则以 WaytoAGI 赛事主页当期公示为准 WaytoAGI 联合可灵 AI 推出的 Kling Image 4.0 专题创作赛，鼓励跳脱物理与数字界面限制，探索高分辨率、长文本渲染与跨图一致性视觉表达。 图片创作为主；欢迎同步提交关联视频（需附社媒发布链接与对应图片材料） 须基于可灵 Kling Image 4.0 创作，题材、画面主体与风格完全自定 全球 AI 创作者、设计爱好者与开发者，不限专业背景 在 WaytoAGI 官方赛事页面提交图片材料；含视频作品需先发社媒再回填链接 作品围绕「界面之外」主题自由发挥，鼓励结合 Kling Image 4.0 原生高分辨率直出、长文本排版渲染及多图角色/场景一致性能力。 同时欢迎结合视频延伸创作，但须将视频公开发布至社交媒体并在投稿表单回填链接，连同图片原材一并提交。 奖金与评审细则由主办方在赛事主页实时更新，参赛前请核对当期公告。">
+      <span class="poster-watermark" aria-hidden="true">8K</span>
+      <button type="button" class="poster-surface" data-open-event="kling-image4-beyond-interface" aria-haspopup="dialog">
+        <div class="poster-top">
+          <div class="poster-brand">
+            <i class="poster-ext-mark" style="--ext-color:#0EA5E9" aria-hidden="true">KL</i>
+            <span class="poster-brand-name">可灵 Kling AI × WaytoAGI</span>
+            <span class="poster-cat">· 创作大赛</span>
           </div>
+          <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <span class="event-cat-cell">影展 / 电影节</span>
-        <span class="event-prize-cell">$1,000,000</span>
-        <div class="event-time-cell">
-          <span class="event-remain" data-event-remain>征集中</span>
-          <span class="event-date">11-27 截止</span>
+        <div class="poster-hero">
+          <span class="poster-kicker">KLING IMAGE 4.0</span>
+          <h2 class="poster-display">界面之外</h2>
+          <p class="poster-sub">原生 8K 视觉与多图一致性创作赛</p>
         </div>
-        <span class="event-chevron" aria-hidden="true"></span>
+        <div class="poster-bottom">
+          <div class="poster-stats">
+            <div class="poster-stat">
+              <span>奖池激励</span>
+              <strong>见官网公示</strong>
+            </div>
+            <div class="poster-stat">
+              <span>截稿时间</span>
+              <strong>12-13 截止</strong>
+            </div>
+          </div>
+          <span class="poster-cta">查看规则 →</span>
+        </div>
       </button>
-      <div class="event-panel" id="panel-higgsfield-film-festival-2026" hidden>
-        <p class="event-panel-intro">Higgsfield 百万美元级平台原生 AI 短片大赛，聚焦 3–7 分钟完整叙事短片，由国际影视及概念艺术评委评审。</p>
+      <template data-event-detail>
+        <p class="event-panel-intro">WaytoAGI 联合可灵 AI 推出的 Kling Image 4.0 专题创作赛，鼓励跳脱物理与数字界面限制，探索高分辨率、长文本渲染与跨图一致性视觉表达。</p>
         <div class="event-panel-grid">
           <div>
             <dl class="event-specs">
-              <div><dt>奖池明细</dt><dd>设 20 个奖项，含 $200,000 一等奖、专项分类奖与观众选择奖</dd></div>
-              <div><dt>作品规格</dt><dd>3–7 分钟完整 AI 生成短片</dd></div>
-              <div><dt>工具要求</dt><dd>所有视频与图像须在比赛窗口期内原生生成于 Higgsfield 平台</dd></div>
-              <div><dt>参赛资格</dt><dd>全球创作者</dd></div>
-              <div><dt>提交方式</dt><dd>已在竞赛期内通过 Higgsfield 官方渠道完成投稿，结果已于 12 月 3 日公布</dd></div>
+              <div><dt>奖池明细</dt><dd>具体奖项金额与评审细则以 WaytoAGI 赛事主页当期公示为准</dd></div>
+              <div><dt>作品规格</dt><dd>图片创作为主；欢迎同步提交关联视频（需附社媒发布链接与对应图片材料）</dd></div>
+              <div><dt>工具要求</dt><dd>须基于可灵 Kling Image 4.0 创作，题材、画面主体与风格完全自定</dd></div>
+              <div><dt>参赛资格</dt><dd>全球 AI 创作者、设计爱好者与开发者，不限专业背景</dd></div>
+              <div><dt>提交方式</dt><dd>在 WaytoAGI 官方赛事页面提交图片材料；含视频作品需先发社媒再回填链接</dd></div>
             </dl>
-            <ul class="event-rules"><li>要求全部画面素材在指定比赛窗口内于 Higgsfield 原生生成，用于区分过往存量素材。</li><li>评审团涵盖影视工业从业者与知名概念艺术家（如 Jama Jurabayev 等），聚焦叙事与电影感完成度。</li></ul>
+            <ul class="event-rules"><li>作品围绕「界面之外」主题自由发挥，鼓励结合 Kling Image 4.0 原生高分辨率直出、长文本排版渲染及多图角色/场景一致性能力。</li><li>同时欢迎结合视频延伸创作，但须将视频公开发布至社交媒体并在投稿表单回填链接，连同图片原材一并提交。</li><li>奖金与评审细则由主办方在赛事主页实时更新，参赛前请核对当期公告。</li></ul>
           </div>
           <div class="event-panel-side">
             <div>
               <p class="event-side-label">赛程时间线</p>
-              <ul class="event-timeline"><li><b>2026-11-26</b><span>全球投稿截止</span></li><li><b>2026-12-03</b><span>获奖名单公布</span></li></ul>
+              <ul class="event-timeline"><li><b>2026-11-18</b><span>开放线上征集</span></li><li><b>2026-12-13</b><span>投稿截止日（北京时间）</span></li></ul>
             </div>
             <div class="event-panel-actions">
-              <a class="event-primary-link" href="https://higgsfield.ai/" target="_blank" rel="noopener noreferrer">Higgsfield 官网 ↗</a>
-              <button type="button" class="event-cal-btn" data-ics-id="higgsfield-film-festival-2026">导出日历 .ics</button>
+              <a class="event-primary-link" href="https://hackathon.waytoagi.com/kling-image4/" target="_blank" rel="noopener noreferrer">WaytoAGI 赛事提交页 ↗</a>
+              <button type="button" class="event-cal-btn" data-ics-id="kling-image4-beyond-interface">导出日历 .ics</button>
             </div>
-
-            <p class="event-panel-meta">核对于 2026-12-08 · 已于 2026-11-26 截稿，2026-12-03 公布获奖名单</p>
+            <div class="event-extra-sources"><a href="https://app.klingai.com/cn/" target="_blank" rel="noopener noreferrer">可灵 AI 官网 ↗</a></div>
+            <p class="event-panel-meta">核对于 2026-12-08 · 官方公布活动时间为 11-18 至 12-13，按北京时间次日零点归档</p>
           </div>
         </div>
-      </div>
+      </template>
     </article>
-    <article class="event-row" id="runninghub-feature-film-2026" data-event-card
+    <article class="event-poster" id="tapnow-metamorph-winter-2026" data-event-card
+             data-platform="Tapnow"
+             data-platform-name="TapNow"
+             data-category="contest"
+             data-theme-id="tapnow-arena"
+             data-dlg-bg="linear-gradient(135deg, #101b22 0%, #1a1212 100%)"
+             data-dlg-accent="#5bbad5"
+             data-title="MetaMorph × TapNow AI 短片赛（冬季赛）"
+             data-provider="TapNow × MetaMorph"
+             data-cat-label="创作大赛"
+             data-format="线上 · 个人 / 团队"
+             data-fee="免费"
+             data-starts-at="2026-10-29T17:00:00Z"
+             data-ends-at="2026-12-30T15:59:00Z"
+             data-deadline-label="2026-12-30 23:59 (北京时间)"
+             data-prize="£500 现金 + 20,000 Tapies"
+             data-source-url="https://app.tapnow.ai/event/72"
+             data-search="TapNow MetaMorph MetaMorph × TapNow AI 短片赛（冬季赛） MetaMorph 30 秒–10 分钟公开画布短片赛 创作大赛 线上 · 个人 / 团队 全球开放 £500 现金 + 20,000 Tapies £500 + 2 万分 冬季赛冠军 £500 + 20,000 Tapies，亚军 10,000 Tapies；入围作品晋级 MetaMorph AI Award 2027 总评 MetaMorph AI Award 2027 全年四季分站赛之一，邀请创作者在公开画布中完成原创 AI 短片并角逐年度总决赛席位。 30 秒至 10 分钟原创短片 成片至少 50% 须由 TapNow 生成，且创作画布必须设为 Public 供评审核验 全球创作者，四季分站赛免费参与 可通过 FilmFreeway 了解与登记，但所有有效参赛作品必须在截止前经 TapNow Arena 正式提交 作品必须为原创，长度控制在 30 秒至 10 分钟之间。 成片内容至少 50% 使用 TapNow 生成；用于创作的 TapNow 画布须设置为公开（Public），以便组委会核验制作过程。 仅在 FilmFreeway 登记不视为完成参赛，须在截止时间前于 TapNow Arena 活动页提交完整作品。">
+      <span class="poster-watermark" aria-hidden="true">ARENA</span>
+      <button type="button" class="poster-surface" data-open-event="tapnow-metamorph-winter-2026" aria-haspopup="dialog">
+        <div class="poster-top">
+          <div class="poster-brand">
+            <i class="comparison-mark lg-tapnow" aria-hidden="true"></i>
+            <span class="poster-brand-name">TapNow × MetaMorph</span>
+            <span class="poster-cat">· 创作大赛</span>
+          </div>
+          <span class="poster-timer" data-event-remain>征集中</span>
+        </div>
+        <div class="poster-hero">
+          <span class="poster-kicker">TAPNOW ARENA · WINTER</span>
+          <h2 class="poster-display">MetaMorph</h2>
+          <p class="poster-sub">30 秒–10 分钟公开画布短片赛</p>
+        </div>
+        <div class="poster-bottom">
+          <div class="poster-stats">
+            <div class="poster-stat">
+              <span>奖池激励</span>
+              <strong>£500 + 2 万分</strong>
+            </div>
+            <div class="poster-stat">
+              <span>截稿时间</span>
+              <strong>12-30 23:59</strong>
+            </div>
+          </div>
+          <span class="poster-cta">查看规则 →</span>
+        </div>
+      </button>
+      <template data-event-detail>
+        <p class="event-panel-intro">MetaMorph AI Award 2027 全年四季分站赛之一，邀请创作者在公开画布中完成原创 AI 短片并角逐年度总决赛席位。</p>
+        <div class="event-panel-grid">
+          <div>
+            <dl class="event-specs">
+              <div><dt>奖池明细</dt><dd>冬季赛冠军 £500 + 20,000 Tapies，亚军 10,000 Tapies；入围作品晋级 MetaMorph AI Award 2027 总评</dd></div>
+              <div><dt>作品规格</dt><dd>30 秒至 10 分钟原创短片</dd></div>
+              <div><dt>工具要求</dt><dd>成片至少 50% 须由 TapNow 生成，且创作画布必须设为 Public 供评审核验</dd></div>
+              <div><dt>参赛资格</dt><dd>全球创作者，四季分站赛免费参与</dd></div>
+              <div><dt>提交方式</dt><dd>可通过 FilmFreeway 了解与登记，但所有有效参赛作品必须在截止前经 TapNow Arena 正式提交</dd></div>
+            </dl>
+            <ul class="event-rules"><li>作品必须为原创，长度控制在 30 秒至 10 分钟之间。</li><li>成片内容至少 50% 使用 TapNow 生成；用于创作的 TapNow 画布须设置为公开（Public），以便组委会核验制作过程。</li><li>仅在 FilmFreeway 登记不视为完成参赛，须在截止时间前于 TapNow Arena 活动页提交完整作品。</li></ul>
+          </div>
+          <div class="event-panel-side">
+            <div>
+              <p class="event-side-label">赛程时间线</p>
+              <ul class="event-timeline"><li><b>2026-10-29</b><span>冬季赛开启征集</span></li><li><b>2026-12-30 23:59</b><span>冬季赛投稿截止（英文页示 15:59）</span></li><li><b>2027 年</b><span>四季入围作品进入年度总评</span></li></ul>
+            </div>
+            <div class="event-panel-actions">
+              <a class="event-primary-link" href="https://app.tapnow.ai/event/72" target="_blank" rel="noopener noreferrer">TapNow 官方活动页 ↗</a>
+              <button type="button" class="event-cal-btn" data-ics-id="tapnow-metamorph-winter-2026">导出日历 .ics</button>
+            </div>
+
+            <p class="event-panel-meta">核对于 2026-12-08 · TapNow 活动页标示 12-30 15:59（UTC 换算为北京时间 12-30 23:59，以活动页实时倒计时为准）</p>
+          </div>
+        </div>
+      </template>
+    </article>
+    <article class="event-poster" id="jimeng-short-drama-2026" data-event-card
+             data-platform="即梦"
+             data-platform-name="即梦"
+             data-category="contest"
+             data-theme-id="jimeng-drama"
+             data-dlg-bg="linear-gradient(135deg, #0b1b36 0%, #1e130c 100%)"
+             data-dlg-accent="#5cb8ff"
+             data-title="即梦 AI 短剧创作计划「让灵感在光影里发生」"
+             data-provider="即梦"
+             data-cat-label="创作大赛"
+             data-format="线上 · 认证 PUGC 创作者"
+             data-fee="免费"
+             data-starts-at="2026-10-15T00:00:00+08:00"
+             data-ends-at="2027-01-07T00:00:00+08:00"
+             data-deadline-label="2027-01-06 (当日截止)"
+             data-prize="一等奖 ¥100 万保底 + 100 万积分"
+             data-source-url="https://jimeng.jianying.com/"
+             data-search="即梦 即梦 AI 短剧创作计划「让灵感在光影里发生」 让灵感在光影里发生 开放原创与官方 IP 改编双赛道 创作大赛 线上 · 认证 PUGC 创作者 中国大陆 一等奖 ¥100 万保底 + 100 万积分 ¥100 万保底起 二等奖 10 名各 ¥10 万保底 + 10 万积分；三等奖 20 名各 ¥5 万保底 + 5 万积分；另设 5 轮双周 TOP10（各 3 万积分）及 ¥20 万 DOU+ 流量池 即梦 AI 联合抖音、红果短剧与番茄小说发起的 12 周 AI 短剧专项扶持计划，支持开放原创与官方 IP 改编双赛道。 开放赛道总时长 ≥ 20 分钟；IP 改编赛道总时长 ≥ 60 分钟；单集时长均须 &gt; 30 秒 结合即梦 AI 及短剧工作室创作，限非同人衍生二创的合规 AI 短剧 短剧创作者中心【个人身份-版权人-漫剧】认证 PUGC 创作者 短剧创作者中心直接投稿、即梦网页端活动页问卷、番茄小说或红果短剧 App 搜索活动名（四选一） 仅限非同人衍生二创的 AI 短剧作品；IP 改编赛道须选用官方 IP 库，且作品仅通过短剧创作者中心上线至抖音、红果短剧等指定平台。 终极评选共遴选 100 部入围/获奖作品，除保底金与即梦积分外，优质项目可获亿级宣发曝光与品牌商单对接。 参赛账号需先完成版权人/漫剧 PUGC 身份认证，版权授权与保底结算条款以官方活动细则为准。">
+      <span class="poster-watermark" aria-hidden="true">JIMENG</span>
+      <button type="button" class="poster-surface" data-open-event="jimeng-short-drama-2026" aria-haspopup="dialog">
+        <div class="poster-top">
+          <div class="poster-brand">
+            <i class="comparison-mark lg-jimeng" aria-hidden="true"></i>
+            <span class="poster-brand-name">即梦</span>
+            <span class="poster-cat">· 创作大赛</span>
+          </div>
+          <span class="poster-timer" data-event-remain>征集中</span>
+        </div>
+        <div class="poster-hero">
+          <span class="poster-kicker">即梦 AI · 12 周短剧计划</span>
+          <h2 class="poster-display">让灵感在光影里发生</h2>
+          <p class="poster-sub">开放原创与官方 IP 改编双赛道</p>
+        </div>
+        <div class="poster-bottom">
+          <div class="poster-stats">
+            <div class="poster-stat">
+              <span>奖池激励</span>
+              <strong>¥100 万保底起</strong>
+            </div>
+            <div class="poster-stat">
+              <span>截稿时间</span>
+              <strong>2027-01-06</strong>
+            </div>
+          </div>
+          <span class="poster-cta">查看规则 →</span>
+        </div>
+      </button>
+      <template data-event-detail>
+        <p class="event-panel-intro">即梦 AI 联合抖音、红果短剧与番茄小说发起的 12 周 AI 短剧专项扶持计划，支持开放原创与官方 IP 改编双赛道。</p>
+        <div class="event-panel-grid">
+          <div>
+            <dl class="event-specs">
+              <div><dt>奖池明细</dt><dd>二等奖 10 名各 ¥10 万保底 + 10 万积分；三等奖 20 名各 ¥5 万保底 + 5 万积分；另设 5 轮双周 TOP10（各 3 万积分）及 ¥20 万 DOU+ 流量池</dd></div>
+              <div><dt>作品规格</dt><dd>开放赛道总时长 ≥ 20 分钟；IP 改编赛道总时长 ≥ 60 分钟；单集时长均须 &gt; 30 秒</dd></div>
+              <div><dt>工具要求</dt><dd>结合即梦 AI 及短剧工作室创作，限非同人衍生二创的合规 AI 短剧</dd></div>
+              <div><dt>参赛资格</dt><dd>短剧创作者中心【个人身份-版权人-漫剧】认证 PUGC 创作者</dd></div>
+              <div><dt>提交方式</dt><dd>短剧创作者中心直接投稿、即梦网页端活动页问卷、番茄小说或红果短剧 App 搜索活动名（四选一）</dd></div>
+            </dl>
+            <ul class="event-rules"><li>仅限非同人衍生二创的 AI 短剧作品；IP 改编赛道须选用官方 IP 库，且作品仅通过短剧创作者中心上线至抖音、红果短剧等指定平台。</li><li>终极评选共遴选 100 部入围/获奖作品，除保底金与即梦积分外，优质项目可获亿级宣发曝光与品牌商单对接。</li><li>参赛账号需先完成版权人/漫剧 PUGC 身份认证，版权授权与保底结算条款以官方活动细则为准。</li></ul>
+          </div>
+          <div class="event-panel-side">
+            <div>
+              <p class="event-side-label">赛程时间线</p>
+              <ul class="event-timeline"><li><b>2026-10-15</b><span>征稿启动（为期 12 周）</span></li><li><b>2026-11-12 起</b><span>双周 TOP10 激励评选（共 5 轮，单作品限获奖 1 次）</span></li><li><b>2027-01-06</b><span>征稿截止日（北京时间 24:00）</span></li><li><b>2027-01-16</b><span>入围公示截止</span></li><li><b>2027-02-02</b><span>获奖公示截止</span></li></ul>
+            </div>
+            <div class="event-panel-actions">
+              <a class="event-primary-link" href="https://jimeng.jianying.com/" target="_blank" rel="noopener noreferrer">即梦 AI 官方入口 ↗</a>
+              <button type="button" class="event-cal-btn" data-ics-id="jimeng-short-drama-2026">导出日历 .ics</button>
+            </div>
+
+            <p class="event-panel-meta">核对于 2026-12-08 · 官方截止时间为 2027-01-06 24:00（北京时间）</p>
+          </div>
+        </div>
+      </template>
+    </article>
+    <article class="event-poster" id="runninghub-feature-film-2026" data-event-card
              data-platform="RunningHub RHTV"
              data-platform-name="RunningHub RHTV"
              data-category="contest"
+             data-theme-id="rhtv-scifi"
+             data-dlg-bg="linear-gradient(135deg, #151d0e 0%, #0c100a 100%)"
+             data-dlg-accent="#b8dc62"
              data-title="RunningHub 全球 AIGC 长片创作大赛"
-             data-checked-at="2026-12-08"
+             data-provider="RunningHub RHTV × 华语科幻星云奖 · 金瞳奖"
+             data-cat-label="创作大赛"
+             data-format="线上 · 个人 / 团队"
+             data-fee="免费"
              data-starts-at="2026-09-08T00:00:00+08:00"
              data-ends-at="2026-11-04T00:00:00+08:00"
              data-deadline-label="2026-11-03 (当日截止)"
              data-prize="¥550 万元总奖池"
              data-source-url="https://www.runninghub.cn/"
-             data-search="RunningHub RHTV 华语科幻星云奖 · 金瞳奖 RunningHub 全球 AIGC 长片创作大赛 创作大赛 线上 · 个人 / 团队 全球开放 ¥550 万元总奖池 ¥550 万 联合第十七届华语科幻星云奖、金瞳奖发起，刘慈欣担任顾问 聚焦影视级 AIGC 长片与科幻叙事的大型赛事，鼓励依托 RunningHub 公开模型与 ComfyUI/RHTV 工作流完成长篇制作。 分预告片/先导片阶段与最终正片阶段提交 要求基于 RunningHub 平台公开部署的模型或工作流完成创作 海内外 AIGC 创作者与制作团队 报名、先导片与正片阶段均已收官，颁奖典礼已于 11 月中旬举办 强调高性价比云端算力与可复用的 ComfyUI 节点/RHTV 工作流落地能力。 已于 2026 年 11 月圆满收官，保留作历届大型 AI 长片赛事时间线与规则参考。">
-      <button type="button" class="event-trigger" aria-expanded="false" aria-controls="panel-runninghub-feature-film-2026">
-        <div class="event-main">
-          <i class="comparison-mark lg-rhtv" aria-hidden="true"></i>
-          <div class="event-title-wrap">
-            <span class="event-title">RunningHub 全球 AIGC 长片创作大赛</span>
-            <span class="event-sub">RunningHub RHTV × 华语科幻星云奖 · 金瞳奖 · 线上 · 个人 / 团队 · 报名免费</span>
+             data-search="RunningHub RHTV 华语科幻星云奖 · 金瞳奖 RunningHub 全球 AIGC 长片创作大赛 全球 AIGC 长片大赛 影视级长片与 ComfyUI / RHTV 工作流 创作大赛 线上 · 个人 / 团队 全球开放 ¥550 万元总奖池 ¥550 万 联合第十七届华语科幻星云奖、金瞳奖发起，刘慈欣担任顾问 聚焦影视级 AIGC 长片与科幻叙事的大型赛事，鼓励依托 RunningHub 公开模型与 ComfyUI/RHTV 工作流完成长篇制作。 分预告片/先导片阶段与最终正片阶段提交 要求基于 RunningHub 平台公开部署的模型或工作流完成创作 海内外 AIGC 创作者与制作团队 报名、先导片与正片阶段均已收官，颁奖典礼已于 11 月中旬举办 强调高性价比云端算力与可复用的 ComfyUI 节点/RHTV 工作流落地能力。 已于 2026 年 11 月圆满收官，保留作历届大型 AI 长片赛事时间线与规则参考。">
+      <span class="poster-watermark" aria-hidden="true">550W</span>
+      <button type="button" class="poster-surface" data-open-event="runninghub-feature-film-2026" aria-haspopup="dialog">
+        <div class="poster-top">
+          <div class="poster-brand">
+            <i class="comparison-mark lg-rhtv" aria-hidden="true"></i>
+            <span class="poster-brand-name">RunningHub RHTV × 华语科幻星云奖 · 金瞳奖</span>
+            <span class="poster-cat">· 创作大赛</span>
           </div>
+          <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <span class="event-cat-cell">创作大赛</span>
-        <span class="event-prize-cell">¥550 万</span>
-        <div class="event-time-cell">
-          <span class="event-remain" data-event-remain>征集中</span>
-          <span class="event-date">11-03 截止</span>
+        <div class="poster-hero">
+          <span class="poster-kicker">RUNNINGHUB × 星云奖</span>
+          <h2 class="poster-display">全球 AIGC 长片大赛</h2>
+          <p class="poster-sub">影视级长片与 ComfyUI / RHTV 工作流</p>
         </div>
-        <span class="event-chevron" aria-hidden="true"></span>
+        <div class="poster-bottom">
+          <div class="poster-stats">
+            <div class="poster-stat">
+              <span>奖池激励</span>
+              <strong>¥550 万</strong>
+            </div>
+            <div class="poster-stat">
+              <span>截稿时间</span>
+              <strong>11-03 截止</strong>
+            </div>
+          </div>
+          <span class="poster-cta">查看规则 →</span>
+        </div>
       </button>
-      <div class="event-panel" id="panel-runninghub-feature-film-2026" hidden>
+      <template data-event-detail>
         <p class="event-panel-intro">聚焦影视级 AIGC 长片与科幻叙事的大型赛事，鼓励依托 RunningHub 公开模型与 ComfyUI/RHTV 工作流完成长篇制作。</p>
         <div class="event-panel-grid">
           <div>
@@ -3409,37 +3629,56 @@ i.lg-rhtv{background-size:68%}
             <p class="event-panel-meta">核对于 2026-12-08 · 正片已于 2026-11-03 截稿，11-14 至 11-15 举行颁奖典礼</p>
           </div>
         </div>
-      </div>
+      </template>
     </article>
-    <article class="event-row" id="seko-unseen-2026" data-event-card
+    <article class="event-poster" id="seko-unseen-2026" data-event-card
              data-platform="Seko"
              data-platform-name="Seko"
              data-category="contest"
+             data-theme-id="seko-unseen"
+             data-dlg-bg="linear-gradient(135deg, #14170f 0%, #090a09 100%)"
+             data-dlg-accent="#f8ffc0"
              data-title="「创所未见」2026 年度 AI 短片计划"
-             data-checked-at="2026-12-08"
+             data-provider="Seko × 上海广播电视台 · 静安区政府"
+             data-cat-label="创作大赛"
+             data-format="线上 · 个人 / 团队"
+             data-fee="免费"
              data-starts-at="2026-03-15T00:00:00+08:00"
              data-ends-at="2026-11-01T00:00:00+08:00"
              data-deadline-label="2026-10-31 (当日截止)"
              data-prize="金/银/优秀奖奖金 + SMG 合作与大屏展映"
              data-source-url="https://seko.sensetime.com/explore"
-             data-search="Seko 上海广播电视台 · 静安区政府 「创所未见」2026 年度 AI 短片计划 创作大赛 线上 · 个人 / 团队 海内外创作者 金/银/优秀奖奖金 + SMG 合作与大屏展映 奖金 + 展映合作 设金奖 1 名、银奖 2 名及优秀奖若干，配套 SMG 东方娱乐优先合作权、文创基金对接与城区地标户外大屏展映 商汤科技独家冠名、Seko 担任独家视频生成平台的年度 AI 短片计划，设全球视野、技术创新、国际传播与静安创想四大方向。 微短片与常规短片（30 秒至 8 分钟为主），每人/队最多提交 3 件 须使用商汤 Seko 作为核心视频生成平台，片头标注 AIGC 创作、片尾注明 Seko 及应用环节 个人及创作团队均可免费投递 通过官方邮箱投递报名信息、作品网盘链接、原创承诺及创作说明（已截稿） 四大赛道涵盖开放叙事、多模态/实时互动前沿技术探索、中外文化国际传播及「静安创想」城市命题（特约命题要求 AIGC 参与度 ≥ 70%）。 片头须标注「本作品由 AIGC 技术创作」，片尾明确署名 Seko 平台与具体 AI 参与环节。">
-      <button type="button" class="event-trigger" aria-expanded="false" aria-controls="panel-seko-unseen-2026">
-        <div class="event-main">
-          <i class="comparison-mark lg-seko" aria-hidden="true"></i>
-          <div class="event-title-wrap">
-            <span class="event-title">「创所未见」2026 年度 AI 短片计划</span>
-            <span class="event-sub">Seko × 上海广播电视台 · 静安区政府 · 线上 · 个人 / 团队 · 报名免费</span>
+             data-search="Seko 上海广播电视台 · 静安区政府 「创所未见」2026 年度 AI 短片计划 创所未见 四大赛道 · 城市地标大屏展映 创作大赛 线上 · 个人 / 团队 海内外创作者 金/银/优秀奖奖金 + SMG 合作与大屏展映 奖金 + 展映合作 设金奖 1 名、银奖 2 名及优秀奖若干，配套 SMG 东方娱乐优先合作权、文创基金对接与城区地标户外大屏展映 商汤科技独家冠名、Seko 担任独家视频生成平台的年度 AI 短片计划，设全球视野、技术创新、国际传播与静安创想四大方向。 微短片与常规短片（30 秒至 8 分钟为主），每人/队最多提交 3 件 须使用商汤 Seko 作为核心视频生成平台，片头标注 AIGC 创作、片尾注明 Seko 及应用环节 个人及创作团队均可免费投递 通过官方邮箱投递报名信息、作品网盘链接、原创承诺及创作说明（已截稿） 四大赛道涵盖开放叙事、多模态/实时互动前沿技术探索、中外文化国际传播及「静安创想」城市命题（特约命题要求 AIGC 参与度 ≥ 70%）。 片头须标注「本作品由 AIGC 技术创作」，片尾明确署名 Seko 平台与具体 AI 参与环节。">
+      <span class="poster-watermark" aria-hidden="true">2026</span>
+      <button type="button" class="poster-surface" data-open-event="seko-unseen-2026" aria-haspopup="dialog">
+        <div class="poster-top">
+          <div class="poster-brand">
+            <i class="comparison-mark lg-seko" aria-hidden="true"></i>
+            <span class="poster-brand-name">Seko × 上海广播电视台 · 静安区政府</span>
+            <span class="poster-cat">· 创作大赛</span>
           </div>
+          <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <span class="event-cat-cell">创作大赛</span>
-        <span class="event-prize-cell">奖金 + 展映合作</span>
-        <div class="event-time-cell">
-          <span class="event-remain" data-event-remain>征集中</span>
-          <span class="event-date">10-31 截止</span>
+        <div class="poster-hero">
+          <span class="poster-kicker">SEKO × SMG · 年度短片</span>
+          <h2 class="poster-display">创所未见</h2>
+          <p class="poster-sub">四大赛道 · 城市地标大屏展映</p>
         </div>
-        <span class="event-chevron" aria-hidden="true"></span>
+        <div class="poster-bottom">
+          <div class="poster-stats">
+            <div class="poster-stat">
+              <span>奖池激励</span>
+              <strong>奖金 + 展映合作</strong>
+            </div>
+            <div class="poster-stat">
+              <span>截稿时间</span>
+              <strong>10-31 截止</strong>
+            </div>
+          </div>
+          <span class="poster-cta">查看规则 →</span>
+        </div>
       </button>
-      <div class="event-panel" id="panel-seko-unseen-2026" hidden>
+      <template data-event-detail>
         <p class="event-panel-intro">商汤科技独家冠名、Seko 担任独家视频生成平台的年度 AI 短片计划，设全球视野、技术创新、国际传播与静安创想四大方向。</p>
         <div class="event-panel-grid">
           <div>
@@ -3465,37 +3704,372 @@ i.lg-rhtv{background-size:68%}
             <p class="event-panel-meta">核对于 2026-12-08 · 已于 2026-10-31 截稿</p>
           </div>
         </div>
-      </div>
+      </template>
+    </article></div>
+    </section>
+    <section class="events-group" data-event-group="challenge" aria-labelledby="group-title-challenge">
+      <header class="events-group-head">
+        <h2 id="group-title-challenge">挑战赛</h2>
+        <span class="events-group-count" data-group-count="challenge">2</span>
+        <span class="events-group-line" aria-hidden="true"></span>
+      </header>
+      <div class="events-gallery" data-group-grid="challenge">
+    <article class="event-poster" id="libtv-drama-theater-2026" data-event-card
+             data-platform="libtv"
+             data-platform-name="LibTV"
+             data-category="challenge"
+             data-theme-id="libtv-drama"
+             data-dlg-bg="linear-gradient(135deg, #1b1022 0%, #0e171b 100%)"
+             data-dlg-accent="#f0bbdd"
+             data-title="「抓马剧场」AI 短剧创作挑战赛"
+             data-provider="LibTV"
+             data-cat-label="挑战赛"
+             data-format="线上 · 创作者 / 工作室"
+             data-fee="免费"
+             data-starts-at="2026-11-20T00:00:00+08:00"
+             data-ends-at="2027-01-01T00:00:00+08:00"
+             data-deadline-label="2026-12-31 (当日截止)"
+             data-prize="单部最高 ¥30 万激励"
+             data-source-url="https://www.liblib.tv/"
+             data-search="LibTV 「抓马剧场」AI 短剧创作挑战赛 抓马剧场 50 万+ 热门 IP 授权 · 剧情短剧招募 挑战赛 线上 · 创作者 / 工作室 海内外团队 单部最高 ¥30 万激励 最高 ¥30 万 单部爆款最高 ¥15 万现金 + ¥15 万等值积分；总计 2,000 万 LibTV 积分池及 50 万+ 册合作 IP 库 LibTV 联合短剧版权方推出的 AI 短剧首期招募与创作挑战赛，开放热门 IP 授权资源，重点发掘强剧情短剧与漫剧项目。 影视短片、剧情短剧、AI 漫剧、仿真人剧（支持提交剧本改编、概念片或成片企划） 基于 LibTV 平台创作与提交 国内短剧机构、海外本土团队、出海工作室及具备短剧制作能力的 AI 创作者 通过 LibTV 官网挑战赛专区报名并提交企划或作品，通过审核后对接 IP 与宣发扶持 重点面向剧情向 AI 短剧、AI 漫剧与仿真人剧创作者及机构团队，支持选用官方提供的热门 IP 库进行改编。 爆款激励由现金与等值平台积分共同构成，并配套商单推荐与宣发资源扶持。 具体立项审核标准、分账及版权合作条款以 LibTV 官网活动专区细则为准。">
+      <span class="poster-watermark" aria-hidden="true">DRAMA</span>
+      <button type="button" class="poster-surface" data-open-event="libtv-drama-theater-2026" aria-haspopup="dialog">
+        <div class="poster-top">
+          <div class="poster-brand">
+            <i class="comparison-mark lg-libtv" aria-hidden="true"></i>
+            <span class="poster-brand-name">LibTV</span>
+            <span class="poster-cat">· 挑战赛</span>
+          </div>
+          <span class="poster-timer" data-event-remain>征集中</span>
+        </div>
+        <div class="poster-hero">
+          <span class="poster-kicker">LIBTV · AI 短剧计划</span>
+          <h2 class="poster-display">抓马剧场</h2>
+          <p class="poster-sub">50 万+ 热门 IP 授权 · 剧情短剧招募</p>
+        </div>
+        <div class="poster-bottom">
+          <div class="poster-stats">
+            <div class="poster-stat">
+              <span>奖池激励</span>
+              <strong>最高 ¥30 万</strong>
+            </div>
+            <div class="poster-stat">
+              <span>截稿时间</span>
+              <strong>12-31 截止</strong>
+            </div>
+          </div>
+          <span class="poster-cta">查看规则 →</span>
+        </div>
+      </button>
+      <template data-event-detail>
+        <p class="event-panel-intro">LibTV 联合短剧版权方推出的 AI 短剧首期招募与创作挑战赛，开放热门 IP 授权资源，重点发掘强剧情短剧与漫剧项目。</p>
+        <div class="event-panel-grid">
+          <div>
+            <dl class="event-specs">
+              <div><dt>奖池明细</dt><dd>单部爆款最高 ¥15 万现金 + ¥15 万等值积分；总计 2,000 万 LibTV 积分池及 50 万+ 册合作 IP 库</dd></div>
+              <div><dt>作品规格</dt><dd>影视短片、剧情短剧、AI 漫剧、仿真人剧（支持提交剧本改编、概念片或成片企划）</dd></div>
+              <div><dt>工具要求</dt><dd>基于 LibTV 平台创作与提交</dd></div>
+              <div><dt>参赛资格</dt><dd>国内短剧机构、海外本土团队、出海工作室及具备短剧制作能力的 AI 创作者</dd></div>
+              <div><dt>提交方式</dt><dd>通过 LibTV 官网挑战赛专区报名并提交企划或作品，通过审核后对接 IP 与宣发扶持</dd></div>
+            </dl>
+            <ul class="event-rules"><li>重点面向剧情向 AI 短剧、AI 漫剧与仿真人剧创作者及机构团队，支持选用官方提供的热门 IP 库进行改编。</li><li>爆款激励由现金与等值平台积分共同构成，并配套商单推荐与宣发资源扶持。</li><li>具体立项审核标准、分账及版权合作条款以 LibTV 官网活动专区细则为准。</li></ul>
+          </div>
+          <div class="event-panel-side">
+            <div>
+              <p class="event-side-label">赛程时间线</p>
+              <ul class="event-timeline"><li><b>2026-11-20</b><span>首期招募与挑战赛启动</span></li><li><b>2026-12-31</b><span>首期征集截止日（北京时间）</span></li></ul>
+            </div>
+            <div class="event-panel-actions">
+              <a class="event-primary-link" href="https://www.liblib.tv/" target="_blank" rel="noopener noreferrer">LibTV 官网活动专区 ↗</a>
+              <button type="button" class="event-cal-btn" data-ics-id="libtv-drama-theater-2026">导出日历 .ics</button>
+            </div>
+
+            <p class="event-panel-meta">核对于 2026-12-08 · 官方公布活动时间为 11-20 至 12-31，按北京时间次日零点归档</p>
+          </div>
+        </div>
+      </template>
     </article>
-    <article class="event-row" id="pixverse-pixlight-2026" data-event-card
+    <article class="event-poster" id="libtv-mobile-film-2026" data-event-card
+             data-platform="libtv"
+             data-platform-name="LibTV"
+             data-category="challenge"
+             data-theme-id="libtv-mobile"
+             data-dlg-bg="linear-gradient(135deg, #0c1f24 0%, #091013 100%)"
+             data-dlg-accent="#5fccdb"
+             data-title="「手机出大片」移动端创作挑战赛"
+             data-provider="LibTV"
+             data-cat-label="挑战赛"
+             data-format="线上 · 个人 / 团队"
+             data-fee="免费"
+             data-starts-at="2026-11-30T00:00:00+08:00"
+             data-ends-at="2027-01-04T00:00:00+08:00"
+             data-deadline-label="2027-01-03 (当日截止)"
+             data-prize="¥20 万现金池 + 200 万+ 积分"
+             data-source-url="https://www.liblib.tv/"
+             data-search="LibTV 「手机出大片」移动端创作挑战赛 手机出大片 移动端无限画布 · 影视/广告/概念片 挑战赛 线上 · 个人 / 团队 国内及线上 ¥20 万现金池 + 200 万+ 积分 ¥20 万 + 积分 结合社媒传播热度、集赞表现与专业评审瓜分现金及算力积分 配合 LibTV App 移动端无限画布上线的跨年线上创作挑战赛，聚焦手机端轻量化影像创作。 设影视短片、广告片、创意美学概念片三大方向 须通过 LibTV App 移动端画布创作并发布 全体 AI 影像创作者，免费参加 前往 LibTV 官网或 App 挑战赛专区按活动指引投稿，并按要求同步社媒传播 围绕影视短片、广告片与创意美学概念片三个方向投稿，鼓励发挥移动端随时创作工作流。 综合考量作品的创意表现、技术完成度、社媒互动与专业评委意见分配 20 万元现金池及 200 万+ 积分算力。 投稿画质、时长及话题标签规范以 LibTV 活动专区当期公告为准。">
+      <span class="poster-watermark" aria-hidden="true">MOBILE</span>
+      <button type="button" class="poster-surface" data-open-event="libtv-mobile-film-2026" aria-haspopup="dialog">
+        <div class="poster-top">
+          <div class="poster-brand">
+            <i class="comparison-mark lg-libtv" aria-hidden="true"></i>
+            <span class="poster-brand-name">LibTV</span>
+            <span class="poster-cat">· 挑战赛</span>
+          </div>
+          <span class="poster-timer" data-event-remain>征集中</span>
+        </div>
+        <div class="poster-hero">
+          <span class="poster-kicker">LIBTV APP · 线上挑战</span>
+          <h2 class="poster-display">手机出大片</h2>
+          <p class="poster-sub">移动端无限画布 · 影视/广告/概念片</p>
+        </div>
+        <div class="poster-bottom">
+          <div class="poster-stats">
+            <div class="poster-stat">
+              <span>奖池激励</span>
+              <strong>¥20 万 + 积分</strong>
+            </div>
+            <div class="poster-stat">
+              <span>截稿时间</span>
+              <strong>2027-01-03</strong>
+            </div>
+          </div>
+          <span class="poster-cta">查看规则 →</span>
+        </div>
+      </button>
+      <template data-event-detail>
+        <p class="event-panel-intro">配合 LibTV App 移动端无限画布上线的跨年线上创作挑战赛，聚焦手机端轻量化影像创作。</p>
+        <div class="event-panel-grid">
+          <div>
+            <dl class="event-specs">
+              <div><dt>奖池明细</dt><dd>结合社媒传播热度、集赞表现与专业评审瓜分现金及算力积分</dd></div>
+              <div><dt>作品规格</dt><dd>设影视短片、广告片、创意美学概念片三大方向</dd></div>
+              <div><dt>工具要求</dt><dd>须通过 LibTV App 移动端画布创作并发布</dd></div>
+              <div><dt>参赛资格</dt><dd>全体 AI 影像创作者，免费参加</dd></div>
+              <div><dt>提交方式</dt><dd>前往 LibTV 官网或 App 挑战赛专区按活动指引投稿，并按要求同步社媒传播</dd></div>
+            </dl>
+            <ul class="event-rules"><li>围绕影视短片、广告片与创意美学概念片三个方向投稿，鼓励发挥移动端随时创作工作流。</li><li>综合考量作品的创意表现、技术完成度、社媒互动与专业评委意见分配 20 万元现金池及 200 万+ 积分算力。</li><li>投稿画质、时长及话题标签规范以 LibTV 活动专区当期公告为准。</li></ul>
+          </div>
+          <div class="event-panel-side">
+            <div>
+              <p class="event-side-label">赛程时间线</p>
+              <ul class="event-timeline"><li><b>2026-11-30</b><span>线上挑战赛开启</span></li><li><b>2027-01-03</b><span>投稿截止日（北京时间）</span></li></ul>
+            </div>
+            <div class="event-panel-actions">
+              <a class="event-primary-link" href="https://www.liblib.tv/" target="_blank" rel="noopener noreferrer">LibTV 官网挑战赛专区 ↗</a>
+              <button type="button" class="event-cal-btn" data-ics-id="libtv-mobile-film-2026">导出日历 .ics</button>
+            </div>
+
+            <p class="event-panel-meta">核对于 2026-12-08 · 官方公布活动时间为 2026-11-30 至 2027-01-03，按北京时间次日零点归档</p>
+          </div>
+        </div>
+      </template>
+    </article></div>
+    </section>
+    <section class="events-group" data-event-group="festival" aria-labelledby="group-title-festival">
+      <header class="events-group-head">
+        <h2 id="group-title-festival">影展 / 电影节</h2>
+        <span class="events-group-count" data-group-count="festival">3</span>
+        <span class="events-group-line" aria-hidden="true"></span>
+      </header>
+      <div class="events-gallery" data-group-grid="festival">
+    <article class="event-poster" id="runway-aif-2027" data-event-card
+             data-platform="Runway"
+             data-platform-name="Runway"
+             data-category="festival"
+             data-theme-id="runway-aif"
+             data-dlg-bg="linear-gradient(90deg, #be1d1d 0% 20%, #df8c4a 20% 40%, #b4a10c 40% 60%, #50bbee 60% 80%, #8647a0 80% 100%) top / 100% 3px no-repeat, #0d0d10"
+             data-dlg-accent="#df8c4a"
+             data-title="Runway AI Festival 2027（AIF）"
+             data-provider="Runway"
+             data-cat-label="影展"
+             data-format="线上投稿 · 多城线下展映"
+             data-fee="免费"
+             data-starts-at="2026-11-18T00:00:00-05:00"
+             data-ends-at="2027-04-05T16:00:00Z"
+             data-deadline-label="2027-04-06 00:00 (北京时间)"
+             data-prize="电影赛道最高 $50,000 + 100 万 Credits"
+             data-source-url="https://aif.runwayml.com/"
+             data-search="Runway Runway AI Festival 2027（AIF） AI Festival 纽约 / 东京全球展映 · 3–10 分钟叙事短片 影展 线上投稿 · 多城线下展映 全球开放（含受限区除外） 电影赛道最高 $50,000 + 100 万 Credits 最高 $50,000 电影赛道：Grand Prix $50,000 + 100 万分、Gold $25,000 + 50 万分、Silver $10,000 + 50 万分、Honoree×2 各 $5,000 + 10 万分、Merit×5 各 $1,000 + 10 万分；另设广告/时尚/游戏/设计赛道 Runway 旗舰级全球 AI 影像与创意节，横跨电影、广告、时尚、游戏与设计多赛道，入选作品将登陆纽约、东京与洛杉矶线下大银幕展映。 电影赛道要求 3–10 分钟完整叙事短片（题材与线性/非线性结构不限） 须包含 AI 生成视频，不强制独家使用 Runway 工具（允许混合其他生成模型） 全球年满 18 周岁个人或团队，不含法律制裁受限地区 提交视频链接（Runway/YouTube/Vimeo）、200 词内简介与 200 词内 AI 工作流说明；提交后不可修改 全程免费报名，不强制购买订阅；不限制必须独家使用 Runway 工具，但需在申请表中清晰说明 AI 在制作流程中的使用方式。 作品一经最终提交不可再编辑修改，建议提前核对视频外链访问权限与字幕完整性。 古巴、伊朗、朝鲜、俄罗斯、叙利亚及乌克兰特定受限地区居民无法参赛，完整法律细则以官网为准。">
+      <span class="poster-watermark" aria-hidden="true">2027</span>
+      <button type="button" class="poster-surface" data-open-event="runway-aif-2027" aria-haspopup="dialog">
+        <div class="poster-top">
+          <div class="poster-brand">
+            <i class="poster-ext-mark" style="--ext-color:#111111" aria-hidden="true">RW</i>
+            <span class="poster-brand-name">Runway</span>
+            <span class="poster-cat">· 影展</span>
+          </div>
+          <span class="poster-timer" data-event-remain>征集中</span>
+        </div>
+        <div class="poster-hero">
+          <span class="poster-kicker">RUNWAY · AIF 2027</span>
+          <h2 class="poster-display">AI Festival</h2>
+          <p class="poster-sub">纽约 / 东京全球展映 · 3–10 分钟叙事短片</p>
+        </div>
+        <div class="poster-bottom">
+          <div class="poster-stats">
+            <div class="poster-stat">
+              <span>奖池激励</span>
+              <strong>最高 $50,000</strong>
+            </div>
+            <div class="poster-stat">
+              <span>截稿时间</span>
+              <strong>2027-04-06 00:00</strong>
+            </div>
+          </div>
+          <span class="poster-cta">查看规则 →</span>
+        </div>
+      </button>
+      <template data-event-detail>
+        <p class="event-panel-intro">Runway 旗舰级全球 AI 影像与创意节，横跨电影、广告、时尚、游戏与设计多赛道，入选作品将登陆纽约、东京与洛杉矶线下大银幕展映。</p>
+        <div class="event-panel-grid">
+          <div>
+            <dl class="event-specs">
+              <div><dt>奖池明细</dt><dd>电影赛道：Grand Prix $50,000 + 100 万分、Gold $25,000 + 50 万分、Silver $10,000 + 50 万分、Honoree×2 各 $5,000 + 10 万分、Merit×5 各 $1,000 + 10 万分；另设广告/时尚/游戏/设计赛道</dd></div>
+              <div><dt>作品规格</dt><dd>电影赛道要求 3–10 分钟完整叙事短片（题材与线性/非线性结构不限）</dd></div>
+              <div><dt>工具要求</dt><dd>须包含 AI 生成视频，不强制独家使用 Runway 工具（允许混合其他生成模型）</dd></div>
+              <div><dt>参赛资格</dt><dd>全球年满 18 周岁个人或团队，不含法律制裁受限地区</dd></div>
+              <div><dt>提交方式</dt><dd>提交视频链接（Runway/YouTube/Vimeo）、200 词内简介与 200 词内 AI 工作流说明；提交后不可修改</dd></div>
+            </dl>
+            <ul class="event-rules"><li>全程免费报名，不强制购买订阅；不限制必须独家使用 Runway 工具，但需在申请表中清晰说明 AI 在制作流程中的使用方式。</li><li>作品一经最终提交不可再编辑修改，建议提前核对视频外链访问权限与字幕完整性。</li><li>古巴、伊朗、朝鲜、俄罗斯、叙利亚及乌克兰特定受限地区居民无法参赛，完整法律细则以官网为准。</li></ul>
+          </div>
+          <div class="event-panel-side">
+            <div>
+              <p class="event-side-label">赛程时间线</p>
+              <ul class="event-timeline"><li><b>2026-11-18</b><span>开放全球投稿</span></li><li><b>2027-04-06 00:00</b><span>投稿截止（美东 04-05 12:00 PM EDT）</span></li><li><b>2027-06-10</b><span>纽约线下展映</span></li><li><b>2027-07-02</b><span>东京线下展映（洛杉矶场次待公布）</span></li></ul>
+            </div>
+            <div class="event-panel-actions">
+              <a class="event-primary-link" href="https://aif.runwayml.com/" target="_blank" rel="noopener noreferrer">Runway AI Festival 官网 ↗</a>
+              <button type="button" class="event-cal-btn" data-ics-id="runway-aif-2027">导出日历 .ics</button>
+            </div>
+
+            <p class="event-panel-meta">核对于 2026-12-08 · 官方截止时间 2027-04-05 12:00 PM ET（EDT），折合北京时间 2027-04-06 00:00</p>
+          </div>
+        </div>
+      </template>
+    </article>
+    <article class="event-poster" id="higgsfield-film-festival-2026" data-event-card
+             data-platform="Higgsfield"
+             data-platform-name="Higgsfield"
+             data-category="festival"
+             data-theme-id="higgs-film"
+             data-dlg-bg="linear-gradient(135deg, #15190c 0%, #0a0b0d 100%)"
+             data-dlg-accent="#d1fe17"
+             data-title="Higgsfield Global Film Festival / Talent Contest"
+             data-provider="Higgsfield"
+             data-cat-label="影展"
+             data-format="线上 · 个人 / 团队"
+             data-fee="免费"
+             data-starts-at=""
+             data-ends-at="2026-11-27T00:00:00Z"
+             data-deadline-label="2026-11-27 (当日截止)"
+             data-prize="$1,000,000 总奖池"
+             data-source-url="https://higgsfield.ai/"
+             data-search="Higgsfield Higgsfield Global Film Festival / Talent Contest Talent Contest 百万美元原生 AI 叙事短片大赛 影展 线上 · 个人 / 团队 全球开放 $1,000,000 总奖池 $1,000,000 设 20 个奖项，含 $200,000 一等奖、专项分类奖与观众选择奖 Higgsfield 百万美元级平台原生 AI 短片大赛，聚焦 3–7 分钟完整叙事短片，由国际影视及概念艺术评委评审。 3–7 分钟完整 AI 生成短片 所有视频与图像须在比赛窗口期内原生生成于 Higgsfield 平台 全球创作者 已在竞赛期内通过 Higgsfield 官方渠道完成投稿，结果已于 12 月 3 日公布 要求全部画面素材在指定比赛窗口内于 Higgsfield 原生生成，用于区分过往存量素材。 评审团涵盖影视工业从业者与知名概念艺术家（如 Jama Jurabayev 等），聚焦叙事与电影感完成度。">
+      <span class="poster-watermark" aria-hidden="true">$1M</span>
+      <button type="button" class="poster-surface" data-open-event="higgsfield-film-festival-2026" aria-haspopup="dialog">
+        <div class="poster-top">
+          <div class="poster-brand">
+            <i class="comparison-mark lg-higgsfield" aria-hidden="true"></i>
+            <span class="poster-brand-name">Higgsfield</span>
+            <span class="poster-cat">· 影展</span>
+          </div>
+          <span class="poster-timer" data-event-remain>征集中</span>
+        </div>
+        <div class="poster-hero">
+          <span class="poster-kicker">HIGGSFIELD · GLOBAL FILM</span>
+          <h2 class="poster-display">Talent Contest</h2>
+          <p class="poster-sub">百万美元原生 AI 叙事短片大赛</p>
+        </div>
+        <div class="poster-bottom">
+          <div class="poster-stats">
+            <div class="poster-stat">
+              <span>奖池激励</span>
+              <strong>$1,000,000</strong>
+            </div>
+            <div class="poster-stat">
+              <span>截稿时间</span>
+              <strong>11-27 截止</strong>
+            </div>
+          </div>
+          <span class="poster-cta">查看规则 →</span>
+        </div>
+      </button>
+      <template data-event-detail>
+        <p class="event-panel-intro">Higgsfield 百万美元级平台原生 AI 短片大赛，聚焦 3–7 分钟完整叙事短片，由国际影视及概念艺术评委评审。</p>
+        <div class="event-panel-grid">
+          <div>
+            <dl class="event-specs">
+              <div><dt>奖池明细</dt><dd>设 20 个奖项，含 $200,000 一等奖、专项分类奖与观众选择奖</dd></div>
+              <div><dt>作品规格</dt><dd>3–7 分钟完整 AI 生成短片</dd></div>
+              <div><dt>工具要求</dt><dd>所有视频与图像须在比赛窗口期内原生生成于 Higgsfield 平台</dd></div>
+              <div><dt>参赛资格</dt><dd>全球创作者</dd></div>
+              <div><dt>提交方式</dt><dd>已在竞赛期内通过 Higgsfield 官方渠道完成投稿，结果已于 12 月 3 日公布</dd></div>
+            </dl>
+            <ul class="event-rules"><li>要求全部画面素材在指定比赛窗口内于 Higgsfield 原生生成，用于区分过往存量素材。</li><li>评审团涵盖影视工业从业者与知名概念艺术家（如 Jama Jurabayev 等），聚焦叙事与电影感完成度。</li></ul>
+          </div>
+          <div class="event-panel-side">
+            <div>
+              <p class="event-side-label">赛程时间线</p>
+              <ul class="event-timeline"><li><b>2026-11-26</b><span>全球投稿截止</span></li><li><b>2026-12-03</b><span>获奖名单公布</span></li></ul>
+            </div>
+            <div class="event-panel-actions">
+              <a class="event-primary-link" href="https://higgsfield.ai/" target="_blank" rel="noopener noreferrer">Higgsfield 官网 ↗</a>
+              <button type="button" class="event-cal-btn" data-ics-id="higgsfield-film-festival-2026">导出日历 .ics</button>
+            </div>
+
+            <p class="event-panel-meta">核对于 2026-12-08 · 已于 2026-11-26 截稿，2026-12-03 公布获奖名单</p>
+          </div>
+        </div>
+      </template>
+    </article>
+    <article class="event-poster" id="pixverse-pixlight-2026" data-event-card
              data-platform="PixVerse"
              data-platform-name="PixVerse"
              data-category="festival"
+             data-theme-id="pixverse-light"
+             data-dlg-bg="linear-gradient(135deg, #1b1038 0%, #0d081c 100%)"
+             data-dlg-accent="#b49cff"
              data-title="PixLight 2026 全球 AI 电影大赛"
-             data-checked-at="2026-12-08"
+             data-provider="PixVerse"
+             data-cat-label="影展"
+             data-format="线上 · 个人 / 团队"
+             data-fee="免费"
              data-starts-at="2026-08-07T00:00:00Z"
              data-ends-at="2026-10-10T00:00:00Z"
              data-deadline-label="2026-10-10 (当日截止)"
              data-prize="$300,000 总奖池"
              data-source-url="https://app.pixverse.ai/challenge/pixlight/winners"
-             data-search="PixVerse PixLight 2026 全球 AI 电影大赛 影展 / 电影节 线上 · 个人 / 团队 全球开放 $300,000 总奖池 $300,000 共 33 个获奖项目，含 $100,000 总大奖及 $50,000 金奖等 PixVerse 首届全球 AI 电影竞赛，共吸引 95 个国家与地区 1,726 部作品参赛，强调「故事优先」并承诺创作者保留完整 IP 归属权。 先导片赛道 3–20 分钟成片；剧本赛道 45–90 分钟长片剧本 + 提案短片 先导片赛道以 PixVerse Canvas 为主制作，允许融合实拍镜头与传统视效 全球创作者免费参与，可同时申报双赛道 已截稿并完成评选，获奖作品展映已于 12 月 3 日上线 分设 Under the Skin（剧情/现实）、Worlds Beyond（科幻/奇幻）、Edge of Seat（悬疑/惊悚/动作）三大主题单元。 创作者保留故事、角色、世界观与剧本的完整独立知识产权（IP）。">
-      <button type="button" class="event-trigger" aria-expanded="false" aria-controls="panel-pixverse-pixlight-2026">
-        <div class="event-main">
-          <i class="event-ext-mark" style="--ext-color:#7C3AED" aria-hidden="true">PV</i>
-          <div class="event-title-wrap">
-            <span class="event-title">PixLight 2026 全球 AI 电影大赛</span>
-            <span class="event-sub">PixVerse · 线上 · 个人 / 团队 · 报名免费</span>
+             data-search="PixVerse PixLight 2026 全球 AI 电影大赛 PixLight 2026 故事优先 · 创作者保留完整 IP 归属 影展 线上 · 个人 / 团队 全球开放 $300,000 总奖池 $300,000 共 33 个获奖项目，含 $100,000 总大奖及 $50,000 金奖等 PixVerse 首届全球 AI 电影竞赛，共吸引 95 个国家与地区 1,726 部作品参赛，强调「故事优先」并承诺创作者保留完整 IP 归属权。 先导片赛道 3–20 分钟成片；剧本赛道 45–90 分钟长片剧本 + 提案短片 先导片赛道以 PixVerse Canvas 为主制作，允许融合实拍镜头与传统视效 全球创作者免费参与，可同时申报双赛道 已截稿并完成评选，获奖作品展映已于 12 月 3 日上线 分设 Under the Skin（剧情/现实）、Worlds Beyond（科幻/奇幻）、Edge of Seat（悬疑/惊悚/动作）三大主题单元。 创作者保留故事、角色、世界观与剧本的完整独立知识产权（IP）。">
+      <span class="poster-watermark" aria-hidden="true">LIGHT</span>
+      <button type="button" class="poster-surface" data-open-event="pixverse-pixlight-2026" aria-haspopup="dialog">
+        <div class="poster-top">
+          <div class="poster-brand">
+            <i class="poster-ext-mark" style="--ext-color:#7C3AED" aria-hidden="true">PV</i>
+            <span class="poster-brand-name">PixVerse</span>
+            <span class="poster-cat">· 影展</span>
           </div>
+          <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <span class="event-cat-cell">影展 / 电影节</span>
-        <span class="event-prize-cell">$300,000</span>
-        <div class="event-time-cell">
-          <span class="event-remain" data-event-remain>征集中</span>
-          <span class="event-date">10-10 截止</span>
+        <div class="poster-hero">
+          <span class="poster-kicker">PIXVERSE · GLOBAL FILM</span>
+          <h2 class="poster-display">PixLight 2026</h2>
+          <p class="poster-sub">故事优先 · 创作者保留完整 IP 归属</p>
         </div>
-        <span class="event-chevron" aria-hidden="true"></span>
+        <div class="poster-bottom">
+          <div class="poster-stats">
+            <div class="poster-stat">
+              <span>奖池激励</span>
+              <strong>$300,000</strong>
+            </div>
+            <div class="poster-stat">
+              <span>截稿时间</span>
+              <strong>10-10 截止</strong>
+            </div>
+          </div>
+          <span class="poster-cta">查看规则 →</span>
+        </div>
       </button>
-      <div class="event-panel" id="panel-pixverse-pixlight-2026" hidden>
+      <template data-event-detail>
         <p class="event-panel-intro">PixVerse 首届全球 AI 电影竞赛，共吸引 95 个国家与地区 1,726 部作品参赛，强调「故事优先」并承诺创作者保留完整 IP 归属权。</p>
         <div class="event-panel-grid">
           <div>
@@ -3521,16 +4095,31 @@ i.lg-rhtv{background-size:68%}
             <p class="event-panel-meta">核对于 2026-12-08 · 已于 2026-10-09 截稿，2026-12-03 公布 33 部获奖作品</p>
           </div>
         </div>
-      </div>
+      </template>
     </article></div>
-    <p class="events-empty" id="events-empty" hidden>当前条件下暂无赛事。<button type="button" id="events-clear-empty">显示全部</button></p>
-  </section>
+    </section></div>
+  <p class="events-empty" id="events-empty" hidden>当前条件下暂无赛事。<button type="button" id="events-clear-empty">显示全部</button></p>
+
+  <dialog class="event-dialog" id="event-dialog" aria-labelledby="event-dialog-title">
+    <header class="event-dialog-banner" id="event-dialog-banner">
+      <div class="event-dialog-head">
+        <span id="event-dialog-mark"></span>
+        <div>
+          <p class="event-dialog-kicker" id="event-dialog-kicker"></p>
+          <h2 id="event-dialog-title"></h2>
+          <p class="event-dialog-sub" id="event-dialog-sub"></p>
+        </div>
+      </div>
+      <button type="button" class="event-dialog-close" id="event-dialog-close" aria-label="关闭规则详情">×</button>
+    </header>
+    <div class="event-dialog-body" id="event-dialog-body"></div>
+  </dialog>
 
   <noscript>
-    <p class="events-footnote">启用 JavaScript 后可按实时时间自动区分征集中与已结束赛事，并展开查看完整规则。</p>
+    <p class="events-footnote">启用 JavaScript 后可按实时时间自动区分征集中与已结束赛事，并点击海报查看完整规则与赛程。</p>
   </noscript>
 
-  <p class="events-footnote">仅录赛程时间与参赛规则，不参与会员积分核算 · 点击任意一行展开完整规则、时间轴与官方链接，变动以官网公告为准。</p>
+  <p class="events-footnote">仅录赛程时间与参赛规则，不参与会员积分核算 · 各卡片视觉呼应对应平台活动主题，变动以官网公告为准。</p>
   <div class="compare-sr-only" id="events-announce" role="status"></div>
 </main>
 <footer class="site-footer"><div class="footer-main"><span class="footer-credit">© 2026 HELIX AI Studio</span><nav aria-label="页脚导航"><a href="index.html">成本榜</a><a href="cost.html">会员报价</a><a href="#" id="introAgain">新手引导</a><a href="https://github.com/HELIX-AISTUDIO/caliber/issues/new" target="_blank" rel="noopener">问题反馈</a></nav></div></footer>
@@ -3840,16 +4429,32 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
   const upcomingTab = document.getElementById('events-tab-upcoming');
   const liveRegion = document.getElementById('events-announce');
 
+  const dialog = document.getElementById('event-dialog');
+  const dialogBanner = document.getElementById('event-dialog-banner');
+  const dialogMark = document.getElementById('event-dialog-mark');
+  const dialogKicker = document.getElementById('event-dialog-kicker');
+  const dialogTitle = document.getElementById('event-dialog-title');
+  const dialogSub = document.getElementById('event-dialog-sub');
+  const dialogBody = document.getElementById('event-dialog-body');
+  const dialogClose = document.getElementById('event-dialog-close');
+
   const URGENT_MS = 72 * 3600 * 1000;
   let activeTab = 'live';
   let timer;
+  let lastTrigger = null;
 
   const items = [...list.querySelectorAll('[data-event-card]')].map(el => ({
     el,
     id: el.id,
     platform: el.dataset.platform || '',
     platformName: el.dataset.platformName || '',
+    provider: el.dataset.provider || '',
+    catLabel: el.dataset.catLabel || '',
+    format: el.dataset.format || '',
+    fee: el.dataset.fee || '',
     category: el.dataset.category || '',
+    dlgBg: el.dataset.dlgBg || '#0e1014',
+    dlgAccent: el.dataset.dlgAccent || '#d1fe17',
     title: el.dataset.title || '',
     start: el.dataset.startsAt ? Date.parse(el.dataset.startsAt) : NaN,
     end: el.dataset.endsAt ? Date.parse(el.dataset.endsAt) : NaN,
@@ -3858,8 +4463,8 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
     url: el.dataset.sourceUrl || '',
     searchText: (el.dataset.search || '').toLowerCase(),
     remain: el.querySelector('[data-event-remain]'),
-    trigger: el.querySelector('.event-trigger'),
-    panel: el.querySelector('.event-panel'),
+    markNode: el.querySelector('.poster-brand .comparison-mark, .poster-brand .poster-ext-mark'),
+    detailTpl: el.querySelector('template[data-event-detail]'),
   }));
 
   const params = new URLSearchParams(location.search);
@@ -3876,16 +4481,23 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
 
   search.value = params.get('q') || '';
 
-  function formatRemain(ms, prefix) {
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function formatTimer(ms, urgentStyle, prefix) {
     if (ms <= 0) return '已结束';
     const totalMinutes = Math.floor(ms / 60000);
+    const totalHours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+    if (urgentStyle && totalHours < 100) {
+      return pad2(totalHours) + 'H : ' + pad2(minutes) + 'M';
+    }
     const days = Math.floor(totalMinutes / 1440);
     const hours = Math.floor((totalMinutes % 1440) / 60);
-    const minutes = totalMinutes % 60;
     if (days >= 7) return prefix + days + ' 天';
     if (days >= 1) return prefix + days + ' 天 ' + hours + ' 小时';
-    if (hours >= 1) return prefix + hours + ' 小时 ' + minutes + ' 分';
-    return prefix + Math.max(1, minutes) + ' 分钟';
+    return pad2(hours) + 'H : ' + pad2(minutes) + 'M';
   }
 
   function currentCategory() {
@@ -3904,11 +4516,6 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
       if (!tokens.every(tok => item.searchText.includes(tok))) return false;
     }
     return true;
-  }
-
-  function setExpanded(item, expanded) {
-    item.trigger.setAttribute('aria-expanded', String(expanded));
-    item.panel.hidden = !expanded;
   }
 
   function refresh() {
@@ -3939,18 +4546,21 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
       } else if (hasStart && now < item.start) {
         bucket = 'upcoming';
         state = 'upcoming';
-        text = formatRemain(item.start - now, '距开赛 ');
+        text = formatTimer(item.start - now, false, '距开赛 ');
         nextTick = Math.min(nextTick, Math.max(1000, item.start - now));
       } else {
         const remain = hasEnd ? item.end - now : Infinity;
-        state = remain <= URGENT_MS ? 'closing' : 'active';
-        text = Number.isFinite(remain) ? formatRemain(remain, '剩 ') : '征集中';
+        const urgent = remain <= URGENT_MS;
+        state = urgent ? 'closing' : 'active';
+        text = Number.isFinite(remain) ? formatTimer(remain, urgent, '剩 ') : '征集中';
         if (Number.isFinite(remain)) {
           nextTick = Math.min(nextTick, Math.max(1000, remain));
         }
       }
 
       item.bucket = bucket;
+      item.state = state;
+      item.timerText = text;
       item.el.dataset.state = state;
       if (item.remain) item.remain.textContent = text;
       groups[bucket].push(item);
@@ -3977,18 +4587,68 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
 
     const visible = ordered.filter(it => matchesFilter(it, category, platform, query));
     const visibleSet = new Set(visible);
+    const groupSections = [...list.querySelectorAll('[data-event-group]')];
 
     for (const item of items) {
       item.el.hidden = !visibleSet.has(item);
     }
-    visible.forEach((item, idx) => {
-      if (list.children[idx] !== item.el) {
-        list.insertBefore(item.el, list.children[idx] ?? null);
-      }
-    });
+
+    for (const section of groupSections) {
+      const catKey = section.dataset.eventGroup;
+      const grid = section.querySelector('[data-group-grid]');
+      const badge = section.querySelector('[data-group-count]');
+      const groupItems = visible.filter(it => it.category === catKey);
+      groupItems.forEach((item, idx) => {
+        if (grid.children[idx] !== item.el) {
+          grid.insertBefore(item.el, grid.children[idx] ?? null);
+        }
+      });
+      if (badge) badge.textContent = String(groupItems.length);
+      section.hidden = groupItems.length === 0;
+    }
 
     empty.hidden = visible.length > 0;
     timer = setTimeout(refresh, Math.min(nextTick, 60000));
+  }
+
+  function openDetail(item, triggerEl) {
+    if (!item || !dialog) return;
+    lastTrigger = triggerEl || item.el.querySelector('.poster-surface');
+    dialogBanner.style.setProperty('--dlg-bg', item.dlgBg);
+    dialogBanner.style.setProperty('--dlg-accent', item.dlgAccent);
+    dialogMark.replaceChildren();
+    if (item.markNode) {
+      dialogMark.append(item.markNode.cloneNode(true));
+    }
+    dialogKicker.textContent = [item.provider, item.catLabel, item.format].filter(Boolean).join(' · ');
+    dialogTitle.textContent = item.title;
+    dialogSub.textContent = [
+      '截稿 ' + item.deadlineLabel,
+      item.timerText,
+      item.fee ? '报名' + item.fee : '',
+    ].filter(Boolean).join(' · ');
+
+    dialogBody.replaceChildren();
+    if (item.detailTpl) {
+      const frag = item.detailTpl.content.cloneNode(true);
+      const calBtn = frag.querySelector('.event-cal-btn');
+      if (calBtn && item.state === 'expired') calBtn.hidden = true;
+      dialogBody.append(frag);
+    }
+
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
+    dialogClose.focus({ preventScroll: true });
+  }
+
+  function closeDetail() {
+    if (!dialog || !dialog.open) return;
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+    if (lastTrigger) lastTrigger.focus({ preventScroll: true });
   }
 
   function escapeIcs(text) {
@@ -4056,10 +4716,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
       activeTab = item.bucket;
       refresh();
     }
-    setExpanded(item, true);
-    item.el.classList.add('is-highlighted');
-    item.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(() => item.el.classList.remove('is-highlighted'), 2200);
+    openDetail(item);
   }
 
   controls.addEventListener('submit', event => event.preventDefault());
@@ -4086,6 +4743,18 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
   document.getElementById('events-clear-empty')?.addEventListener('click', resetFilters);
 
   list.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-open-event]');
+    if (!trigger) return;
+    const item = items.find(c => c.id === trigger.dataset.openEvent);
+    if (item) openDetail(item, trigger);
+  });
+
+  dialogClose.addEventListener('click', closeDetail);
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) {
+      closeDetail();
+      return;
+    }
     const calBtn = event.target.closest('[data-ics-id]');
     if (calBtn) {
       const item = items.find(c => c.id === calBtn.dataset.icsId);
@@ -4095,14 +4764,10 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
         calBtn.textContent = '已导出 .ics';
         setTimeout(() => { calBtn.textContent = orig; }, 2000);
       }
-      return;
     }
-    const trigger = event.target.closest('.event-trigger');
-    if (!trigger) return;
-    const item = items.find(c => c.trigger === trigger);
-    if (item) {
-      setExpanded(item, trigger.getAttribute('aria-expanded') !== 'true');
-    }
+  });
+  dialog.addEventListener('close', () => {
+    if (lastTrigger) lastTrigger.focus({ preventScroll: true });
   });
 
   refresh();

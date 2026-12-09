@@ -11,6 +11,33 @@ BEIJING = timezone(timedelta(hours=8))
 EVENTS_CSS = Path(__file__).with_name("events.css").read_text(encoding="utf-8")
 EVENTS_JS = Path(__file__).with_name("events.js").read_text(encoding="utf-8")
 
+DEFAULT_THEME_BY_PLATFORM = {
+    "Higgsfield": "higgs-film",
+    "Runway": "runway-aif",
+    "Tapnow": "tapnow-arena",
+    "libtv": "libtv-mobile",
+    "即梦": "jimeng-drama",
+    "可灵": "kling-beyond",
+    "RunningHub RHTV": "rhtv-scifi",
+    "Seko": "seko-unseen",
+    "PixVerse": "pixverse-light",
+}
+
+DIALOG_BANNER_PALETTE = {
+    "higgs-runtime": ("linear-gradient(135deg, #170814 0%, #09060b 100%)", "#f466b4"),
+    "kling-beyond": ("linear-gradient(135deg, #071923 0%, #070d12 100%)", "#22d3ee"),
+    "tapnow-arena": ("linear-gradient(135deg, #101b22 0%, #1a1212 100%)", "#5bbad5"),
+    "libtv-drama": ("linear-gradient(135deg, #1b1022 0%, #0e171b 100%)", "#f0bbdd"),
+    "libtv-mobile": ("linear-gradient(135deg, #0c1f24 0%, #091013 100%)", "#5fccdb"),
+    "jimeng-drama": ("linear-gradient(135deg, #0b1b36 0%, #1e130c 100%)", "#5cb8ff"),
+    "runway-aif": ("linear-gradient(90deg, #be1d1d 0% 20%, #df8c4a 20% 40%, #b4a10c 40% 60%, #50bbee 60% 80%, #8647a0 80% 100%) top / 100% 3px no-repeat, #0d0d10", "#df8c4a"),
+    "libtv-hack": ("linear-gradient(135deg, #0b1b1e 0%, #091214 100%)", "#2ac9de"),
+    "higgs-film": ("linear-gradient(135deg, #15190c 0%, #0a0b0d 100%)", "#d1fe17"),
+    "rhtv-scifi": ("linear-gradient(135deg, #151d0e 0%, #0c100a 100%)", "#b8dc62"),
+    "seko-unseen": ("linear-gradient(135deg, #14170f 0%, #090a09 100%)", "#f8ffc0"),
+    "pixverse-light": ("linear-gradient(135deg, #1b1038 0%, #0d081c 100%)", "#b49cff"),
+}
+
 
 def parse_iso(value, label):
     dt = datetime.fromisoformat(value)
@@ -25,7 +52,7 @@ def format_deadline(event, reference_year):
     if event.get("deadlineBasis") == "day":
         last_day = local - timedelta(microseconds=1)
         full = f"{last_day:%Y-%m-%d}"
-        short = f"{last_day:%m-%d} 截止" if last_day.year == reference_year else f"{last_day:%Y-%m-%d} 截止"
+        short = f"{last_day:%m-%d} 截止" if last_day.year == reference_year else f"{last_day:%Y-%m-%d}"
         return full, short, "当日截止"
     full = local.strftime("%Y-%m-%d %H:%M")
     short = local.strftime("%m-%d %H:%M") if local.year == reference_year else local.strftime("%Y-%m-%d %H:%M")
@@ -46,10 +73,10 @@ def platform_mark(platform_key, platforms, external_platforms, plogo):
     ext = external_platforms[platform_key]
     mono = escape(ext.get("monogram", platform_key[:2].upper()))
     color = escape(ext.get("color", "#565656"))
-    return f'<i class="event-ext-mark" style="--ext-color:{color}" aria-hidden="true">{mono}</i>'
+    return f'<i class="poster-ext-mark" style="--ext-color:{color}" aria-hidden="true">{mono}</i>'
 
 
-def event_row(event, categories, platforms, external_platforms, plogo, source_link, reference_year):
+def event_poster(event, categories, platforms, external_platforms, plogo, source_link, reference_year):
     eid = event["id"]
     platform_key = event["platform"]
     platform_name = platform_display(platform_key, platforms, external_platforms)
@@ -57,7 +84,7 @@ def event_row(event, categories, platforms, external_platforms, plogo, source_li
     cat_key = event["category"]
     if cat_key not in categories:
         raise ValueError(f"{eid} 类别无效：{cat_key}")
-    cat_label = categories[cat_key]["label"]
+    cat_label = categories[cat_key]["label"].split(" / ")[0]
 
     cutoff_full, cutoff_short, cutoff_unit = format_deadline(event, reference_year)
     starts_at = event.get("startsAt", "")
@@ -67,8 +94,15 @@ def event_row(event, categories, platforms, external_platforms, plogo, source_li
         if start_dt >= end_dt:
             raise ValueError(f"{eid} 开始时间晚于或等于截止时间")
 
+    visual = event.get("visual", {})
+    theme_id = visual.get("theme") or DEFAULT_THEME_BY_PLATFORM.get(platform_key, "libtv-mobile")
+    kicker = visual.get("kicker") or f"{platform_name} · {cat_label}"
+    display_title = visual.get("display") or event["title"]
+    subtitle = visual.get("subtitle") or event.get("format", "")
+    watermark = visual.get("watermark") or platform_name[:6].upper()
+    dlg_bg, dlg_accent = DIALOG_BANNER_PALETTE.get(theme_id, ("#0e1014", "#d1fe17"))
+
     provider_text = f"{platform_name} × {event['coHost']}" if event.get("coHost") else platform_name
-    sub_line = " · ".join(filter(None, [provider_text, event.get("format", ""), f"报名{event['entryFee']}" if event.get("entryFee") else ""]))
     prize_short = event.get("prizeShort") or event["prize"]
 
     sources = event.get("sources", [])
@@ -100,6 +134,8 @@ def event_row(event, categories, platforms, external_platforms, plogo, source_li
         platform_name,
         event.get("coHost", ""),
         event["title"],
+        display_title,
+        subtitle,
         cat_label,
         event.get("format", ""),
         event.get("region", ""),
@@ -114,37 +150,55 @@ def event_row(event, categories, platforms, external_platforms, plogo, source_li
         " ".join(event.get("rules", [])),
     ]))
 
-    panel_id = f"panel-{eid}"
     return f"""
-    <article class="event-row" id="{escape(eid)}" data-event-card
+    <article class="event-poster" id="{escape(eid)}" data-event-card
              data-platform="{escape(platform_key)}"
              data-platform-name="{escape(platform_name)}"
              data-category="{escape(cat_key)}"
+             data-theme-id="{escape(theme_id)}"
+             data-dlg-bg="{escape(dlg_bg)}"
+             data-dlg-accent="{escape(dlg_accent)}"
              data-title="{escape(event['title'])}"
-             data-checked-at="{escape(event['checkedAt'])}"
+             data-provider="{escape(provider_text)}"
+             data-cat-label="{escape(cat_label)}"
+             data-format="{escape(event.get('format', ''))}"
+             data-fee="{escape(event.get('entryFee', ''))}"
              data-starts-at="{escape(starts_at)}"
              data-ends-at="{escape(event['endsAt'])}"
              data-deadline-label="{escape(cutoff_full)} ({escape(cutoff_unit)})"
              data-prize="{escape(event['prize'])}"
              data-source-url="{escape(primary_source['url'], quote=True)}"
              data-search="{escape(search_blob)}">
-      <button type="button" class="event-trigger" aria-expanded="false" aria-controls="{escape(panel_id)}">
-        <div class="event-main">
-          {mark}
-          <div class="event-title-wrap">
-            <span class="event-title">{escape(event["title"])}</span>
-            <span class="event-sub">{escape(sub_line)}</span>
+      <span class="poster-watermark" aria-hidden="true">{escape(watermark)}</span>
+      <button type="button" class="poster-surface" data-open-event="{escape(eid)}" aria-haspopup="dialog">
+        <div class="poster-top">
+          <div class="poster-brand">
+            {mark}
+            <span class="poster-brand-name">{escape(provider_text)}</span>
+            <span class="poster-cat">· {escape(cat_label)}</span>
           </div>
+          <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <span class="event-cat-cell">{escape(cat_label)}</span>
-        <span class="event-prize-cell">{escape(prize_short)}</span>
-        <div class="event-time-cell">
-          <span class="event-remain" data-event-remain>征集中</span>
-          <span class="event-date">{escape(cutoff_short)}</span>
+        <div class="poster-hero">
+          <span class="poster-kicker">{escape(kicker)}</span>
+          <h2 class="poster-display">{escape(display_title)}</h2>
+          <p class="poster-sub">{escape(subtitle)}</p>
         </div>
-        <span class="event-chevron" aria-hidden="true"></span>
+        <div class="poster-bottom">
+          <div class="poster-stats">
+            <div class="poster-stat">
+              <span>奖池激励</span>
+              <strong>{escape(prize_short)}</strong>
+            </div>
+            <div class="poster-stat">
+              <span>截稿时间</span>
+              <strong>{escape(cutoff_short)}</strong>
+            </div>
+          </div>
+          <span class="poster-cta">查看规则 →</span>
+        </div>
       </button>
-      <div class="event-panel" id="{escape(panel_id)}" hidden>
+      <template data-event-detail>
         <p class="event-panel-intro">{escape(event["summary"])}</p>
         <div class="event-panel-grid">
           <div>
@@ -170,7 +224,7 @@ def event_row(event, categories, platforms, external_platforms, plogo, source_li
             <p class="event-panel-meta">{meta_text}</p>
           </div>
         </div>
-      </div>
+      </template>
     </article>"""
 
 
@@ -181,7 +235,8 @@ def events_view(data, platforms, plogo, source_link):
     reference_year = int(data["checkedAt"][:4])
     seen = set()
     used_platforms = {}
-    rows = []
+    cards_by_cat = {key: [] for key in categories}
+    total_cards = 0
 
     for event in data["events"]:
         eid = event["id"]
@@ -190,7 +245,22 @@ def events_view(data, platforms, plogo, source_link):
         seen.add(eid)
         pkey = event["platform"]
         used_platforms[pkey] = platform_display(pkey, platforms, external_platforms)
-        rows.append(event_row(event, categories, platforms, external_platforms, plogo, source_link, reference_year))
+        card_html = event_poster(event, categories, platforms, external_platforms, plogo, source_link, reference_year)
+        cards_by_cat[event["category"]].append(card_html)
+        total_cards += 1
+
+    groups_html = "".join(
+        f"""
+    <section class="events-group" data-event-group="{escape(cat_key)}" aria-labelledby="group-title-{escape(cat_key)}">
+      <header class="events-group-head">
+        <h2 id="group-title-{escape(cat_key)}">{escape(info["label"])}</h2>
+        <span class="events-group-count" data-group-count="{escape(cat_key)}">{len(cards_by_cat[cat_key])}</span>
+        <span class="events-group-line" aria-hidden="true"></span>
+      </header>
+      <div class="events-gallery" data-group-grid="{escape(cat_key)}">{"".join(cards_by_cat[cat_key])}</div>
+    </section>"""
+        for cat_key, info in categories.items()
+    )
 
     cat_pills = '<label><input type="radio" name="event-category" value="" checked><span>全部</span></label>'
     cat_pills += "".join(
@@ -212,14 +282,14 @@ def events_view(data, platforms, plogo, source_link):
   <header class="events-header">
     <div>
       <h1>赛事活动</h1>
-      <p>记录各 AI 平台比赛、黑客松与影展的时间及规则，截稿后自动归档。</p>
+      <p>实时追踪各 AI 平台比赛、黑客松与影展日程，点击海报查看完整规则与官方入口。</p>
     </div>
     <span class="events-updated">核对于 <time datetime="{checked}">{checked}</time></span>
   </header>
 
   <form class="events-bar" id="events-controls" aria-label="赛事筛选">
     <div class="events-tabs" role="group" aria-label="赛事状态">
-      <button type="button" data-tab="live" aria-pressed="true">征集中 <span class="events-tab-count" data-count="live">{len(rows)}</span></button>
+      <button type="button" data-tab="live" aria-pressed="true">征集中 <span class="events-tab-count" data-count="live">{total_cards}</span></button>
       <button type="button" data-tab="upcoming" aria-pressed="false" id="events-tab-upcoming" hidden>即将开赛 <span class="events-tab-count" data-count="upcoming">0</span></button>
       <button type="button" data-tab="archived" aria-pressed="false">已结束 <span class="events-tab-count" data-count="archived">0</span></button>
     </div>
@@ -247,23 +317,29 @@ def events_view(data, platforms, plogo, source_link):
     </div>
   </form>
 
-  <section class="events-ledger" aria-label="赛事列表">
-    <div class="events-head" aria-hidden="true">
-      <span>赛事与平台</span>
-      <span>类型</span>
-      <span>奖池</span>
-      <span class="events-head-end">截稿时间</span>
-      <span></span>
-    </div>
-    <div id="events-list">{"".join(rows)}</div>
-    <p class="events-empty" id="events-empty" hidden>当前条件下暂无赛事。<button type="button" id="events-clear-empty">显示全部</button></p>
-  </section>
+  <div class="events-groups" id="events-list">{groups_html}</div>
+  <p class="events-empty" id="events-empty" hidden>当前条件下暂无赛事。<button type="button" id="events-clear-empty">显示全部</button></p>
+
+  <dialog class="event-dialog" id="event-dialog" aria-labelledby="event-dialog-title">
+    <header class="event-dialog-banner" id="event-dialog-banner">
+      <div class="event-dialog-head">
+        <span id="event-dialog-mark"></span>
+        <div>
+          <p class="event-dialog-kicker" id="event-dialog-kicker"></p>
+          <h2 id="event-dialog-title"></h2>
+          <p class="event-dialog-sub" id="event-dialog-sub"></p>
+        </div>
+      </div>
+      <button type="button" class="event-dialog-close" id="event-dialog-close" aria-label="关闭规则详情">×</button>
+    </header>
+    <div class="event-dialog-body" id="event-dialog-body"></div>
+  </dialog>
 
   <noscript>
-    <p class="events-footnote">启用 JavaScript 后可按实时时间自动区分征集中与已结束赛事，并展开查看完整规则。</p>
+    <p class="events-footnote">启用 JavaScript 后可按实时时间自动区分征集中与已结束赛事，并点击海报查看完整规则与赛程。</p>
   </noscript>
 
-  <p class="events-footnote">仅录赛程时间与参赛规则，不参与会员积分核算 · 点击任意一行展开完整规则、时间轴与官方链接，变动以官网公告为准。</p>
+  <p class="events-footnote">仅录赛程时间与参赛规则，不参与会员积分核算 · 各卡片视觉呼应对应平台活动主题，变动以官网公告为准。</p>
   <div class="compare-sr-only" id="events-announce" role="status"></div>
 </main>
 """
