@@ -50,6 +50,8 @@ def ranking_sort_menu(label):
             ("pay", "desc", "首期实付最高", "优先查看本周期付款最多的方案。"),
             ("capacity", "desc", "月产能最高", "每月可生成时长最多的方案排在前面。"),
             ("capacity", "asc", "月产能最低", "每月可生成时长最少的方案排在前面。"),
+            ("rate", "asc", "积分/分钟最低", "单分钟积分消耗最少的方案排在前面。"),
+            ("rate", "desc", "积分/分钟最高", "单分钟积分消耗最多的方案排在前面。"),
             ("unit", "asc", "每分钟成本最低", "优先查看每分钟生成成本最低的方案。"),
             ("unit", "desc", "每分钟成本最高", "优先查看每分钟生成成本最高的方案。"),
         )
@@ -71,7 +73,7 @@ def ranking_table_head(action):
           <th scope="col"><span class="compare-identity-head"><span>排名</span><span>平台与档位</span></span></th>
           <th scope="col"><button type="button" data-sort="pay" aria-label="按首期实付排序">首期实付</button></th>
           <th scope="col"><button type="button" data-sort="capacity" aria-label="按月产能排序">月产能</button></th>
-          <th scope="col">积分/分钟</th>
+          <th scope="col"><button type="button" data-sort="rate" aria-label="按积分/分钟排序">积分/分钟</button></th>
           <th scope="col"><button type="button" data-sort="unit" aria-label="按每分钟成本排序"><span class="compare-unit-label">每分钟成本</span><span class="compare-unit-short" aria-hidden="true">¥/分钟</span></button></th>
           <th scope="col" class="compare-pick-column">{escape(action)}</th>
         </tr></thead>"""
@@ -678,7 +680,7 @@ COMPARE_JS = r"""
   const sortMenu = document.getElementById('board-sort');
   const sortLabel = document.getElementById('board-sort-label');
   const orderChoices = sortMenu?.querySelectorAll('[data-order]');
-  const sortLabels = {pay:'实付', capacity:'产能', unit:'每分钟成本'};
+  const sortLabels = {pay:'实付', capacity:'产能', rate:'积分/分钟', unit:'每分钟成本'};
   let includeAll = false;
   let sort = null;
   let expandedTierPlatform = '';
@@ -1250,17 +1252,24 @@ COMPARE_JS = r"""
       alternatives.push(offer);
       platformOffers.set(offer.plan.platform, alternatives);
     }
-    const shortList = [...platformLeaders.values()].map(leader =>
+    const valueOf = sortKey === 'unit' ? minuteCost
+      : sortKey === 'rate' ? offer => perMinute(offer.creditsPerClip)
+      : offer => offer[sortKey];
+    const direction = descending ? -1 : 1;
+    const tableCompare = sort
+      ? (a, b) => (valueOf(a) - valueOf(b)) * direction || rankBy(a, b)
+      : rankBy;
+    const sortedMatched = sort ? matched.slice().sort(tableCompare) : matched;
+    const tableLeaders = new Map();
+    for (const offer of sortedMatched) {
+      if (!tableLeaders.has(offer.plan.platform)) tableLeaders.set(offer.plan.platform, offer);
+    }
+    const shortList = [...tableLeaders.values()].map(leader =>
       platformOffers.get(leader.plan.platform).find(offer => offer.plan.id === rowPlans.get(leader.plan.platform)) || leader);
-    const ranked = includeAll ? matched : shortList.filter(fits).sort(rankBy);
+    const ranked = includeAll ? sortedMatched : shortList.filter(fits).sort(tableCompare);
     showAll.hidden = byChart || offers.length === platformLeaders.size;
     showAll.setAttribute('aria-expanded', String(includeAll));
     showAll.textContent = includeAll ? '收起完整档位' : '查看全部 ' + offers.length + ' 个档位';
-    if (sort) {
-      const valueOf = sortKey === 'unit' ? minuteCost : offer => offer[sortKey];
-      const direction = descending ? -1 : 1;
-      ranked.sort((a, b) => (valueOf(a) - valueOf(b)) * direction || rankBy(a, b));
-    }
     const displayed = [...ranked, ...(includeAll ? offers : shortList).filter(offer => !fits(offer)).sort(rankBy)];
     const payMax = Math.max(1, ...displayed.map(offer => offer.pay));
     const volumeMax = Math.max(1, ...displayed.map(offer => offer.capacity));
@@ -1377,6 +1386,7 @@ COMPARE_JS = r"""
     const option = event.target.closest('[data-order]');
     if (!option) return;
     sort = {key:option.dataset.order, descending:option.dataset.direction === 'desc'};
+    rowPlans.clear();
     sortMenu.open = false;
     render();
     sortMenu.querySelector('summary').focus({preventScroll:true});
@@ -1387,6 +1397,7 @@ COMPARE_JS = r"""
     const key = button.dataset.sort;
     const current = button.closest('th').getAttribute('aria-sort');
     sort = {key, descending: current ? current === 'ascending' : key === 'capacity'};
+    rowPlans.clear();
     render();
   });
   root.addEventListener('click', event => {

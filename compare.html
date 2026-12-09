@@ -2717,7 +2717,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
   const sortMenu = document.getElementById('board-sort');
   const sortLabel = document.getElementById('board-sort-label');
   const orderChoices = sortMenu?.querySelectorAll('[data-order]');
-  const sortLabels = {pay:'实付', capacity:'产能', unit:'每分钟成本'};
+  const sortLabels = {pay:'实付', capacity:'产能', rate:'积分/分钟', unit:'每分钟成本'};
   let includeAll = false;
   let sort = null;
   let expandedTierPlatform = '';
@@ -4235,17 +4235,24 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
       alternatives.push(offer);
       platformOffers.set(offer.plan.platform, alternatives);
     }
-    const shortList = [...platformLeaders.values()].map(leader =>
+    const valueOf = sortKey === 'unit' ? minuteCost
+      : sortKey === 'rate' ? offer => perMinute(offer.creditsPerClip)
+      : offer => offer[sortKey];
+    const direction = descending ? -1 : 1;
+    const tableCompare = sort
+      ? (a, b) => (valueOf(a) - valueOf(b)) * direction || rankBy(a, b)
+      : rankBy;
+    const sortedMatched = sort ? matched.slice().sort(tableCompare) : matched;
+    const tableLeaders = new Map();
+    for (const offer of sortedMatched) {
+      if (!tableLeaders.has(offer.plan.platform)) tableLeaders.set(offer.plan.platform, offer);
+    }
+    const shortList = [...tableLeaders.values()].map(leader =>
       platformOffers.get(leader.plan.platform).find(offer => offer.plan.id === rowPlans.get(leader.plan.platform)) || leader);
-    const ranked = includeAll ? matched : shortList.filter(fits).sort(rankBy);
+    const ranked = includeAll ? sortedMatched : shortList.filter(fits).sort(tableCompare);
     showAll.hidden = byChart || offers.length === platformLeaders.size;
     showAll.setAttribute('aria-expanded', String(includeAll));
     showAll.textContent = includeAll ? '收起完整档位' : '查看全部 ' + offers.length + ' 个档位';
-    if (sort) {
-      const valueOf = sortKey === 'unit' ? minuteCost : offer => offer[sortKey];
-      const direction = descending ? -1 : 1;
-      ranked.sort((a, b) => (valueOf(a) - valueOf(b)) * direction || rankBy(a, b));
-    }
     const displayed = [...ranked, ...(includeAll ? offers : shortList).filter(offer => !fits(offer)).sort(rankBy)];
     const payMax = Math.max(1, ...displayed.map(offer => offer.pay));
     const volumeMax = Math.max(1, ...displayed.map(offer => offer.capacity));
@@ -4362,6 +4369,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
     const option = event.target.closest('[data-order]');
     if (!option) return;
     sort = {key:option.dataset.order, descending:option.dataset.direction === 'desc'};
+    rowPlans.clear();
     sortMenu.open = false;
     render();
     sortMenu.querySelector('summary').focus({preventScroll:true});
@@ -4372,6 +4380,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
     const key = button.dataset.sort;
     const current = button.closest('th').getAttribute('aria-sort');
     sort = {key, descending: current ? current === 'ascending' : key === 'capacity'};
+    rowPlans.clear();
     render();
   });
   root.addEventListener('click', event => {
