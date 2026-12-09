@@ -6,9 +6,9 @@
       "id": "higgsfield-contests",
       "platform": "Higgsfield",
       "name": "Higgsfield 官方竞赛与黑客松专区",
-      "url": "https://higgsfield.ai/zh/contests/runtime-contest",
+      "url": "https://higgsfield.ai/zh/community/contests",
       "fallbackUrls": [
-        "https://higgsfield.ai/zh/community/contests"
+        "https://higgsfield.ai/zh/contests/runtime-contest"
       ],
       "searchQuery": "Higgsfield AI contest hackathon competition submission deadline rules"
     },
@@ -25,9 +25,13 @@
     {
       "id": "tapnow-events",
       "platform": "Tapnow",
-      "name": "TapNow Arena 赛事活动",
-      "url": "https://app.tapnow.ai/event/72",
-      "searchQuery": "TapNow AI film competition contest MetaMorph deadline rules"
+      "name": "TapNow Arena 竞技场赛事列表",
+      "url": "https://app.tapnow.ai/arena",
+      "fallbackUrls": [
+        "https://app.tapnow.ai/event/82",
+        "https://app.tapnow.ai/event/72"
+      ],
+      "searchQuery": "TapNow Arena AI film competition contest deadline rules"
     },
     {
       "id": "libtv-challenges",

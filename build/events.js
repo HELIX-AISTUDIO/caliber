@@ -9,11 +9,10 @@
   const platformMenu = document.getElementById('events-platform-menu');
   const platformScope = document.getElementById('events-platform-scope');
   const resetBtn = document.getElementById('events-reset');
-  const upcomingTab = document.getElementById('events-tab-upcoming');
   const liveRegion = document.getElementById('events-announce');
 
   const dialog = document.getElementById('event-dialog');
-  const dialogBanner = document.getElementById('event-dialog-banner');
+  const dialogCover = document.getElementById('event-dialog-cover');
   const dialogMark = document.getElementById('event-dialog-mark');
   const dialogKicker = document.getElementById('event-dialog-kicker');
   const dialogTitle = document.getElementById('event-dialog-title');
@@ -26,9 +25,16 @@
   let timer;
   let lastTrigger = null;
 
+  const shelfMarks = new Map();
+  for (const shelf of list.querySelectorAll('[data-platform-shelf]')) {
+    const mark = shelf.querySelector('.platform-shelf-mark .comparison-mark, .platform-shelf-mark .arena-ext-mark');
+    if (mark) shelfMarks.set(shelf.dataset.platformShelf, mark);
+  }
+
   const items = [...list.querySelectorAll('[data-event-card]')].map(el => ({
     el,
     id: el.id,
+    order: Number(el.dataset.order || 0),
     platform: el.dataset.platform || '',
     platformName: el.dataset.platformName || '',
     provider: el.dataset.provider || '',
@@ -36,23 +42,24 @@
     format: el.dataset.format || '',
     fee: el.dataset.fee || '',
     category: el.dataset.category || '',
-    dlgBg: el.dataset.dlgBg || '#0e1014',
-    dlgAccent: el.dataset.dlgAccent || '#d1fe17',
     title: el.dataset.title || '',
     start: el.dataset.startsAt ? Date.parse(el.dataset.startsAt) : NaN,
     end: el.dataset.endsAt ? Date.parse(el.dataset.endsAt) : NaN,
+    alwaysLive: el.dataset.alwaysLive === 'true',
+    ongoingLabel: el.dataset.ongoingLabel || '进行中',
     deadlineLabel: el.dataset.deadlineLabel || '',
     prize: el.dataset.prize || '',
+    cover: el.dataset.cover || '',
     url: el.dataset.sourceUrl || '',
     searchText: (el.dataset.search || '').toLowerCase(),
     remain: el.querySelector('[data-event-remain]'),
-    markNode: el.querySelector('.poster-brand .comparison-mark, .poster-brand .poster-ext-mark'),
     detailTpl: el.querySelector('template[data-event-detail]'),
   }));
 
   const params = new URLSearchParams(location.search);
-  if (['live', 'upcoming', 'archived'].includes(params.get('status'))) {
-    activeTab = params.get('status');
+  const reqStatus = params.get('status');
+  if (reqStatus === 'archived' || reqStatus === 'past') {
+    activeTab = 'archived';
   }
   const reqType = params.get('type') || '';
   const typeInput = [...controls.querySelectorAll('[name="event-category"]')].find(el => el.value === reqType);
@@ -64,23 +71,26 @@
 
   search.value = params.get('q') || '';
 
-  function pad2(n) {
-    return String(n).padStart(2, '0');
-  }
-
-  function formatTimer(ms, urgentStyle, prefix) {
+  function formatLiveStatus(ms) {
     if (ms <= 0) return '已结束';
-    const totalMinutes = Math.floor(ms / 60000);
+    const totalMinutes = Math.max(1, Math.floor(ms / 60000));
     const totalHours = Math.floor(totalMinutes / 60);
     const minutes = totalMinutes % 60;
-    if (urgentStyle && totalHours < 100) {
-      return pad2(totalHours) + 'H : ' + pad2(minutes) + 'M';
-    }
     const days = Math.floor(totalMinutes / 1440);
     const hours = Math.floor((totalMinutes % 1440) / 60);
-    if (days >= 7) return prefix + days + ' 天';
-    if (days >= 1) return prefix + days + ' 天 ' + hours + ' 小时';
-    return pad2(hours) + 'H : ' + pad2(minutes) + 'M';
+    if (days >= 3) return '进行中 · ' + days + ' 天后结束';
+    if (days >= 1) return '进行中 · 剩 ' + days + ' 天 ' + hours + ' 小时';
+    if (totalHours >= 1) return '进行中 · 剩 ' + totalHours + ' 小时 ' + minutes + ' 分';
+    return '进行中 · 剩 ' + totalMinutes + ' 分钟';
+  }
+
+  function formatUpcomingStatus(ms) {
+    const totalMinutes = Math.max(1, Math.floor(ms / 60000));
+    const totalHours = Math.floor(totalMinutes / 60);
+    const days = Math.floor(totalMinutes / 1440);
+    if (days >= 1) return '即将开始 · ' + days + ' 天后';
+    if (totalHours >= 1) return '即将开始 · ' + totalHours + ' 小时后';
+    return '即将开始 · ' + totalMinutes + ' 分钟后';
   }
 
   function currentCategory() {
@@ -112,7 +122,7 @@
     platformScope.textContent = checkedPlat?.dataset.label || '全部平台';
     resetBtn.hidden = !(category || platform || query);
 
-    const groups = { live: [], upcoming: [], archived: [] };
+    const groups = { live: [], archived: [] };
     let nextTick = 60000;
 
     for (const item of items) {
@@ -120,22 +130,25 @@
       const hasEnd = Number.isFinite(item.end);
       let bucket = 'live';
       let state = 'active';
-      let text = '征集中';
+      let text = item.ongoingLabel;
 
-      if (hasEnd && now >= item.end) {
+      if (item.alwaysLive) {
+        bucket = 'live';
+        state = 'active';
+        text = item.ongoingLabel;
+      } else if (hasEnd && now >= item.end) {
         bucket = 'archived';
         state = 'expired';
         text = '已结束';
       } else if (hasStart && now < item.start) {
-        bucket = 'upcoming';
+        bucket = 'live';
         state = 'upcoming';
-        text = formatTimer(item.start - now, false, '距开赛 ');
+        text = formatUpcomingStatus(item.start - now);
         nextTick = Math.min(nextTick, Math.max(1000, item.start - now));
       } else {
         const remain = hasEnd ? item.end - now : Infinity;
-        const urgent = remain <= URGENT_MS;
-        state = urgent ? 'closing' : 'active';
-        text = Number.isFinite(remain) ? formatTimer(remain, urgent, '剩 ') : '征集中';
+        state = remain <= URGENT_MS ? 'closing' : 'active';
+        text = Number.isFinite(remain) ? formatLiveStatus(remain) : item.ongoingLabel;
         if (Number.isFinite(remain)) {
           nextTick = Math.min(nextTick, Math.max(1000, remain));
         }
@@ -143,19 +156,13 @@
 
       item.bucket = bucket;
       item.state = state;
-      item.timerText = text;
+      item.statusText = text;
       item.el.dataset.state = state;
       if (item.remain) item.remain.textContent = text;
       groups[bucket].push(item);
     }
 
-    upcomingTab.hidden = groups.upcoming.length === 0;
-    if (activeTab === 'upcoming' && groups.upcoming.length === 0) {
-      activeTab = 'live';
-    }
-
     root.querySelector('[data-count=live]').textContent = String(groups.live.length);
-    root.querySelector('[data-count=upcoming]').textContent = String(groups.upcoming.length);
     root.querySelector('[data-count=archived]').textContent = String(groups.archived.length);
 
     for (const btn of controls.querySelectorAll('[data-tab]')) {
@@ -164,30 +171,29 @@
 
     const ordered = [...groups[activeTab]].sort((a, b) => {
       if (activeTab === 'archived') return (b.end || 0) - (a.end || 0);
-      if (activeTab === 'upcoming') return (a.start || 0) - (b.start || 0);
-      return (a.end || Infinity) - (b.end || Infinity);
+      return a.order - b.order;
     });
 
     const visible = ordered.filter(it => matchesFilter(it, category, platform, query));
     const visibleSet = new Set(visible);
-    const groupSections = [...list.querySelectorAll('[data-event-group]')];
+    const shelves = [...list.querySelectorAll('[data-platform-shelf]')];
 
     for (const item of items) {
       item.el.hidden = !visibleSet.has(item);
     }
 
-    for (const section of groupSections) {
-      const catKey = section.dataset.eventGroup;
-      const grid = section.querySelector('[data-group-grid]');
-      const badge = section.querySelector('[data-group-count]');
-      const groupItems = visible.filter(it => it.category === catKey);
-      groupItems.forEach((item, idx) => {
+    for (const shelf of shelves) {
+      const pkey = shelf.dataset.platformShelf;
+      const grid = shelf.querySelector('[data-shelf-grid]');
+      const badge = shelf.querySelector('[data-shelf-count]');
+      const shelfItems = visible.filter(it => it.platform === pkey);
+      shelfItems.forEach((item, idx) => {
         if (grid.children[idx] !== item.el) {
           grid.insertBefore(item.el, grid.children[idx] ?? null);
         }
       });
-      if (badge) badge.textContent = String(groupItems.length);
-      section.hidden = groupItems.length === 0;
+      if (badge) badge.textContent = String(shelfItems.length);
+      shelf.hidden = shelfItems.length === 0;
     }
 
     empty.hidden = visible.length > 0;
@@ -197,17 +203,19 @@
   function openDetail(item, triggerEl) {
     if (!item || !dialog) return;
     lastTrigger = triggerEl || item.el.querySelector('[data-open-event]');
-    dialogBanner.style.setProperty('--dlg-bg', item.dlgBg);
-    dialogBanner.style.setProperty('--dlg-accent', item.dlgAccent);
+    if (dialogCover && item.cover) {
+      dialogCover.src = item.cover;
+    }
     dialogMark.replaceChildren();
-    if (item.markNode) {
-      dialogMark.append(item.markNode.cloneNode(true));
+    const markNode = shelfMarks.get(item.platform);
+    if (markNode) {
+      dialogMark.append(markNode.cloneNode(true));
     }
     dialogKicker.textContent = [item.provider, item.catLabel, item.format].filter(Boolean).join(' · ');
     dialogTitle.textContent = item.title;
     dialogSub.textContent = [
-      '截稿 ' + item.deadlineLabel,
-      item.timerText,
+      item.statusText,
+      item.alwaysLive ? '' : '截稿 ' + item.deadlineLabel,
       item.fee ? '报名' + item.fee : '',
     ].filter(Boolean).join(' · ');
 
@@ -215,7 +223,7 @@
     if (item.detailTpl) {
       const frag = item.detailTpl.content.cloneNode(true);
       const calBtn = frag.querySelector('.event-cal-btn');
-      if (calBtn && item.state === 'expired') calBtn.hidden = true;
+      if (calBtn && (item.state === 'expired' || item.alwaysLive)) calBtn.hidden = true;
       dialogBody.append(frag);
     }
 
@@ -326,6 +334,7 @@
   document.getElementById('events-clear-empty')?.addEventListener('click', resetFilters);
 
   list.addEventListener('click', event => {
+    if (event.target.closest('.arena-go')) return;
     const trigger = event.target.closest('[data-open-event]');
     if (!trigger) return;
     const item = items.find(c => c.id === trigger.dataset.openEvent);

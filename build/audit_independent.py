@@ -314,6 +314,15 @@ for ev in EVENTS_DATA.get("events", []):
     sources = ev.get("sources", [])
     chk(bool(sources) and all(s.get("url", "").startswith("https://") and "vertexaisearch" not in s["url"] for s in sources),
         f"赛事来源 URL 缺失或含临时跳转链接：{eid}")
+    cover = ev.get("cover", "")
+    chk(cover.startswith("img/events/"), f"赛事本地海报路径无效：{eid} -> {cover}")
+    src_cover = os.path.join(ROOT, *cover.split("/"))
+    dep_cover = os.path.join(ROOT, "deploy", *cover.split("/"))
+    chk(os.path.isfile(src_cover) and os.path.getsize(src_cover) > 0, f"缺少赛事海报源文件：{cover}")
+    chk(os.path.isfile(dep_cover) and os.path.getsize(dep_cover) == os.path.getsize(src_cover),
+        f"发布目录缺少或未同步赛事海报：{cover}")
+    chk(f'src="{cover}"' in events_h, f"events.html 未渲染赛事海报：{cover}")
+    chk(bool(ev.get("rewards")), f"赛事缺少奖励标签：{eid}")
     event_expected[eid] = (ev["platform"], ev["category"], ev["endsAt"])
 rendered_events = {
     eid: (unescape(plat), cat, ends)
@@ -325,6 +334,7 @@ rendered_events = {
     )
 }
 chk(rendered_events == event_expected, "赛事页渲染记录与 data/events.json 不一致")
+chk(len(re.findall(r'class="arena-go"', events_h)) == len(event_expected), "赛事卡片右下角直达按钮数量与赛事数不符")
 chk(all('data-event-card' not in read_html(pg) for pg in ("index.html", "cost.html", "compare.html", "cycles.html", "promotions.html")),
     "常规价格或限时活动页面不应混入赛事卡片")
 chk(all('href="events.html"' in read_html(pg) for pg in ("index.html", "cost.html", "compare.html", "cycles.html", "promotions.html", "events.html")),

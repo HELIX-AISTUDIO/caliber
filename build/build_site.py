@@ -4420,7 +4420,7 @@ PAGES = {
     "events.html": page("赛事活动", "AI 视频与创意平台的创作大赛、黑客松、挑战赛与影展排期及参赛规则。",
                         nav("events"), events_view(EVENTS, PLATFORMS, plogo, source_link) + foot(),
                         canon="events", extra_css=COMPARE_CSS + EVENTS_CSS,
-                        extra_js=EVENTS_JS + DISCLOSURE_JS),
+                        extra_js=EVENTS_JS + DISCLOSURE_JS, self_imgs=True),
     "compare.html": page("会员方案对比", "按统一规格并排比较会员方案的实付、可生成时长、每分钟成本和画布积分。",
                          nav("compare"), WORKSPACE_VIEW + foot(), canon="compare",
                          extra_css=COMPARE_CSS, extra_js=WORKSPACE_JS + DISCLOSURE_JS),
@@ -4524,6 +4524,22 @@ def write_all():
                 if not os.path.exists(_t) or os.path.getsize(_t) != os.path.getsize(_s):
                     shutil.copy2(_s, _t); _n += 1
         print("  配图同步：%d 个文件" % _n)
+    # 赛事活动海报：目录级增量同步并清理发布目录中已下线的旧海报
+    _ev_img_src = os.path.join(ROOT, "img", "events")
+    if os.path.isdir(_ev_img_src):
+        _ev_files = set(os.listdir(_ev_img_src))
+        _en = 0
+        for _d in _usable_dirs():
+            _dst = os.path.join(_d, "img", "events")
+            os.makedirs(_dst, exist_ok=True)
+            for _old in list(os.listdir(_dst)):
+                if _old not in _ev_files:
+                    os.remove(os.path.join(_dst, _old))
+            for _f in sorted(_ev_files):
+                _s, _t = os.path.join(_ev_img_src, _f), os.path.join(_dst, _f)
+                if not os.path.exists(_t) or os.path.getsize(_t) != os.path.getsize(_s):
+                    shutil.copy2(_s, _t); _en += 1
+        print("  赛事海报同步：%d 个文件（共 %d 张）" % (_en, len(_ev_files)))
     for d in dirs:
         if EVIDENCE:
             target = os.path.join(d, "img", "pricing")

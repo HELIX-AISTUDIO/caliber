@@ -1,6 +1,6 @@
 {
   "checkedAt": "2026-12-09",
-  "scopeNote": "收录 AI 视频与视觉创意平台的创作大赛、黑客松、挑战赛与影展，记录赛程时间、奖池权益、参赛规则与官方出处，不参与会员积分单价核算。",
+  "scopeNote": "按官方平台分排汇总 AI 视频与创意平台的当前及往期赛事、黑客松与影展，不参与会员积分单价核算。",
   "categories": {
     "hackathon": {
       "label": "黑客松",
@@ -12,7 +12,7 @@
     },
     "challenge": {
       "label": "挑战赛",
-      "desc": "平台专项选题、移动端或生态扶持赛"
+      "desc": "平台专项选题、周赛或生态扶持计划"
     },
     "festival": {
       "label": "影展 / 电影节",
@@ -39,458 +39,1044 @@
       "region": "global"
     }
   },
+  "platformHubs": {
+    "Tapnow": { "label": "TapNow 竞技场", "url": "https://app.tapnow.ai/arena" },
+    "libtv": { "label": "LibTV 挑战赛中心", "url": "https://www.liblib.tv/activity" },
+    "Higgsfield": { "label": "Higgsfield 比赛中心", "url": "https://higgsfield.ai/zh/community/contests" },
+    "即梦": { "label": "即梦 AI 短剧工作室", "url": "https://jimeng.jianying.com/ai-tool/novel" },
+    "可灵": { "label": "WaytoAGI 活动中心", "url": "https://www.waytoagi.com/industry-events" },
+    "Runway": { "label": "Runway AI Festival", "url": "https://aif.runwayml.com/" },
+    "PixVerse": { "label": "PixVerse 挑战赛", "url": "https://app.pixverse.ai/challenge/pixlight/winners" },
+    "RunningHub RHTV": { "label": "RunningHub 官网", "url": "https://www.runninghub.cn/" },
+    "Seko": { "label": "商汤 Seko 平台", "url": "https://seko.sensetime.com/explore" }
+  },
+  "platformOrder": [
+    "Tapnow",
+    "libtv",
+    "Higgsfield",
+    "即梦",
+    "可灵",
+    "Runway",
+    "PixVerse",
+    "RunningHub RHTV",
+    "Seko"
+  ],
   "events": [
     {
-      "id": "higgsfield-runtime-2026",
-      "platform": "Higgsfield",
-      "title": "RUN:TIME 48 小时黑客松",
-      "visual": {
-        "theme": "higgs-runtime",
-        "kicker": "黑 客 松",
-        "display": "RUN:TIME",
-        "subtitle": "单人 48 小时 AI 影片黑客松，开赛公布命题并在平台内全流程生成。",
-        "watermark": "48H",
-        "prizeSub": "5 名大奖各 $50K · 50 名奖项各 $5K",
-        "specShort": "45–90 秒 · 16:9 横屏或方屏",
-        "toolShort": "全程 Higgsfield 内生成（含音画）· 加水印发 X",
-        "scheduleShort": [
-          { "t": "12-07 20:00", "d": "公布命题开赛" },
-          { "t": "12-09 19:59", "d": "提交截止（11:59 UTC）" },
-          { "t": "12-12", "d": "评审并公布结果" }
-        ]
-      },
-      "category": "hackathon",
-      "format": "线上 · 个人赛",
+      "id": "tapnow-xhs-short-film-2026",
+      "platform": "Tapnow",
+      "coHost": "小红书",
+      "title": "TapNow × 小红书年度短电影节",
+      "category": "festival",
+      "cover": "img/events/tapnow-xhs-short-film-2026.webp",
+      "rewards": ["100万积分+5万基金", "千万级小红书流量"],
+      "format": "线上 · 旗舰赛",
       "entryFee": "免费",
-      "region": "全球开放",
+      "region": "中国大陆及线上",
       "checkedAt": "2026-12-09",
-      "startsAt": "2026-12-07T12:00:00Z",
-      "endsAt": "2026-12-09T11:59:00Z",
+      "startsAt": "2026-11-16T16:00:00Z",
+      "endsAt": "2026-12-31T15:59:59Z",
       "deadlineBasis": "exact",
-      "deadlineNote": "以官网 Official Rules 为准：2026-12-07 12:00 UTC 开赛、2026-12-09 11:59 UTC（北京时间 12-09 19:59）提交截止，12-09–12-12 评审并于 12-12 公布结果（注：官网头图倒计时绑定了整场活动结束时间 12-13 12:00 UTC，投稿须以 12-09 11:59 UTC 为准）",
-      "prize": "$500,000 总奖池",
-      "prizeShort": "$500,000",
-      "prizeDetail": "5 名 Hackathon Winners 各 $50,000 + 50 名 Hackathon Awards 各 $5,000（共 55 个获奖席位）",
-      "summary": "单人 48 小时 AI 短片极限黑客松。开赛时揭晓命题约束，要求全程在 Higgsfield 竞赛项目内完成画面、配乐与配音。",
-      "specs": "45–90 秒成片，横屏（16:9）或方屏",
-      "tools": "画面、音乐、人声与对白须全流程在 Higgsfield Contest Project / Cinema Studio 内由 AI 生成",
-      "eligibility": "全球个人创作者，免费参与",
-      "submission": "加指定水印后公开发布至 X（附 Made in @higgsfield），并在 Higgsfield 竞赛控制台回填提交",
+      "deadlineNote": "TapNow 竞技场官方时间：2026-11-17 00:00 至 2026-12-31 23:59（北京时间）",
+      "prize": "100万积分 + 5万元创作基金 + 每周千万小红书官方流量",
+      "prizeShort": "100万积分+5万基金",
+      "prizeDetail": "TapNow 联合小红书年度短电影节奖项特别加码：100 万 TapNow 积分、5 万元创作基金与每周千万级小红书官方流量扶持",
+      "summary": "TapNow 独家联动小红书年度短电影节，面向全球创作者征集年度原创 AI 短电影。",
+      "specs": "单集不少于 2 分钟的原创短电影",
+      "tools": "至少 20% 的内容须在 TapNow 完成制作",
+      "eligibility": "所有小红书及 TapNow 创作者免费参加",
+      "submission": "在小红书带 #年度短电影节 与 #TapNow创作者成长计划 发布，并将同一作品投稿至 TapNow 竞技场",
       "timeline": [
-        { "date": "2026-12-07 20:00", "label": "公布命题并开赛（12:00 UTC）" },
-        { "date": "2026-12-09 19:59", "label": "48 小时提交截止（Official Rules：12-09 11:59 UTC）" },
-        { "date": "2026-12-09 至 12-12", "label": "官方创意委员会评审期" },
-        { "date": "2026-12-12", "label": "公布获奖结果" }
+        { "date": "2026-11-17 00:00", "label": "作品征集开启" },
+        { "date": "2026-12-31 23:59", "label": "投稿截止（北京时间）" },
+        { "date": "截稿后", "label": "联合评审与获奖公布" }
       ],
       "rules": [
-        "开赛时公布具体创作命题与必含元素（如本轮开赛简报要求画面中融入绿色元素），须严格按命题落地。",
-        "须在 Higgsfield 平台内创建专属 Contest Project 完成制作，所有视觉素材、配乐与人声均须为平台内 AI 生成。",
-        "最终成片需保留指定水印并在 X 平台公开分享，同时将作品链接回填至 Higgsfield 竞赛控制台方视为有效提交。"
+        "必须在小红书平台带指定双话题 #年度短电影节 和 #TapNow创作者成长计划 发布，并同步投稿至 TapNow 竞技场。",
+        "作品单集时长须不少于 2 分钟，且成片至少 20% 的内容使用 TapNow 制作。"
       ],
       "sources": [
-        { "label": "Higgsfield RUN:TIME 官方活动页", "cta": "直达活动页", "url": "https://higgsfield.ai/zh/contests/runtime-contest" },
-        { "label": "Higgsfield 赛事总览", "url": "https://higgsfield.ai/zh/community/contests" }
+        { "label": "TapNow 活动页", "url": "https://app.tapnow.ai/event/82" }
       ]
     },
     {
-      "id": "kling-image4-beyond-interface",
-      "platform": "可灵",
-      "coHost": "WaytoAGI",
-      "title": "Kling Image 4.0「界面之外」创作大赛",
-      "visual": {
-        "theme": "kling-beyond",
-        "kicker": "KLING IMAGE 4.0",
-        "display": "界面之外",
-        "subtitle": "WaytoAGI 联合可灵推出，探索原生 8K 直出、长文本排版与多图一致性。",
-        "watermark": "8K",
-        "prizeSub": "具体奖项与细则见 WaytoAGI 主页公示",
-        "specShort": "高分辨率图片为主 · 可附社媒视频链接",
-        "toolShort": "基于 Kling Image 4.0 创作 · 题材风格自定",
-        "scheduleShort": [
-          { "t": "11-18", "d": "开放线上征集" },
-          { "t": "12-13", "d": "投稿截止（北京时间）" }
-        ]
-      },
+      "id": "tapnow-yangwang-peak-2026",
+      "platform": "Tapnow",
+      "coHost": "仰望汽车",
+      "title": "仰望汽车 × TapNow「始于仰望」巅峰赛",
       "category": "contest",
-      "format": "线上 · 个人 / 团队",
-      "entryFee": "免费",
-      "region": "全球开放",
-      "checkedAt": "2026-12-08",
-      "startsAt": "2026-11-18T00:00:00+08:00",
-      "endsAt": "2026-12-14T00:00:00+08:00",
-      "deadlineBasis": "day",
-      "deadlineNote": "官方公布活动时间为 11-18 至 12-13，按北京时间次日零点归档",
-      "prize": "见官网实时公示",
-      "prizeShort": "见官网公示",
-      "prizeDetail": "具体奖项金额与评审细则以 WaytoAGI 赛事主页当期公示为准",
-      "summary": "WaytoAGI 联合可灵 AI 推出的 Kling Image 4.0 专题创作赛，鼓励跳脱物理与数字界面限制，探索高分辨率、长文本渲染与跨图一致性视觉表达。",
-      "specs": "图片创作为主；欢迎同步提交关联视频（需附社媒发布链接与对应图片材料）",
-      "tools": "须基于可灵 Kling Image 4.0 创作，题材、画面主体与风格完全自定",
-      "eligibility": "全球 AI 创作者、设计爱好者与开发者，不限专业背景",
-      "submission": "在 WaytoAGI 官方赛事页面提交图片材料；含视频作品需先发社媒再回填链接",
+      "cover": "img/events/tapnow-yangwang-peak-2026.webp",
+      "rewards": ["40万现金奖池", "300万 Tapies"],
+      "format": "线下共创 + 线上制作 · 团队赛",
+      "entryFee": "免费（遴选 25 支团队）",
+      "region": "中国大陆",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-11-27T00:00:00+08:00",
+      "endsAt": "2026-12-27T15:59:59Z",
+      "deadlineBasis": "exact",
+      "deadlineNote": "官方报名已开启，12-12 00:00 开放正式投稿，2026-12-27 23:59（北京时间）截稿",
+      "prize": "40万元现金奖金池 + 300万 Tapies 奖励积分 + 20万算力/队",
+      "prizeShort": "40万现金 + 300万积分",
+      "prizeDetail": "40 万元现金奖金池、300 万 Tapies 奖励积分，每支入选团队额外获 20 万 Tapies 赛事算力支持",
+      "summary": "仰望汽车四周年联合 TapNow 发起的 AI 影像巅峰赛，遴选 25 支创作团队围绕 5 大车型赛道开展 2 天线下体验共创与约 2 周线上制作。",
+      "specs": "围绕 5 大仰望车型方向创作 AI 品牌叙事影片",
+      "tools": "入选团队使用 TapNow 平台及官方提供的 20 万 Tapies/队专属算力制作",
+      "eligibility": "面向 AIGC 影像创作团队公开报名遴选 25 支队伍",
+      "submission": "先在 TapNow 活动页报名遴选，入围后于 12-12 至 12-27 完成线上制作并提交",
       "timeline": [
-        { "date": "2026-11-18", "label": "开放线上征集" },
-        { "date": "2026-12-13", "label": "投稿截止日（北京时间）" }
+        { "date": "2026-11-27 起", "label": "开启团队报名与遴选（25 支队伍）" },
+        { "date": "2026-12-12 00:00", "label": "作品征集通道正式开放" },
+        { "date": "2026-12-27 23:59", "label": "投稿截止（北京时间）" }
       ],
       "rules": [
-        "作品围绕「界面之外」主题自由发挥，鼓励结合 Kling Image 4.0 原生高分辨率直出、长文本排版渲染及多图角色/场景一致性能力。",
-        "同时欢迎结合视频延伸创作，但须将视频公开发布至社交媒体并在投稿表单回填链接，连同图片原材一并提交。",
-        "奖金与评审细则由主办方在赛事主页实时更新，参赛前请核对当期公告。"
+        "遴选 25 支团队围绕仰望 5 大车型方向创作，含 2 天线下体验共创脚本及约 2 周线上制作周期。",
+        "每支入选团队享有 20 万 Tapies 赛事专属算力补贴，总激励含 40 万元现金与 300 万 Tapies 积分。"
       ],
       "sources": [
-        { "label": "WaytoAGI「界面之外」赛事页", "cta": "直达活动页", "url": "https://hackathon.waytoagi.com/c/kling-image4" },
-        { "label": "可灵 AI 创作台", "url": "https://klingai.com/app/" }
+        { "label": "TapNow 活动页", "url": "https://app.tapnow.ai/event/81" }
+      ]
+    },
+    {
+      "id": "tapnow-xhs-core-2026",
+      "platform": "Tapnow",
+      "coHost": "小红书",
+      "title": "TapNow × 小红书｜AI短电影CORE计划",
+      "category": "challenge",
+      "cover": "img/events/tapnow-xhs-core-2026.webp",
+      "rewards": ["单条3万曝光起", "双话题扶持"],
+      "format": "线上 · 日常赛",
+      "entryFee": "免费",
+      "region": "中国大陆及线上",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-11-29T16:00:00Z",
+      "endsAt": "2027-01-10T15:59:59Z",
+      "deadlineBasis": "exact",
+      "deadlineNote": "TapNow 竞技场官方时间：2026-11-30 00:00 至 2027-01-10 23:59（北京时间）",
+      "prize": "单条作品 3 万曝光起 + 联合作者扶持",
+      "prizeShort": "单条3万曝光起",
+      "prizeDetail": "小红书双话题额外流量激励（单条 3 万曝光起，分批发放）与联合作者长期扶持",
+      "summary": "TapNow 与小红书共建的系列 AI 短电影创作计划，邀请创作者围绕同一核心世界观展开多部短电影创作。",
+      "specs": "围绕同一创作内核的系列 AI 短电影作品",
+      "tools": "结合 TapNow 平台创作并同步小红书发布",
+      "eligibility": "所有小红书及 TapNow 创作者免费参加",
+      "submission": "小红书发布时同时带 #AI短电影CORE计划 和 #TapNow创作者成长计划，并在 TapNow 竞技场提交",
+      "timeline": [
+        { "date": "2026-11-30 00:00", "label": "计划启动与投稿开启" },
+        { "date": "2027-01-10 23:59", "label": "投稿截止（北京时间）" }
+      ],
+      "rules": [
+        "作品需围绕同一核心世界观或创作设定展开系列化短电影创作。",
+        "须同时带指定双话题发布至小红书并同步投稿至 TapNow 竞技场，方可享受 3 万曝光起流量激励。"
+      ],
+      "sources": [
+        { "label": "TapNow 活动页", "url": "https://app.tapnow.ai/event/83" }
+      ]
+    },
+    {
+      "id": "tapnow-isfvf-48h-2026",
+      "platform": "Tapnow",
+      "coHost": "北京电影学院 ISFVF",
+      "title": "25th ISFVF AIGC 48小时极限创作赛",
+      "category": "hackathon",
+      "cover": "img/events/tapnow-isfvf-48h-2026.webp",
+      "rewards": ["四星级奖项&证书", "160万 Tapies"],
+      "alwaysLive": true,
+      "ongoingLabel": "进行中",
+      "format": "定向邀请 · 48小时赛",
+      "entryFee": "定向邀请",
+      "region": "中国大陆",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-11-25T07:00:00Z",
+      "endsAt": "2026-11-28T15:59:00Z",
+      "deadlineBasis": "exact",
+      "deadlineNote": "TapNow 竞技场当前专区持续开放展示中（48 小时集中征集窗口为 11-25 至 11-28）",
+      "prize": "四个星级奖项&证书 + 160万Tapies算力 + 40万激励积分",
+      "prizeShort": "四星级奖项 + 200万积分",
+      "prizeDetail": "北京电影学院 25th ISFVF 四个星级奖项与官方证书、160 万 Tapies 赛事算力支持及 40 万 Tapies 赛事激励积分",
+      "summary": "北京电影学院第 25 届国际学生影视作品展（ISFVF）数媒学院联合 TapNow 发起的 48 小时 AIGC 极限创作赛。",
+      "specs": "48 小时限时完成 AI 影像短片作品",
+      "tools": "依托 TapNow 平台及 160 万 Tapies 赛事专属算力完成",
+      "eligibility": "北京电影学院组委会与数媒学院定向邀请参赛团队",
+      "submission": "通过 TapNow 竞技场专属活动页提交与展映",
+      "timeline": [
+        { "date": "2026-11-25 15:00", "label": "48 小时极限创作开赛" },
+        { "date": "2026-11-28 23:59", "label": "集中提交截止（当前专区展示与评审中）" }
+      ],
+      "rules": [
+        "由北京电影学院组委会及数字媒体学院联合 TapNow 举办的定向邀请制 48 小时极限创作赛。",
+        "官方当前在 TapNow 竞技场「当前活动」专区持续展示参赛作品与评审动态。"
+      ],
+      "sources": [
+        { "label": "TapNow 活动页", "url": "https://app.tapnow.ai/event/79" }
+      ]
+    },
+    {
+      "id": "tapnow-chroma-s2-2026",
+      "platform": "Tapnow",
+      "coHost": "Chroma Awards",
+      "title": "Chroma Awards Season 2 × TapNow",
+      "category": "festival",
+      "cover": "img/events/tapnow-chroma-s2-2026.webp",
+      "rewards": ["Chroma $450K+", "500K Tapies"],
+      "format": "线上 · 全球多赛道",
+      "entryFee": "免费",
+      "region": "全球开放",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-10-15T16:00:00Z",
+      "endsAt": "2027-01-08T07:45:00Z",
+      "deadlineBasis": "exact",
+      "deadlineNote": "TapNow 竞技场官方截止时间：2027-01-08 07:45 UTC（北京时间 2027-01-08 15:45）",
+      "prize": "Chroma 全球总奖池 $450,000+ · TapNow 专项 $2,250 + 500K Tapies",
+      "prizeShort": "Chroma $450K+ · 500K分",
+      "prizeDetail": "Chroma 全球总奖池超 $450,000；TapNow 专项奖合计 $2,250（第一名 $1,000、第二名 $750、第三名 $500）及 500K Tapies 积分",
+      "summary": "全球顶级 AI 创意大奖 Chroma Awards 第二季联动 TapNow，使用 TapNow 创作可同时角逐全球总奖池与 TapNow 现金及积分专项奖。",
+      "specs": "支持 Chroma 全赛道 AI 影片、音乐与创意视觉作品",
+      "tools": "使用 TapNow 创作并同步提交至 TapTV Arena 即可参与 TapNow 专项奖",
+      "eligibility": "全球 AI 创作者与团队免费参加",
+      "submission": "完成作品后在 Chroma 官方及 TapNow 竞技场双边提交",
+      "timeline": [
+        { "date": "2026-10-16", "label": "Season 2 全球征集启动" },
+        { "date": "2027-01-08 15:45", "label": "投稿截止（北京时间）" },
+        { "date": "2027-01-21 / 02-11", "label": "入围公示与颁奖" }
+      ],
+      "rules": [
+        "使用 TapNow 创作并参与 Chroma 全赛道，同时在 TapTV Arena 提交即可叠加角逐 TapNow 专项奖金与 500K Tapies。",
+        "专项奖前 3 名分别为 $1,000、$750、$500 现金奖励。"
+      ],
+      "sources": [
+        { "label": "TapNow 活动页", "url": "https://app.tapnow.ai/event/74" }
       ]
     },
     {
       "id": "tapnow-metamorph-winter-2026",
       "platform": "Tapnow",
       "coHost": "MetaMorph",
-      "title": "MetaMorph × TapNow AI 短片赛（冬季赛）",
-      "visual": {
-        "theme": "tapnow-arena",
-        "kicker": "TAPNOW ARENA · WINTER",
-        "display": "MetaMorph",
-        "subtitle": "MetaMorph AI Award 2027 冬季分站赛，入围作品直通年度总决赛。",
-        "watermark": "ARENA",
-        "prizeSub": "冠军 £500 + 2 万分 · 亚军 1 万分 · 晋级总评",
-        "specShort": "30 秒–10 分钟原创 AI 短片",
-        "toolShort": "≥50% 由 TapNow 生成 · 须公开画布核验",
-        "scheduleShort": [
-          { "t": "10-29", "d": "冬季赛开放征集" },
-          { "t": "12-30 23:59", "d": "冬季赛截稿" },
-          { "t": "2027 年", "d": "四季优胜进总评" }
-        ]
-      },
+      "title": "MetaMorph × TapNow AI 电影创作赛｜冬季赛",
       "category": "contest",
+      "cover": "img/events/tapnow-metamorph-winter-2026.webp",
+      "rewards": ["£500 + 2万分", "晋级年度总评"],
       "format": "线上 · 个人 / 团队",
       "entryFee": "免费",
       "region": "全球开放",
-      "checkedAt": "2026-12-08",
-      "startsAt": "2026-10-29T17:00:00Z",
-      "endsAt": "2026-12-30T15:59:00Z",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-10-30T00:00:00Z",
+      "endsAt": "2026-12-30T23:59:00Z",
       "deadlineBasis": "exact",
-      "deadlineNote": "TapNow 活动页标示 12-30 15:59（UTC 换算为北京时间 12-30 23:59，以活动页实时倒计时为准）",
-      "prize": "£500 现金 + 20,000 Tapies",
-      "prizeShort": "£500 + 2 万分",
-      "prizeDetail": "冬季赛冠军 £500 + 20,000 Tapies，亚军 10,000 Tapies；入围作品晋级 MetaMorph AI Award 2027 总评",
-      "summary": "MetaMorph AI Award 2027 全年四季分站赛之一，邀请创作者在公开画布中完成原创 AI 短片并角逐年度总决赛席位。",
-      "specs": "30 秒至 10 分钟原创短片",
-      "tools": "成片至少 50% 须由 TapNow 生成，且创作画布必须设为 Public 供评审核验",
-      "eligibility": "全球创作者，四季分站赛免费参与",
-      "submission": "可通过 FilmFreeway 了解与登记，但所有有效参赛作品必须在截止前经 TapNow Arena 正式提交",
+      "deadlineNote": "TapNow 活动页官方时间：2026-10-30 00:00 UTC 至 2026-12-30 23:59 UTC（北京时间 12-31 07:59）",
+      "prize": "冠军 £500 + 20,000 Tapies · 亚军 10,000 Tapies",
+      "prizeShort": "£500 + 2万分",
+      "prizeDetail": "冠军 1 名获 £500 英镑现金 + 20,000 Tapies，亚军获 10,000 Tapies；优胜作品直接晋级 MetaMorph AI Award 2027 年度总评",
+      "summary": "主题「A STORY YET UNTOLD｜尚未讲述的故事」，MetaMorph AI Award 2027 冬季分站赛，题材与风格不限。",
+      "specs": "30 秒至 10 分钟原创 AI 影片",
+      "tools": "成片至少 50% 由 TapNow 生成，且创作画布须设为 Public 供核验",
+      "eligibility": "全球个人与团队创作者，免费参与",
+      "submission": "截止前在 TapNow 竞技场正式提交（仅在 FilmFreeway 登记不视为完成提交）",
       "timeline": [
-        { "date": "2026-10-29", "label": "冬季赛开启征集" },
-        { "date": "2026-12-30 23:59", "label": "冬季赛投稿截止（英文页示 15:59）" },
-        { "date": "2027 年", "label": "四季入围作品进入年度总评" }
+        { "date": "2026-10-30", "label": "冬季赛征集启动" },
+        { "date": "2026-12-31 07:59", "label": "投稿截止（12-30 23:59 UTC）" },
+        { "date": "2027 年", "label": "四季优胜者进入年度总评" }
       ],
       "rules": [
-        "作品必须为原创，长度控制在 30 秒至 10 分钟之间。",
-        "成片内容至少 50% 使用 TapNow 生成；用于创作的 TapNow 画布须设置为公开（Public），以便组委会核验制作过程。",
-        "仅在 FilmFreeway 登记不视为完成参赛，须在截止时间前于 TapNow Arena 活动页提交完整作品。"
+        "围绕「A STORY YET UNTOLD｜尚未讲述的故事」创作 30 秒至 10 分钟原创 AI 短片。",
+        "至少 50% 画面须由 TapNow 生成，且须公开创作画布供评审核验。"
       ],
       "sources": [
-        { "label": "TapNow Arena 官方活动页", "cta": "直达活动页", "url": "https://app.tapnow.ai/event/72" }
+        { "label": "TapNow 活动页", "url": "https://app.tapnow.ai/event/72" }
       ]
     },
     {
-      "id": "libtv-drama-theater-2026",
-      "platform": "libtv",
-      "title": "「抓马剧场」AI 短剧创作挑战赛",
-      "visual": {
-        "theme": "libtv-drama",
-        "kicker": "LIBTV · AI 短剧计划",
-        "display": "抓马剧场",
-        "subtitle": "联合短剧版权方开放 50 万+ 热门 IP 库，重点扶持强剧情 AI 短剧与漫剧。",
-        "watermark": "DRAMA",
-        "prizeSub": "最高 15 万现金 + 15 万积分 · 2000 万积分池",
-        "specShort": "短片/剧情短剧/漫剧 · 可交剧本或概念片",
-        "toolShort": "基于 LibTV 平台创作 · 面向团队与工作室",
-        "scheduleShort": [
-          { "t": "11-20", "d": "首期招募启动" },
-          { "t": "12-31", "d": "首期征集截止" }
-        ]
-      },
-      "category": "challenge",
-      "format": "线上 · 创作者 / 工作室",
+      "id": "tapnow-rooftop-hackathon-2026",
+      "platform": "Tapnow",
+      "coHost": "对胃口文化",
+      "title": "对胃口·天台AI创作黑客松｜比赛专区官方说明",
+      "category": "hackathon",
+      "cover": "img/events/tapnow-rooftop-hackathon-2026.webp",
+      "rewards": ["3万 TapNow 积分", "每队2万积分"],
+      "alwaysLive": true,
+      "ongoingLabel": "进行中",
+      "format": "20 支队伍限时赛",
       "entryFee": "免费",
-      "region": "海内外团队",
-      "checkedAt": "2026-12-08",
-      "startsAt": "2026-11-20T00:00:00+08:00",
-      "endsAt": "2027-01-01T00:00:00+08:00",
-      "deadlineBasis": "day",
-      "deadlineNote": "官方公布活动时间为 11-20 至 12-31，按北京时间次日零点归档",
-      "prize": "单部最高 ¥30 万激励",
-      "prizeShort": "最高 ¥30 万",
-      "prizeDetail": "单部爆款最高 ¥15 万现金 + ¥15 万等值积分；总计 2,000 万 LibTV 积分池及 50 万+ 册合作 IP 库",
-      "summary": "LibTV 联合短剧版权方推出的 AI 短剧首期招募与创作挑战赛，开放热门 IP 授权资源，重点发掘强剧情短剧与漫剧项目。",
-      "specs": "影视短片、剧情短剧、AI 漫剧、仿真人剧（支持提交剧本改编、概念片或成片企划）",
-      "tools": "基于 LibTV 平台创作与提交",
-      "eligibility": "国内短剧机构、海外本土团队、出海工作室及具备短剧制作能力的 AI 创作者",
-      "submission": "通过 LibTV 官网挑战赛专区报名并提交企划或作品，通过审核后对接 IP 与宣发扶持",
+      "region": "中国大陆",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-06-01T04:00:00Z",
+      "endsAt": "2026-10-12T15:59:59Z",
+      "deadlineBasis": "exact",
+      "deadlineNote": "TapNow 竞技场当前专区持续开放中（集中开放期 10-05 至 10-12）",
+      "prize": "30,000 TapNow 积分 + 每队 20,000 算力积分",
+      "prizeShort": "3万积分 + 2万/队",
+      "prizeDetail": "总奖池 30,000 TapNow 积分（设最佳传播奖等），TapNow 为 20 支参赛队伍独家赞助每队 20,000 TapNow 算力积分",
+      "summary": "对胃口文化主办、TapNow 独家算力赞助，聚焦 AI 内容传播，20 支队伍围绕「如何让作品被看见、被讨论、被转发」限时创作短片。",
+      "specs": "现场限时创作传播向 AI 短片",
+      "tools": "TapNow 提供独家每队 20,000 积分算力支持",
+      "eligibility": "20 支入围创作团队",
+      "submission": "在 TapNow 比赛专区提交与展映",
       "timeline": [
-        { "date": "2026-11-20", "label": "首期招募与挑战赛启动" },
-        { "date": "2026-12-31", "label": "首期征集截止日（北京时间）" }
+        { "date": "2026-10-05 至 10-12", "label": "比赛专区集中提交期" },
+        { "date": "当前", "label": "TapNow 竞技场专区持续开放浏览" }
       ],
       "rules": [
-        "重点面向剧情向 AI 短剧、AI 漫剧与仿真人剧创作者及机构团队，支持选用官方提供的热门 IP 库进行改编。",
-        "爆款激励由现金与等值平台积分共同构成，并配套商单推荐与宣发资源扶持。",
-        "具体立项审核标准、分账及版权合作条款以 LibTV 官网活动专区细则为准。"
+        "核心主题聚焦 AI 内容传播力，探讨如何让短片被看见、被讨论与被转发。",
+        "TapNow 竞技场当前仍在「当前活动」区保留该比赛专区与官方作品展映。"
       ],
       "sources": [
-        { "label": "LibTV「抓马剧场」活动详情页", "cta": "直达活动页", "url": "https://www.liblib.tv/activity/76" },
+        { "label": "TapNow 活动页", "url": "https://app.tapnow.ai/event/32" }
+      ]
+    },
+    {
+      "id": "tapnow-jingrui-2026",
+      "platform": "Tapnow",
+      "coHost": "虎鲸文娱 · 优酷",
+      "title": "鲸锐 AI 创作大赛",
+      "category": "contest",
+      "cover": "img/events/tapnow-jingrui-2026.webp",
+      "rewards": ["1000万总奖金", "1015万积分"],
+      "format": "线上 · 大型综合赛",
+      "entryFee": "免费",
+      "region": "全球开放",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-09-17T02:00:00Z",
+      "endsAt": "2026-11-22T15:59:00Z",
+      "deadlineBasis": "exact",
+      "deadlineNote": "2026-11-22 23:59（北京时间）已截稿，当前处于评审阶段（12 月中下旬公布结果）",
+      "prize": "人民币 1000 万元总奖金 · 单项最高 200 万",
+      "prizeShort": "¥1000 万总奖金",
+      "prizeDetail": "总奖金 ¥1,000 万（单项最高 ¥200 万），叠加 TapNow 生态积分激励超 1,000 万（启动 100 万 + 提交 450 万 + 入围 265 万 + 人才奖 200 万）",
+      "summary": "虎鲸文娱主办、优酷独家展映、TapNow 独家 AIGC 生态合作的千万级 AI 影像创作大赛，现已截稿进入评审。",
+      "specs": "AI 叙事短片与精品影像作品",
+      "tools": "TapNow 担任独家 AIGC 生态合作伙伴",
+      "eligibility": "全球 AI 创作者与制作团队",
+      "submission": "已于 11-22 截稿（须在鲸锐官网与 TapNow 双边完成提交）",
+      "timeline": [
+        { "date": "2026-09-17", "label": "大赛启动" },
+        { "date": "2026-11-22 23:59", "label": "征稿截止（评审中）" },
+        { "date": "2026-12-18", "label": "预计终审与公示期" }
+      ],
+      "rules": [
+        "已于 11 月 22 日截稿进入评审环节，保留作大型商业 AI 赛事奖金与赛制参考。"
+      ],
+      "sources": [
+        { "label": "TapNow 活动页", "url": "https://app.tapnow.ai/event/69" }
+      ]
+    },
+    {
+      "id": "tapnow-la-filmathon-2026",
+      "platform": "Tapnow",
+      "title": "LA AI Filmathon｜48小时 AI 电影创作挑战",
+      "category": "hackathon",
+      "cover": "img/events/tapnow-la-filmathon-2026.webp",
+      "rewards": ["48小时电影冲刺", "洛杉矶周末赛"],
+      "format": "周末 48 小时赛",
+      "entryFee": "免费",
+      "region": "洛杉矶及线上",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-11-20T05:30:00Z",
+      "endsAt": "2026-11-22T23:10:00Z",
+      "deadlineBasis": "exact",
+      "deadlineNote": "已于 2026-11-22 结束",
+      "prize": "LA AI Filmathon 官方奖项与展映",
+      "prizeShort": "48h 电影挑战",
+      "prizeDetail": "一个周末从创意到成片的 48 小时 AI 电影极限冲刺赛",
+      "summary": "「一个周末，从创意到成片」洛杉矶 48 小时 AI 电影创作黑客松，已圆满收官。",
+      "specs": "48 小时完成原创 AI 电影短片",
+      "tools": "通过 TapNow 竞技场提交与展示",
+      "eligibility": "AI 影像创作者与团队",
+      "submission": "已于 11 月 22 日截稿完赛",
+      "timeline": [
+        { "date": "2026-11-20", "label": "开赛" },
+        { "date": "2026-11-22", "label": "48 小时截稿完赛" }
+      ],
+      "rules": [
+        "已完赛归档，可在 TapNow 竞技场回看活动说明与参赛作品。"
+      ],
+      "sources": [
+        { "label": "TapNow 活动页", "url": "https://app.tapnow.ai/event/76" }
+      ]
+    },
+    {
+      "id": "libtv-happywan-drama-2026",
+      "platform": "libtv",
+      "coHost": "HappyWan",
+      "title": "LibTV × HappyWan 中国人给全世界做剧大赛",
+      "category": "contest",
+      "cover": "img/events/libtv-happywan-drama-2026.webp",
+      "rewards": ["30万元创作激励", "金奖 ¥20,000"],
+      "format": "线上 · 五大赛道",
+      "entryFee": "免费",
+      "region": "全球开放",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-12-08T00:00:00+08:00",
+      "endsAt": "2027-01-08T00:00:00+08:00",
+      "deadlineBasis": "day",
+      "deadlineNote": "官方作品征集期为 2026-12-08 00:00 至 2027-01-07 23:59（北京时间）",
+      "prize": "30 万元总创作激励（奖项现金 10 万 + 社媒激励等）",
+      "prizeShort": "30万元创作激励",
+      "prizeDetail": "总激励 30 万元；奖项评审池 10 万元（世界入戏金奖 1 名 ¥20,000、银奖 2 名各 ¥10,000、铜奖 3 名及佳作奖），另设社媒激励与 HappyWan 亿级流量池",
+      "summary": "「一开口，让全世界入戏」LibTV 联合 HappyWan 推出的五大赛道全球做剧大赛，硬性要求使用 HappyWan 模型生成画面与角色对白。",
+      "specs": "时长 ≥ 30 秒，分辨率 ≥ 720P，横竖屏均可",
+      "tools": "必须在 LibTV 使用 HappyWan 模型生成画面与对白，保留生成记录并公开对应画布",
+      "eligibility": "全球 AI 短剧与影像创作者，免费参加",
+      "submission": "完成 LibTV 站内投稿并在不少于 2 个不同社媒平台（默认抖音 + 小红书）带指定话题发布，1-08 至 1-14 申报社媒激励",
+      "timeline": [
+        { "date": "2026-12-08", "label": "五大赛道全面开启" },
+        { "date": "2027-01-07 23:59", "label": "作品征集截止（北京时间）" },
+        { "date": "2027-01-15 至 01-21", "label": "作品评审与数据核验" }
+      ],
+      "rules": [
+        "画面及角色对白必须由 LibTV 内 HappyWan 模型生成，须保留可核验记录并公开画布。",
+        "视频须含 HappyWan 水印或落版标注，并带 #快乐创作玩把大的 #LibTV创作者成长计划 #抓马剧场 发布至至少 2 个社媒平台。"
+      ],
+      "sources": [
+        { "label": "LibTV 活动详情页", "url": "https://www.liblib.tv/activity/80" },
+        { "label": "LibTV 全部挑战赛", "url": "https://www.liblib.tv/activity" }
+      ]
+    },
+    {
+      "id": "libtv-vogue-partner-2026",
+      "platform": "libtv",
+      "coHost": "VOGUE",
+      "title": "LibTV × VOGUE 影像合伙人计划",
+      "category": "contest",
+      "cover": "img/events/libtv-vogue-partner-2026.webp",
+      "rewards": ["10万元现金奖池", "100万 LibTV 积分"],
+      "format": "线上 · 竖屏三大单元",
+      "entryFee": "免费",
+      "region": "国内及线上",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-12-02T00:00:00+08:00",
+      "endsAt": "2026-12-21T00:00:00+08:00",
+      "deadlineBasis": "day",
+      "deadlineNote": "官方作品征集时间为 2026-12-02 至 2026-12-20（北京时间）",
+      "prize": "100,000 元现金 + 1,000,000 LibTV 积分",
+      "prizeShort": "10万现金 + 100万积分",
+      "prizeDetail": "总奖池 10 万元现金 + 100 万 LibTV 积分（有效期 6 个月），设万物出片金/银/铜奖、APP 创作先锋奖、爆款传播奖与精选画布奖",
+      "summary": "「让想象入镜，让万物出片」LibTV 联合 VOGUE 打造三大时尚影像单元（万象造境、风格入镜、东方新叙），不限剧情/动画/时尚电影形式。",
+      "specs": "必须为竖屏（9:16），时长 ≥ 30 秒，剧情/动画/时尚电影/实验影像不限",
+      "tools": "基于 LibTV 平台创作；主要环节在 LibTV APP 完成可额外角逐 APP 创作先锋奖",
+      "eligibility": "全体 AI 影像与时尚创作者，同一作者可多单元投递不同作品",
+      "submission": "在 LibTV 活动详情页选定一个竞赛单元完成投稿",
+      "timeline": [
+        { "date": "2026-12-02", "label": "三大单元开放投稿" },
+        { "date": "2026-12-20", "label": "作品征集截止（北京时间）" },
+        { "date": "2026-12-25 至 12-28", "label": "获奖名单公示" }
+      ],
+      "rules": [
+        "视频硬性要求竖屏 9:16 画幅，时长不低于 30 秒，每个作品限选一个单元。",
+        "由 VOGUE × LibTV 联合评委团统一评选万物出片金、银、铜奖。"
+      ],
+      "sources": [
+        { "label": "LibTV 活动详情页", "url": "https://www.liblib.tv/activity/78" },
         { "label": "LibTV 全部挑战赛", "url": "https://www.liblib.tv/activity" }
       ]
     },
     {
       "id": "libtv-mobile-film-2026",
       "platform": "libtv",
-      "title": "「手机出大片」移动端创作挑战赛",
-      "visual": {
-        "theme": "libtv-mobile",
-        "kicker": "LIBTV APP · 线上挑战",
-        "display": "手机出大片",
-        "subtitle": "配合 LibTV App 移动端无限画布上线，征集手机轻量化 AI 影像大片。",
-        "watermark": "MOBILE",
-        "prizeSub": "¥20 万现金池 + 200 万+ 算力积分",
-        "specShort": "影视短片 / 广告片 / 创意美学概念片",
-        "toolShort": "须用 LibTV App 移动端画布创作并社媒发布",
-        "scheduleShort": [
-          { "t": "11-30", "d": "线上挑战开启" },
-          { "t": "2027-01-03", "d": "投稿截止日" }
-        ]
-      },
+      "title": "LibTV 手机出大片挑战赛",
       "category": "challenge",
-      "format": "线上 · 个人 / 团队",
+      "cover": "img/events/libtv-mobile-film-2026.webp",
+      "rewards": ["20万元现金池", "200万+ 积分算力"],
+      "format": "线上 · 移动端挑战",
       "entryFee": "免费",
       "region": "国内及线上",
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-09",
       "startsAt": "2026-11-30T00:00:00+08:00",
       "endsAt": "2027-01-04T00:00:00+08:00",
       "deadlineBasis": "day",
-      "deadlineNote": "官方公布活动时间为 2026-11-30 至 2027-01-03，按北京时间次日零点归档",
-      "prize": "¥20 万现金池 + 200 万+ 积分",
-      "prizeShort": "¥20 万 + 积分",
-      "prizeDetail": "结合社媒传播热度、集赞表现与专业评审瓜分现金及算力积分",
+      "deadlineNote": "官方活动时间 2026-11-30 至 2027-01-03（北京时间）",
+      "prize": "20万元现金池 + 200万+ 积分算力",
+      "prizeShort": "20万现金 + 200万+积分",
+      "prizeDetail": "结合社媒传播热度、集赞表现与专业评审瓜分 20 万元现金池及 200 万+ 算力积分",
       "summary": "配合 LibTV App 移动端无限画布上线的跨年线上创作挑战赛，聚焦手机端轻量化影像创作。",
       "specs": "设影视短片、广告片、创意美学概念片三大方向",
       "tools": "须通过 LibTV App 移动端画布创作并发布",
       "eligibility": "全体 AI 影像创作者，免费参加",
-      "submission": "前往 LibTV 官网或 App 挑战赛专区按活动指引投稿，并按要求同步社媒传播",
+      "submission": "在 LibTV 挑战赛详情页选择「手机出大片挑战赛」标签投稿并同步社媒发布",
       "timeline": [
         { "date": "2026-11-30", "label": "线上挑战赛开启" },
         { "date": "2027-01-03", "label": "投稿截止日（北京时间）" }
       ],
       "rules": [
-        "围绕影视短片、广告片与创意美学概念片三个方向投稿，鼓励发挥移动端随时创作工作流。",
-        "综合考量作品的创意表现、技术完成度、社媒互动与专业评委意见分配 20 万元现金池及 200 万+ 积分算力。",
-        "投稿画质、时长及话题标签规范以 LibTV 活动专区当期公告为准。"
+        "围绕影视短片、广告片与创意美学概念片三大方向投稿，鼓励手机随时创作。",
+        "投稿时须在活动标签中选择「手机出大片挑战赛」。"
       ],
       "sources": [
-        { "label": "LibTV「手机出大片」活动详情页", "cta": "直达活动页", "url": "https://www.liblib.tv/activity/77" },
+        { "label": "LibTV 活动详情页", "url": "https://www.liblib.tv/activity/77" },
         { "label": "LibTV 全部挑战赛", "url": "https://www.liblib.tv/activity" }
+      ]
+    },
+    {
+      "id": "libtv-drama-theater-2026",
+      "platform": "libtv",
+      "title": "LibTV「抓马剧场」正式开场！",
+      "category": "challenge",
+      "cover": "img/events/libtv-drama-theater-2026.webp",
+      "rewards": ["最高30万激励", "50万+ IP 授权"],
+      "format": "线上 · 创作者 / 工作室",
+      "entryFee": "免费",
+      "region": "海内外团队",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-11-20T00:00:00+08:00",
+      "endsAt": "2027-01-01T00:00:00+08:00",
+      "deadlineBasis": "day",
+      "deadlineNote": "官方活动时间 2026-11-20 至 2026-12-31（北京时间）",
+      "prize": "单部爆款最高 30 万元激励 + 2,000 万积分池",
+      "prizeShort": "最高30万元激励",
+      "prizeDetail": "单部爆款最高 15 万现金 + 15 万等值积分，2,000 万 LibTV 积分池及 50 万+ 册合作 IP 库授权",
+      "summary": "LibTV 联合短剧版权方推出的 AI 短剧首期招募计划，开放热门 IP 库授权，重点扶持强剧情短剧与漫剧。",
+      "specs": "影视短片、剧情短剧、AI 漫剧、仿真人剧（支持剧本改编/概念片/成片企划）",
+      "tools": "基于 LibTV 平台创作与提交",
+      "eligibility": "国内短剧机构、出海工作室与具备短剧能力的 AI 创作者",
+      "submission": "在 LibTV 抓马剧场详情页报名并提交企划或成片",
+      "timeline": [
+        { "date": "2026-11-20", "label": "首期招募启动" },
+        { "date": "2026-12-31", "label": "首期征集截止（北京时间）" }
+      ],
+      "rules": [
+        "支持选用官方提供的 50 万+ 册合作 IP 进行改编，通过审核后获 IP 授权与商单宣发扶持。"
+      ],
+      "sources": [
+        { "label": "LibTV 活动详情页", "url": "https://www.liblib.tv/activity/76" },
+        { "label": "LibTV 全部挑战赛", "url": "https://www.liblib.tv/activity" }
+      ]
+    },
+    {
+      "id": "libtv-tutorial-collect-2026",
+      "platform": "libtv",
+      "title": "拿手好戏，现在开课！｜LibTV 教学教程内容征集",
+      "category": "challenge",
+      "cover": "img/events/libtv-tutorial-collect-2026.webp",
+      "rewards": ["瓜分 2 万元现金", "瓜分 40 万积分"],
+      "format": "线上 · 教程内容征集",
+      "entryFee": "免费",
+      "region": "国内及线上",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-11-20T00:00:00+08:00",
+      "endsAt": "2026-12-14T00:00:00+08:00",
+      "deadlineBasis": "day",
+      "deadlineNote": "官方活动时间 2026-11-20 至 2026-12-13（北京时间）",
+      "prize": "瓜分 2 万元现金 + 40 万 LibTV 积分",
+      "prizeShort": "2万现金 + 40万积分",
+      "prizeDetail": "满足教育教学内容要求的作品等额瓜分 2 万元现金与 40 万 LibTV 积分",
+      "summary": "「把你的创作绝活分享给更多人」面向 AI 视频制作、画布工作流、创作思路讲解与产品评测类教程视频征集。",
+      "specs": "以 AI 教学教程、画布制作讲解、平台使用经验或产品评测为核心的视频",
+      "tools": "须在 LibTV 公开对应画布，且各环节展示真实工作流",
+      "eligibility": "全体 LibTV 创作者与讲师",
+      "submission": "活动开启后在 LibTV 详情页按教程类规范投稿并公开画布",
+      "timeline": [
+        { "date": "2026-11-20", "label": "教程征集开启" },
+        { "date": "2026-12-13", "label": "征集截止（北京时间）" }
+      ],
+      "rules": [
+        "仅激励「教育教学」类原创视频内容，且必须公开对应的 LibTV 制作画布。"
+      ],
+      "sources": [
+        { "label": "LibTV 活动详情页", "url": "https://www.liblib.tv/activity/75" },
+        { "label": "LibTV 全部挑战赛", "url": "https://www.liblib.tv/activity" }
+      ]
+    },
+    {
+      "id": "libtv-mobile-hackathon-bj-2026",
+      "platform": "libtv",
+      "coHost": "跳海酒吧 · 火山引擎",
+      "title": "LibTV「首届手机AI黑客松」（北京站）",
+      "category": "hackathon",
+      "cover": "img/events/libtv-mobile-hackathon-bj-2026.webp",
+      "rewards": ["金奖 iPhone+5万分", "人气奖公示中"],
+      "format": "线下 3h 赛 · 人气奖展映中",
+      "entryFee": "免费（入围 50 人）",
+      "region": "北京线下",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-11-30T00:00:00+08:00",
+      "endsAt": "2026-12-16T00:00:00+08:00",
+      "deadlineBasis": "day",
+      "deadlineNote": "官方活动周期 2026-11-30 至 2026-12-15（12-07 线下完赛，12-08 至 12-15 人气奖展映公示期）",
+      "prize": "金奖 iPhone Duo + 5万积分 · 银奖 iPad Pro · 铜奖 ¥5,000",
+      "prizeShort": "iPhone / iPad + 积分",
+      "prizeDetail": "入围即享 1 万积分与现场无限算力；金奖 iPhone Duo (256G)+5 万分/人，银奖 iPad Pro 11\"+3 万分/人，铜奖 ¥5,000+2 万分/人",
+      "summary": "「一场围绕酒精、想象力与 AI 独立创作的午夜实验」北京跳海酒吧（金台路店）3 小时移动端黑客松，当前正处于人气奖展映公示期。",
+      "specs": "现场 3 小时限时创作（每组上限 2 人）；获奖小组须赛后一周内延展至 5min+ 成片",
+      "tools": "全程须用 LibTV App 制作，视频前 3 秒含指定水印",
+      "eligibility": "全国招募 50 名创作者赴北京线下参赛（已完成线下赛）",
+      "submission": "作品已发布至 LibTV 站内与社媒带 #LibTV首届手机AI黑客松 参与 12-15 截止的人气奖展映",
+      "timeline": [
+        { "date": "2026-12-01 至 12-04", "label": "线上报名" },
+        { "date": "2026-12-07", "label": "北京跳海金台路店 3h 线下完赛" },
+        { "date": "2026-12-08 至 12-15", "label": "人气奖展映与公示期" }
+      ],
+      "rules": [
+        "线下 3 小时创作与主评审已完赛，当前处于 12-08 至 12-15 的人气奖展映与公示期。"
+      ],
+      "sources": [
+        { "label": "LibTV 活动详情页", "url": "https://www.liblib.tv/activity/79" },
+        { "label": "LibTV 全部挑战赛", "url": "https://www.liblib.tv/activity" }
+      ]
+    },
+    {
+      "id": "libtv-hiiff-2026",
+      "platform": "libtv",
+      "coHost": "海南岛国际电影节",
+      "title": "第八届海南岛国际电影节 · AI 电影展",
+      "category": "festival",
+      "cover": "img/events/libtv-hiiff-2026.webp",
+      "rewards": ["HIIFF 官方展映", "四大 AI 影像单元"],
+      "format": "国际影展 · 线上投稿",
+      "entryFee": "免费",
+      "region": "全球开放",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-10-19T00:00:00+08:00",
+      "endsAt": "2026-12-10T00:00:00+08:00",
+      "deadlineBasis": "day",
+      "deadlineNote": "LibTV 官方活动周期 2026-10-19 至 2026-12-09（今日截稿/展映收官）",
+      "prize": "国际电影节官方展映 + 创投计划 + 算力支持",
+      "prizeShort": "国际电影节展映",
+      "prizeDetail": "第八届海南岛国际电影节官方 AI 电影展展映荣誉、LibTV 算力支持及「我的人生电影」特别创投计划",
+      "summary": "LibTV 荣誉冠名并作为官方指定作品征集平台的海南岛国际电影节 AI 电影展，设长片、剧集、短片、实验影像四大单元。",
+      "specs": "AI 电影级长片、AI 精品剧集、AI 电影级短片、AI 实验影像四大单元",
+      "tools": "通过 LibTV 官方指定征集平台提交",
+      "eligibility": "海内外电影人与 AI 创作者",
+      "submission": "通过 LibTV 活动详情页按单元规范投递",
+      "timeline": [
+        { "date": "2026-10-19", "label": "官方征集启动" },
+        { "date": "2026-12-09", "label": "活动周期截止日（北京时间）" }
+      ],
+      "rules": [
+        "同步推出「我的人生电影—特别创投计划」与 AI Film Agent Demo Day。"
+      ],
+      "sources": [
+        { "label": "LibTV 活动详情页", "url": "https://www.liblib.tv/activity/68" },
+        { "label": "LibTV 全部挑战赛", "url": "https://www.liblib.tv/activity" }
+      ]
+    },
+    {
+      "id": "libtv-volcano-forum-2026",
+      "platform": "libtv",
+      "coHost": "火山引擎",
+      "title": "2026 火山引擎原动力大会 · LibTV 独家论坛",
+      "category": "festival",
+      "cover": "img/events/libtv-volcano-forum-2026.webp",
+      "rewards": ["「抓马」现场揭晓", "12-17~18 举办"],
+      "format": "线下论坛 · 即将开始",
+      "entryFee": "见报名页",
+      "region": "中国大陆",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-12-17T00:00:00+08:00",
+      "endsAt": "2026-12-19T00:00:00+08:00",
+      "deadlineBasis": "day",
+      "deadlineNote": "官方排期 2026-12-17 至 2026-12-18（北京时间）",
+      "prize": "全新创作体验 ×「抓马」计划现场揭晓",
+      "prizeShort": "独家论坛 · 12-17",
+      "prizeDetail": "火山引擎原动力大会 LibTV 独家专场论坛，现场揭晓全新创作体验与「抓马」计划",
+      "summary": "2026 火山引擎原动力大会 LibTV 独家论坛，面向 AI 影视创作者与行业团队开放预约。",
+      "specs": "线下主题论坛与新功能/创作计划发布",
+      "tools": "LibTV × 火山引擎生态专场",
+      "eligibility": "AI 视频创作者、短剧工作室与行业从业者",
+      "submission": "通过 LibTV 活动详情页查看议程并预约参会",
+      "timeline": [
+        { "date": "2026-12-17", "label": "大会与论坛开启" },
+        { "date": "2026-12-18", "label": "活动闭幕" }
+      ],
+      "rules": [
+        "LibTV 官方日程已排期至 12 月 17 日至 18 日，即将开始。"
+      ],
+      "sources": [
+        { "label": "LibTV 活动详情页", "url": "https://www.liblib.tv/activity/74" }
+      ]
+    },
+    {
+      "id": "libtv-honor-kings-2026",
+      "platform": "libtv",
+      "coHost": "王者荣耀",
+      "title": "LibTV × 王者荣耀｜王者无界剧场计划",
+      "category": "contest",
+      "cover": "img/events/libtv-honor-kings-2026.webp",
+      "rewards": ["150万现金奖池", "英雄故事 IP 共创"],
+      "format": "线上 · IP 联名大赛",
+      "entryFee": "免费",
+      "region": "中国大陆",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-09-21T00:00:00+08:00",
+      "endsAt": "2026-11-23T00:00:00+08:00",
+      "deadlineBasis": "day",
+      "deadlineNote": "已于 2026-11-22 截稿、12 月初公示",
+      "prize": "150 万元现金奖池",
+      "prizeShort": "150万现金奖池",
+      "prizeDetail": "王者荣耀联合 LibTV 推出的 150 万元现金奖池英雄故事 AI 剧场计划",
+      "summary": "「英雄故事，值得加冕」LibTV 与王者荣耀联名打造的 150 万现金奖池 AI 剧场创作计划，已截稿公示。",
+      "specs": "王者荣耀世界观与英雄主题 AI 短片/剧场",
+      "tools": "使用 LibTV 创作并提交",
+      "eligibility": "全体 AI 创作者",
+      "submission": "已于 11-22 截稿，可在详情页查看获奖成果",
+      "timeline": [
+        { "date": "2026-09-21", "label": "开放征集" },
+        { "date": "2026-11-22", "label": "投稿截止" },
+        { "date": "2026-12-04", "label": "获奖结果公示" }
+      ],
+      "rules": [
+        "往期标杆 IP 联名赛事，保留供查询奖金结构与评选规则。"
+      ],
+      "sources": [
+        { "label": "LibTV 活动详情页", "url": "https://www.liblib.tv/activity/62" }
+      ]
+    },
+    {
+      "id": "libtv-after-xhours-2026",
+      "platform": "libtv",
+      "coHost": "平遥国际电影展",
+      "title": "LibTV「X小时之后」AI 短片黑客松",
+      "category": "hackathon",
+      "cover": "img/events/libtv-after-xhours-2026.webp",
+      "rewards": ["50万+ 现金池", "36小时平遥赛"],
+      "format": "线下 36 小时极限赛",
+      "entryFee": "免费",
+      "region": "平遥线下",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-09-27T00:00:00+08:00",
+      "endsAt": "2026-10-19T00:00:00+08:00",
+      "deadlineBasis": "day",
+      "deadlineNote": "已于 2026 年 10 月完赛",
+      "prize": "500,000+ 元现金奖池",
+      "prizeShort": "50万+ 现金奖池",
+      "prizeDetail": "大咖云集（贾樟柯等影人评审），50 万元以上现金奖池并登陆平遥影展银幕",
+      "summary": "LibTV 联合平遥国际电影展等发起的 36 小时极限 AI 短片黑客松，已圆满收官。",
+      "specs": "36 小时现场组队从剧本到成片完整制作",
+      "tools": "LibTV 全流程视频创作工作台",
+      "eligibility": "入围 AI 创作者团队",
+      "submission": "已完赛归档，可在详情页回顾展映信息",
+      "timeline": [
+        { "date": "2026-09-27 至 09-30", "label": "36 小时平遥极限赛" },
+        { "date": "2026-10-18", "label": "收官与颁奖" }
+      ],
+      "rules": [
+        "往期代表性线下 AI 电影节黑客松，保留作赛制与奖池参考。"
+      ],
+      "sources": [
+        { "label": "LibTV 活动详情页", "url": "https://www.liblib.tv/activity/61" }
+      ]
+    },
+    {
+      "id": "higgsfield-runtime-2026",
+      "platform": "Higgsfield",
+      "title": "Higgsfield RUN:TIME 48 小时黑客松",
+      "category": "hackathon",
+      "cover": "img/events/higgsfield-runtime-2026.webp",
+      "rewards": ["$500K 总奖池", "5×$50K + 50×$5K"],
+      "format": "线上 · 个人 48h 赛",
+      "entryFee": "免费",
+      "region": "全球开放",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-12-07T12:00:00Z",
+      "endsAt": "2026-12-09T11:59:00Z",
+      "deadlineBasis": "exact",
+      "deadlineNote": "以官网 Official Rules 为准：2026-12-07 12:00 UTC 开赛、2026-12-09 11:59 UTC（北京时间 12-09 19:59）提交截止（注：官网头图倒计时绑定整场关闭日 12-13 12:00 UTC，投稿须以 12-09 19:59 为准）",
+      "prize": "$500,000 总奖池（55 个席位）",
+      "prizeShort": "$500,000",
+      "prizeDetail": "5 名 Hackathon Winners 各 $50,000 + 50 名 Hackathon Awards 各 $5,000，由 Higgsfield Creative Board 按 5 个维度评选（不看点赞与观看量）",
+      "summary": "单人 48 小时 AI 视频黑客松，开赛揭晓必含命题元素（本轮含「绿色」），全程须在 Higgsfield Contest Project 内完成音画制作。",
+      "specs": "45–90 秒成片，画幅限 1:1 / 4:3 / 16:9 / 21:9（不可竖屏）",
+      "tools": "画面、配乐与人声须全流程在 Higgsfield 内由 AI 生成，不可出现真人与真实品牌",
+      "eligibility": "全球个人创作者，免费参与",
+      "submission": "带水印公开发布至 X（附 Made in @higgsfield），并在 Higgsfield 竞赛项目页粘贴帖子链接提交",
+      "timeline": [
+        { "date": "2026-12-07 20:00", "label": "公布命题并开赛（12:00 UTC）" },
+        { "date": "2026-12-09 19:59", "label": "48 小时提交截止（11:59 UTC）" },
+        { "date": "2026-12-09 至 12-12", "label": "评审并于 12-12 公布结果" }
+      ],
+      "rules": [
+        "视频时长须为 45–90 秒，不可使用竖屏；片尾字幕前须融入官方秘密命题元素（绿色）。",
+        "Higgsfield Creative Board 从创意、导演、视觉、声音、剪辑 5 维度打分，点赞数与浏览量不计入评分。"
+      ],
+      "sources": [
+        { "label": "Higgsfield RUN:TIME 官方活动页", "url": "https://higgsfield.ai/zh/contests/runtime-contest" },
+        { "label": "Higgsfield 比赛中心", "url": "https://higgsfield.ai/zh/community/contests" }
+      ]
+    },
+    {
+      "id": "higgsfield-wcc7-2026",
+      "platform": "Higgsfield",
+      "title": "WCC#7: Before They Meet 周赛",
+      "category": "challenge",
+      "cover": "img/events/higgsfield-wcc7-2026.webp",
+      "rewards": ["$100K 周赛池", "120秒动画短片"],
+      "format": "线上 · 每周命题挑战",
+      "entryFee": "免费",
+      "region": "全球开放",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-12-02T17:00:00Z",
+      "endsAt": "2026-12-09T17:00:00Z",
+      "deadlineBasis": "exact",
+      "deadlineNote": "官网时间：2026-12-02 17:00 UTC 至 2026-12-09 17:00 UTC（北京时间 12-10 01:00 截稿）",
+      "prize": "$100,000 周赛奖池",
+      "prizeShort": "$100,000",
+      "prizeDetail": "Higgsfield Weekly Creator Challenge 第 7 期，$100,000 现金奖池",
+      "summary": "命题「Before They Meet」：创作一部 120 秒动画短片，在两个不同地点的两位角色间交叉剪辑，直至最终同框相遇。",
+      "specs": "120 秒以内动画风格短片，须符合双线交错至同框叙事命题",
+      "tools": "基于 Higgsfield 平台创作并按官方周赛流程提交",
+      "eligibility": "全球创作者免费参与",
+      "submission": "在 Higgsfield WCC#7 活动页提交作品",
+      "timeline": [
+        { "date": "2026-12-03 01:00", "label": "第 7 期开赛（12-02 17:00 UTC）" },
+        { "date": "2026-12-10 01:00", "label": "投稿截止（12-09 17:00 UTC）" }
+      ],
+      "rules": [
+        "核心命题：Create a 120-second animated film that cuts between two characters in two places until they finally share one frame."
+      ],
+      "sources": [
+        { "label": "WCC#7 官方活动页", "url": "https://higgsfield.ai/zh/contests/wcc-before-they-meet" },
+        { "label": "Higgsfield 比赛中心", "url": "https://higgsfield.ai/zh/community/contests" }
+      ]
+    },
+    {
+      "id": "higgsfield-wcc8-2026",
+      "platform": "Higgsfield",
+      "title": "WCC#8: Close Enough 特别周赛",
+      "category": "challenge",
+      "cover": "img/events/higgsfield-wcc8-2026.webp",
+      "rewards": ["$300K 大奖池", "120秒实拍风"],
+      "format": "线上 · 即将开赛",
+      "entryFee": "免费",
+      "region": "全球开放",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-12-09T17:00:00Z",
+      "endsAt": "2026-12-16T17:00:00Z",
+      "deadlineBasis": "exact",
+      "deadlineNote": "官网排期：2026-12-09 17:00 UTC（北京时间 12-10 01:00）开赛，12-16 17:00 UTC（北京时间 12-17 01:00）截稿",
+      "prize": "$300,000 奖池",
+      "prizeShort": "$300,000",
+      "prizeDetail": "Higgsfield Weekly Creator Challenge 第 8 期加码至 $300,000 奖池",
+      "summary": "命题「Close Enough」：创作一部 120 秒写实（Photoreal）短片，全片景别绝不能宽于腰部以上近景（waist-up shot）。",
+      "specs": "120 秒以内写实风短片，全片限腰部以上中近景/特写镜头",
+      "tools": "基于 Higgsfield 平台创作并按官方周赛规则提交",
+      "eligibility": "全球创作者免费参与",
+      "submission": "北京时间 12 月 10 日 01:00 开放投稿，通过 WCC#8 活动页提交",
+      "timeline": [
+        { "date": "2026-12-10 01:00", "label": "第 8 期开赛（12-09 17:00 UTC）" },
+        { "date": "2026-12-17 01:00", "label": "投稿截止（12-16 17:00 UTC）" }
+      ],
+      "rules": [
+        "核心命题：Create a 120-second photoreal film that never goes wider than a waist-up shot.",
+        "本期奖池由常规 $100K 升级至 $300,000。"
+      ],
+      "sources": [
+        { "label": "WCC#8 官方活动页", "url": "https://higgsfield.ai/zh/contests/wcc-close-enough" },
+        { "label": "Higgsfield 比赛中心", "url": "https://higgsfield.ai/zh/community/contests" }
+      ]
+    },
+    {
+      "id": "higgsfield-film-festival-2026",
+      "platform": "Higgsfield",
+      "title": "Higgsfield Talent Contest 百万电影大赛",
+      "category": "festival",
+      "cover": "img/events/higgsfield-film-festival-2026.webp",
+      "rewards": ["$1M 总奖池", "一等奖 $200K"],
+      "format": "线上 · 全球短片赛",
+      "entryFee": "免费",
+      "region": "全球开放",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-11-12T17:00:00Z",
+      "endsAt": "2026-11-26T17:00:00Z",
+      "deadlineBasis": "exact",
+      "deadlineNote": "已于 2026-11-26 17:00 UTC 截稿，12-03 公布获奖名单",
+      "prize": "$1,000,000 总奖池（20 个奖项）",
+      "prizeShort": "$1,000,000",
+      "prizeDetail": "设 20 个奖项，含 $200,000 一等奖、专项分类奖与观众选择奖",
+      "summary": "Higgsfield 百万美元平台原生 AI 短片大赛，聚焦 3–7 分钟完整叙事短片，获奖作品现已上线展映。",
+      "specs": "3–7 分钟完整 AI 叙事短片",
+      "tools": "所有画面须在竞赛窗口内原生生成于 Higgsfield 平台",
+      "eligibility": "全球创作者",
+      "submission": "已截稿并公布获奖名单",
+      "timeline": [
+        { "date": "2026-11-13", "label": "全球开放征集" },
+        { "date": "2026-11-27 01:00", "label": "全球投稿截止" },
+        { "date": "2026-12-03", "label": "获奖名单公布" }
+      ],
+      "rules": [
+        "全部获奖作品现可在官方获奖展映页直接观看。"
+      ],
+      "sources": [
+        { "label": "Talent Contest 获奖展映页", "url": "https://higgsfield.ai/zh/contests/talent-contest?tab=winners" },
+        { "label": "官方赛事公告博客", "url": "https://higgsfield.ai/zh/blog/higgsfield-talent-contest" }
+      ]
+    },
+    {
+      "id": "higgsfield-wcc6-2026",
+      "platform": "Higgsfield",
+      "title": "WCC#6: The Fixed Frame 周赛",
+      "category": "challenge",
+      "cover": "img/events/higgsfield-wcc6-2026.webp",
+      "rewards": ["$100K 周赛池", "固定机位动画"],
+      "format": "线上 · 往期周赛",
+      "entryFee": "免费",
+      "region": "全球开放",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-11-25T17:00:00Z",
+      "endsAt": "2026-12-02T17:00:00Z",
+      "deadlineBasis": "exact",
+      "deadlineNote": "已于 2026-12-02 17:00 UTC 截稿",
+      "prize": "$100,000 周赛奖池",
+      "prizeShort": "$100,000",
+      "prizeDetail": "Higgsfield Weekly Creator Challenge 第 6 期 $100,000 奖池",
+      "summary": "命题「The Fixed Frame」：单一场景、单一固定机位，用 120 秒动画短片呈现时间流逝带来的变化。",
+      "specs": "120 秒固定机位动画短片",
+      "tools": "基于 Higgsfield 平台制作",
+      "eligibility": "全球创作者",
+      "submission": "已于 12-02 截稿",
+      "timeline": [
+        { "date": "2026-11-26", "label": "开赛" },
+        { "date": "2026-12-03 01:00", "label": "截稿" }
+      ],
+      "rules": [
+        "命题：One place, one camera position, changed by time."
+      ],
+      "sources": [
+        { "label": "WCC#6 官方活动页", "url": "https://higgsfield.ai/zh/contests/wcc-the-fixed-frame" }
       ]
     },
     {
       "id": "jimeng-short-drama-2026",
       "platform": "即梦",
+      "coHost": "抖音 · 红果短剧 · 番茄小说",
       "title": "即梦 AI 短剧创作计划「让灵感在光影里发生」",
-      "visual": {
-        "theme": "jimeng-drama",
-        "kicker": "即梦 AI · 12 周短剧计划",
-        "display": "让灵感在光影里发生",
-        "subtitle": "即梦联合抖音、红果短剧与番茄小说发起，设开放原创与官方 IP 改编双赛道。",
-        "watermark": "JIMENG",
-        "prizeSub": "一等 100 万保底+100 万分 · 另设双周 TOP10 激励",
-        "specShort": "开放赛道 ≥20 分钟 · IP 赛道 ≥60 分钟（单集 >30s）",
-        "toolShort": "即梦 AI / 短剧工作室 · 限漫剧 PUGC 认证",
-        "scheduleShort": [
-          { "t": "10-15", "d": "征稿启动（12 周）" },
-          { "t": "2027-01-06", "d": "24:00 截稿" },
-          { "t": "2027-02-02", "d": "获奖公示" }
-        ]
-      },
       "category": "contest",
-      "format": "线上 · 认证 PUGC 创作者",
+      "cover": "img/events/jimeng-short-drama-2026.webp",
+      "rewards": ["300万保底 · 100万起", "450万即梦积分"],
+      "format": "线上 · 12 周专项赛",
       "entryFee": "免费",
       "region": "中国大陆",
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-09",
       "startsAt": "2026-10-15T00:00:00+08:00",
       "endsAt": "2027-01-07T00:00:00+08:00",
       "deadlineBasis": "day",
       "deadlineNote": "官方截止时间为 2027-01-06 24:00（北京时间）",
-      "prize": "一等奖 ¥100 万保底 + 100 万积分",
-      "prizeShort": "¥100 万保底起",
-      "prizeDetail": "二等奖 10 名各 ¥10 万保底 + 10 万积分；三等奖 20 名各 ¥5 万保底 + 5 万积分；另设 5 轮双周 TOP10（各 3 万积分）及 ¥20 万 DOU+ 流量池",
-      "summary": "即梦 AI 联合抖音、红果短剧与番茄小说发起的 12 周 AI 短剧专项扶持计划，支持开放原创与官方 IP 改编双赛道。",
-      "specs": "开放赛道总时长 ≥ 20 分钟；IP 改编赛道总时长 ≥ 60 分钟；单集时长均须 > 30 秒",
-      "tools": "结合即梦 AI 及短剧工作室创作，限非同人衍生二创的合规 AI 短剧",
+      "prize": "300万保底（一等 100 万）+ 450万即梦积分 + 百万IP库",
+      "prizeShort": "300万保底 · 450万积分",
+      "prizeDetail": "一等奖 1 名 ¥100 万保底+100 万积分，二等奖 10 名各 ¥10 万保底+10 万积分，三等奖 20 名各 ¥5 万保底+5 万积分；另设 5 轮双周 TOP10（各 3 万积分）与 ¥20 万 DOU+ 流量",
+      "summary": "即梦 AI 联合抖音、红果短剧与番茄小说发起的 12 周 AI 短剧扶持计划，设开放原创与官方 IP 改编双赛道。",
+      "specs": "开放赛道总时长 ≥ 20 分钟；IP 改编赛道总时长 ≥ 60 分钟；单集均须 > 30 秒",
+      "tools": "结合即梦 AI 及短剧工作室创作，限非同人衍生二创的 AI 短剧",
       "eligibility": "短剧创作者中心【个人身份-版权人-漫剧】认证 PUGC 创作者",
-      "submission": "短剧创作者中心直接投稿、即梦网页端活动页问卷、番茄小说或红果短剧 App 搜索活动名（四选一）",
+      "submission": "短剧创作者中心、即梦网页端活动页问卷、番茄小说或红果短剧 App 四选一投稿",
       "timeline": [
-        { "date": "2026-10-15", "label": "征稿启动（为期 12 周）" },
-        { "date": "2026-11-12 起", "label": "双周 TOP10 激励评选（共 5 轮，单作品限获奖 1 次）" },
-        { "date": "2027-01-06", "label": "征稿截止日（北京时间 24:00）" },
-        { "date": "2027-01-16", "label": "入围公示截止" },
-        { "date": "2027-02-02", "label": "获奖公示截止" }
+        { "date": "2026-10-15", "label": "征稿启动（12 周）" },
+        { "date": "2027-01-06", "label": "24:00 截稿（北京时间）" },
+        { "date": "2027-01-16 / 02-02", "label": "入围公示与获奖公示" }
       ],
       "rules": [
-        "仅限非同人衍生二创的 AI 短剧作品；IP 改编赛道须选用官方 IP 库，且作品仅通过短剧创作者中心上线至抖音、红果短剧等指定平台。",
-        "终极评选共遴选 100 部入围/获奖作品，除保底金与即梦积分外，优质项目可获亿级宣发曝光与品牌商单对接。",
-        "参赛账号需先完成版权人/漫剧 PUGC 身份认证，版权授权与保底结算条款以官方活动细则为准。"
+        "限非同人衍生二创作品；IP 改编赛道须选用官方 IP 库并按指定渠道上线。",
+        "终极评选遴选 100 部入围/获奖作品，并配套亿级宣发曝光与品牌商单对接。"
       ],
       "sources": [
-        { "label": "即梦短剧工作室入口", "cta": "短剧工作室", "url": "https://jimeng.jianying.com/ai-tool/novel" },
+        { "label": "即梦短剧工作室", "url": "https://jimeng.jianying.com/ai-tool/novel" },
         { "label": "即梦 AI 创作首页", "url": "https://jimeng.jianying.com/ai-tool/home" }
+      ]
+    },
+    {
+      "id": "kling-image4-beyond-interface",
+      "platform": "可灵",
+      "coHost": "WaytoAGI",
+      "title": "Kling Image 4.0「界面之外」图片创作大赛",
+      "category": "contest",
+      "cover": "img/events/kling-image4-beyond-interface.webp",
+      "rewards": ["¥10,000 现金池", "最高1500灵感值"],
+      "format": "线上 · 个人 / 团队",
+      "entryFee": "免费",
+      "region": "全球开放",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-11-18T00:00:00+08:00",
+      "endsAt": "2026-12-14T00:00:00+08:00",
+      "deadlineBasis": "day",
+      "deadlineNote": "WaytoAGI 官方赛事页标注 2026-12-13（周日）23:59 北京时间截稿",
+      "prize": "现金奖金总额 ¥10,000 + 最高 1,500 灵感值补贴",
+      "prizeShort": "¥10,000 + 灵感值补贴",
+      "prizeDetail": "官方奖金总额 ¥10,000；有效投稿并按要求发社媒回填链接立得 500 灵感值，入选标杆作品追加 1,000 灵感值（开赛前还可申请创作补贴）",
+      "summary": "「让想象，真实入镜」WaytoAGI 联合可灵 AI 推出，围绕原生 8K 相机感、长文本渲染与多图角色一致性展开创作。",
+      "specs": "原生高分辨率图片创作为主，支持同步附带社媒视频链接",
+      "tools": "须基于可灵 Kling Image 4.0 创作，题材与风格自定",
+      "eligibility": "全球 AI 创作者、设计师与开发者，手机号登录 WaytoAGI 即可免费参赛",
+      "submission": "在 WaytoAGI「界面之外」专题页提交作品，并按指引回填社媒发布链接",
+      "timeline": [
+        { "date": "2026-11-18", "label": "开放线上征集" },
+        { "date": "2026-12-13 23:59", "label": "投稿截止（北京时间）" },
+        { "date": "2026-12-14 至 12-19", "label": "资格审查、初评终审与结果公示" }
+      ],
+      "rules": [
+        "12-14 资格审查、12-15 至 12-16 独立初评、12-17 至 12-18 联合终审、12-19 起结果公示。",
+        "有效投稿 + 社媒发布并回填链接可获 500 灵感值，入选标杆作品追加 1,000 灵感值。"
+      ],
+      "sources": [
+        { "label": "WaytoAGI「界面之外」赛事页", "url": "https://hackathon.waytoagi.com/c/kling-image4" },
+        { "label": "可灵 AI 创作台", "url": "https://klingai.com/app/" }
       ]
     },
     {
       "id": "runway-aif-2027",
       "platform": "Runway",
       "title": "Runway AI Festival 2027（AIF）",
-      "visual": {
-        "theme": "runway-aif",
-        "kicker": "RUNWAY · AIF 2027",
-        "display": "AI Festival",
-        "subtitle": "Runway 旗舰全球 AI 影展，横跨电影/广告/时尚/游戏/设计，入选享线下大银幕展映。",
-        "watermark": "2027",
-        "prizeSub": "大奖 $50K+100 万分 · 金 $25K · 银 $10K",
-        "specShort": "电影赛道 3–10 分钟完整叙事短片",
-        "toolShort": "须含 AI 视频 · 不强制独家使用 Runway",
-        "scheduleShort": [
-          { "t": "11-18", "d": "开放全球征片" },
-          { "t": "2027-04-06", "d": "00:00 截稿" },
-          { "t": "06-10 / 07-02", "d": "纽约 / 东京展映" }
-        ]
-      },
       "category": "festival",
-      "format": "线上投稿 · 多城线下展映",
+      "cover": "img/events/runway-aif-2027.webp",
+      "rewards": ["$50K + 100万分", "纽约/东京展映"],
+      "format": "线上投稿 · 多城展映",
       "entryFee": "免费",
-      "region": "全球开放（含受限区除外）",
-      "checkedAt": "2026-12-08",
+      "region": "全球开放（受限区除外）",
+      "checkedAt": "2026-12-09",
       "startsAt": "2026-11-18T00:00:00-05:00",
       "endsAt": "2027-04-05T16:00:00Z",
       "deadlineBasis": "exact",
-      "deadlineNote": "官方截止时间 2027-04-05 12:00 PM ET（EDT），折合北京时间 2027-04-06 00:00",
-      "prize": "电影赛道最高 $50,000 + 100 万 Credits",
-      "prizeShort": "最高 $50,000",
-      "prizeDetail": "电影赛道：Grand Prix $50,000 + 100 万分、Gold $25,000 + 50 万分、Silver $10,000 + 50 万分、Honoree×2 各 $5,000 + 10 万分、Merit×5 各 $1,000 + 10 万分；另设广告/时尚/游戏/设计赛道",
-      "summary": "Runway 旗舰级全球 AI 影像与创意节，横跨电影、广告、时尚、游戏与设计多赛道，入选作品将登陆纽约、东京与洛杉矶线下大银幕展映。",
-      "specs": "电影赛道要求 3–10 分钟完整叙事短片（题材与线性/非线性结构不限）",
-      "tools": "须包含 AI 生成视频，不强制独家使用 Runway 工具（允许混合其他生成模型）",
-      "eligibility": "全球年满 18 周岁个人或团队，不含法律制裁受限地区",
-      "submission": "提交视频链接（Runway/YouTube/Vimeo）、200 词内简介与 200 词内 AI 工作流说明；提交后不可修改",
+      "deadlineNote": "官方截止时间 2027-04-05 12:00 PM EDT，折合北京时间 2027-04-06 00:00",
+      "prize": "电影赛道大奖 $50,000 + 100 万 Credits（多赛道）",
+      "prizeShort": "大奖 $50K + 100万分",
+      "prizeDetail": "电影赛道 Grand Prix $50K+100万分、Gold $25K+50万分、Silver $10K+50万分、Honoree×2 各 $5K、Merit×5 各 $1K；另设广告/时尚/游戏/设计赛道",
+      "summary": "Runway 旗舰全球 AI 影展，不强制独家使用 Runway 工具，入选影片将登陆纽约、东京与洛杉矶大银幕展映。",
+      "specs": "电影赛道要求 3–10 分钟完整叙事短片（结构与题材不限）",
+      "tools": "须包含 AI 生成视频，允许混合使用其他生成模型",
+      "eligibility": "全球年满 18 周岁个人或团队，免费报名",
+      "submission": "提交视频链接（Runway/YouTube/Vimeo）、200 词内简介及 AI 工作流说明，提交后不可修改",
       "timeline": [
         { "date": "2026-11-18", "label": "开放全球投稿" },
         { "date": "2027-04-06 00:00", "label": "投稿截止（美东 04-05 12:00 PM EDT）" },
-        { "date": "2027-06-10", "label": "纽约线下展映" },
-        { "date": "2027-07-02", "label": "东京线下展映（洛杉矶场次待公布）" }
+        { "date": "2027-06-10 / 07-02", "label": "纽约 / 东京线下大银幕展映" }
       ],
       "rules": [
-        "全程免费报名，不强制购买订阅；不限制必须独家使用 Runway 工具，但需在申请表中清晰说明 AI 在制作流程中的使用方式。",
-        "作品一经最终提交不可再编辑修改，建议提前核对视频外链访问权限与字幕完整性。",
-        "古巴、伊朗、朝鲜、俄罗斯、叙利亚及乌克兰特定受限地区居民无法参赛，完整法律细则以官网为准。"
+        "不强制购买订阅，不要求独家使用 Runway 工具；但一经最终提交不可编辑修改。",
+        "古巴、伊朗、朝鲜、俄罗斯、叙利亚及乌克兰特定受限地区无法参赛。"
       ],
       "sources": [
-        { "label": "Runway AI Festival 官方主站", "cta": "直达影展页", "url": "https://aif.runwayml.com/" }
+        { "label": "Runway AI Festival 主站", "url": "https://aif.runwayml.com/" }
       ]
     },
     {
-      "id": "libtv-mobile-hackathon-bj-2026",
-      "platform": "libtv",
-      "title": "首届手机 AI 黑客松（北京站）",
-      "visual": {
-        "theme": "libtv-hack",
-        "kicker": "BEIJING · 3H 线下黑客松",
-        "display": "手机 AI 黑客松",
-        "subtitle": "北京跳海酒吧线下 3 小时极限黑客松，现已完赛并进入人气奖展映公示期。",
-        "watermark": "3H",
-        "prizeSub": "金奖 iPhone Duo+5 万分 · 入围即得 1 万分与无限算力",
-        "specShort": "现场 3 小时限时创作 · 每组上限 2 人",
-        "toolShort": "全程使用 LibTV 移动端 App · 自备手机/平板",
-        "scheduleShort": [
-          { "t": "12-04", "d": "报名截止" },
-          { "t": "12-07", "d": "北京线下完赛" },
-          { "t": "12-08–12-15", "d": "人气奖公示" }
-        ]
-      },
-      "category": "hackathon",
-      "format": "线下 · 3 小时限时赛（北京）",
-      "entryFee": "免费（入围制，约 50 人）",
-      "region": "北京线下",
-      "checkedAt": "2026-12-08",
-      "startsAt": "2026-12-01T11:00:00+08:00",
-      "endsAt": "2026-12-07T23:59:00+08:00",
-      "deadlineBasis": "exact",
-      "deadlineNote": "线下黑客松已于 12-07 完赛；12-08 至 12-15 为人气奖展映公示期",
-      "prize": "金奖 iPhone Duo + 5 万积分等",
-      "prizeShort": "iPhone / iPad + 积分",
-      "prizeDetail": "入围即享 1 万积分与现场无限算力；金奖 iPhone Duo (256G) + 5 万分/人、银奖 iPad Pro 11\" + 3 万分/人、铜奖 ¥5,000 + 2 万分/人",
-      "summary": "配合 LibTV 移动端 App 推出的 3 小时线下极限黑客松，选手在北京跳海酒吧（金台路店）现场自由组队，用手机或平板完成创作。",
-      "specs": "现场 3 小时限时完成 AI 影像作品，每组上限 2 人",
-      "tools": "全程须使用 LibTV App 制作，选手自备兼容手机或平板设备",
-      "eligibility": "线上报名筛选约 50 名创作者赴北京线下参赛",
-      "submission": "12-04 报名截止，12-07 现场完赛并评选；12-08 至 12-15 开启人气奖展映公示",
-      "timeline": [
-        { "date": "2026-12-01 至 12-04", "label": "线上报名（12-04 20:00 截止）" },
-        { "date": "2026-12-07", "label": "北京线下 3 小时黑客松完赛" },
-        { "date": "2026-12-08 至 12-15", "label": "人气奖展映与公示期" }
-      ],
-      "rules": [
-        "线下实作阶段严格限定 3 小时内使用 LibTV 移动端 App 完成作品，现场自由组队（每组至多 2 人）。",
-        "线下比赛与主评审已于 12 月 7 日结束，当前（12 月 8 日至 15 日）处于人气奖展映与公示阶段。"
-      ],
-      "sources": [
-        { "label": "LibTV「首届手机 AI 黑客松」详情页", "cta": "直达活动页", "url": "https://www.liblib.tv/activity/79" },
-        { "label": "LibTV 全部挑战赛", "url": "https://www.liblib.tv/activity" }
-      ]
-    },
-    {
-      "id": "higgsfield-film-festival-2026",
-      "platform": "Higgsfield",
-      "title": "Higgsfield Global Film Festival / Talent Contest",
-      "visual": {
-        "theme": "higgs-film",
-        "kicker": "HIGGSFIELD · GLOBAL FILM",
-        "display": "Talent Contest",
-        "subtitle": "百万美元级平台原生 AI 短片大赛，国际影视与概念艺术评审团评选。",
-        "watermark": "$1M",
-        "prizeSub": "共 20 个奖项 · 一等奖 $200,000",
-        "specShort": "3–7 分钟完整 AI 叙事短片",
-        "toolShort": "全部画面须在赛期内原生生成于 Higgsfield",
-        "scheduleShort": [
-          { "t": "11-26", "d": "全球截稿" },
-          { "t": "12-03", "d": "公布获奖名单" }
-        ]
-      },
+      "id": "pixverse-pixlight-2026",
+      "platform": "PixVerse",
+      "title": "PixLight 2026 全球 AI 电影大赛",
       "category": "festival",
-      "format": "线上 · 个人 / 团队",
+      "cover": "img/events/pixverse-pixlight-2026.webp",
+      "rewards": ["$300,000 总奖池", "33 项获奖 · 已揭晓"],
+      "format": "线上 · 全球双赛道",
       "entryFee": "免费",
       "region": "全球开放",
-      "checkedAt": "2026-12-08",
-      "endsAt": "2026-11-27T00:00:00Z",
+      "checkedAt": "2026-12-09",
+      "startsAt": "2026-08-07T00:00:00Z",
+      "endsAt": "2026-10-10T00:00:00Z",
       "deadlineBasis": "day",
-      "deadlineNote": "已于 2026-11-26 截稿，2026-12-03 公布获奖名单",
-      "prize": "$1,000,000 总奖池",
-      "prizeShort": "$1,000,000",
-      "prizeDetail": "设 20 个奖项，含 $200,000 一等奖、专项分类奖与观众选择奖",
-      "summary": "Higgsfield 百万美元级平台原生 AI 短片大赛，聚焦 3–7 分钟完整叙事短片，由国际影视及概念艺术评委评审。",
-      "specs": "3–7 分钟完整 AI 生成短片",
-      "tools": "所有视频与图像须在比赛窗口期内原生生成于 Higgsfield 平台",
+      "deadlineNote": "已于 2026-10-09 截稿，12-03 公布 33 项获奖作品",
+      "prize": "$300,000 总奖池（总大奖 $100,000）",
+      "prizeShort": "$300,000",
+      "prizeDetail": "33 个获奖项目，含 $100,000 总大奖与 $50,000 金奖等",
+      "summary": "PixVerse 首届全球 AI 电影竞赛，95 国 1,726 部作品参赛，强调故事优先并承诺创作者保留完整 IP 归属。",
+      "specs": "先导片赛道 3–20 分钟；剧本赛道 45–90 分钟剧本 + 提案短片",
+      "tools": "先导片以 PixVerse Canvas 为主制作，允许融合实拍与传统视效",
       "eligibility": "全球创作者",
-      "submission": "已在竞赛期内通过 Higgsfield 官方渠道完成投稿，结果已于 12 月 3 日公布",
+      "submission": "已截稿并上线全部 33 部获奖展映作品",
       "timeline": [
-        { "date": "2026-11-26", "label": "全球投稿截止" },
-        { "date": "2026-12-03", "label": "获奖名单公布" }
+        { "date": "2026-08-07", "label": "赛事启动" },
+        { "date": "2026-10-09", "label": "全球截稿" },
+        { "date": "2026-12-03", "label": "33 项获奖名单与展映上线" }
       ],
       "rules": [
-        "要求全部画面素材在指定比赛窗口内于 Higgsfield 原生生成，用于区分过往存量素材。",
-        "评审团涵盖影视工业从业者与知名概念艺术家（如 Jama Jurabayev 等），聚焦叙事与电影感完成度。"
+        "创作者保留故事、角色、世界观与剧本的完整独立知识产权（IP）。"
       ],
       "sources": [
-        { "label": "Higgsfield Talent Contest 获奖页", "cta": "获奖展映页", "url": "https://higgsfield.ai/zh/contests/talent-contest?tab=winners" },
-        { "label": "Global Film Festival 专题页", "url": "https://higgsfield.ai/zh/contests/higgsfield-global-film-festival" },
-        { "label": "官方赛事公告博客", "url": "https://higgsfield.ai/zh/blog/higgsfield-talent-contest" }
+        { "label": "PixLight 获奖展映页", "url": "https://app.pixverse.ai/challenge/pixlight/winners" },
+        { "label": "PixVerse 官网", "url": "https://pixverse.ai/" }
       ]
     },
     {
@@ -498,150 +1084,72 @@
       "platform": "RunningHub RHTV",
       "coHost": "华语科幻星云奖 · 金瞳奖",
       "title": "RunningHub 全球 AIGC 长片创作大赛",
-      "visual": {
-        "theme": "rhtv-scifi",
-        "kicker": "RUNNINGHUB × 星云奖",
-        "display": "全球 AIGC 长片大赛",
-        "subtitle": "联合华语科幻星云奖与金瞳奖发起，刘慈欣任顾问，聚焦影视级长片工作流。",
-        "watermark": "550W",
-        "prizeSub": "总奖池 ¥550 万元 · 已举办颁奖典礼",
-        "specShort": "分先导片与最终正片两阶段提交",
-        "toolShort": "基于 RunningHub 公开模型与 ComfyUI/RHTV 工作流",
-        "scheduleShort": [
-          { "t": "09-08", "d": "开放报名" },
-          { "t": "11-03", "d": "正片最终截稿" },
-          { "t": "11-14–11-15", "d": "颁奖典礼" }
-        ]
-      },
       "category": "contest",
-      "format": "线上 · 个人 / 团队",
+      "cover": "img/events/runninghub-feature-film-2026.webp",
+      "rewards": ["550万元总奖池", "单项最高100万现金"],
+      "format": "线上 · 影视级长片赛",
       "entryFee": "免费",
       "region": "全球开放",
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-09",
       "startsAt": "2026-09-08T00:00:00+08:00",
       "endsAt": "2026-11-04T00:00:00+08:00",
       "deadlineBasis": "day",
-      "deadlineNote": "正片已于 2026-11-03 截稿，11-14 至 11-15 举行颁奖典礼",
-      "prize": "¥550 万元总奖池",
-      "prizeShort": "¥550 万",
-      "prizeDetail": "联合第十七届华语科幻星云奖、金瞳奖发起，刘慈欣担任顾问",
-      "summary": "聚焦影视级 AIGC 长片与科幻叙事的大型赛事，鼓励依托 RunningHub 公开模型与 ComfyUI/RHTV 工作流完成长篇制作。",
-      "specs": "分预告片/先导片阶段与最终正片阶段提交",
-      "tools": "要求基于 RunningHub 平台公开部署的模型或工作流完成创作",
+      "deadlineNote": "已于 2026-11-03 正片截稿、11-14 至 11-15 举办颁奖典礼",
+      "prize": "550 万元总奖池（350 万现金 + 200 万算力）",
+      "prizeShort": "550万总奖池",
+      "prizeDetail": "总奖池 ¥550 万（含 ¥350 万现金与 ¥200 万算力），单项最高 ¥100 万现金 + 30 万算力，刘慈欣担任顾问",
+      "summary": "全球首个聚焦 15 分钟以上电影与长剧的 AIGC 长片大赛，吸引近 1,600 部作品，赛后启动「片场计划」孵化院线项目。",
+      "specs": "先导片 ≥ 2 分钟；入围正片 ≥ 15 分钟（鼓励 60 分钟+ 长片）",
+      "tools": "须使用 RunningHub（RHTV / RHSTORY / ComfyUI）完成不少于 60% 生成内容",
       "eligibility": "海内外 AIGC 创作者与制作团队",
-      "submission": "报名、先导片与正片阶段均已收官，颁奖典礼已于 11 月中旬举办",
+      "submission": "已完赛收官，可在 RunningHub 官网登录后查看获奖展映",
       "timeline": [
         { "date": "2026-09-08", "label": "开放报名" },
-        { "date": "2026-10-09", "label": "预告片 / 先导片截止" },
-        { "date": "2026-11-03", "label": "正片最终截稿" },
-        { "date": "2026-11-14 至 11-15", "label": "颁奖典礼" }
+        { "date": "2026-10-09 / 11-03", "label": "先导片与正片截稿" },
+        { "date": "2026-11-14 至 11-15", "label": "颁奖典礼收官" }
       ],
       "rules": [
-        "强调高性价比云端算力与可复用的 ComfyUI 节点/RHTV 工作流落地能力。",
-        "已于 2026 年 11 月圆满收官，保留作历届大型 AI 长片赛事时间线与规则参考。"
+        "赛后推出「片场计划」，大奖作品《空城又一计》已启动院线立项。"
       ],
       "sources": [
-        { "label": "RunningHub 国内官网（登录后见赛事专区）", "cta": "前往官网", "url": "https://www.runninghub.cn/" },
+        { "label": "RunningHub 国内官网（登录后见赛事专区）", "url": "https://www.runninghub.cn/" },
         { "label": "RunningHub 国际站", "url": "https://www.runninghub.ai/zh-cn" }
       ]
     },
     {
       "id": "seko-unseen-2026",
       "platform": "Seko",
-      "coHost": "上海广播电视台 · 静安区政府",
+      "coHost": "上海广播电视台 · 静安区",
       "title": "「创所未见」2026 年度 AI 短片计划",
-      "visual": {
-        "theme": "seko-unseen",
-        "kicker": "SEKO × SMG · 年度短片",
-        "display": "创所未见",
-        "subtitle": "商汤 Seko 独家技术支持，设全球视野/技术创新/国际传播/静安创想四大赛道。",
-        "watermark": "2026",
-        "prizeSub": "金/银/优秀奖奖金 + SMG 东方娱乐合作与大屏展映",
-        "specShort": "30 秒–8 分钟短片 · 每人/队限投 3 件",
-        "toolShort": "须用商汤 Seko 创作 · 片头片尾规范标注",
-        "scheduleShort": [
-          { "t": "03-15", "d": "开通投稿" },
-          { "t": "10-31", "d": "征稿截止" }
-        ]
-      },
       "category": "contest",
-      "format": "线上 · 个人 / 团队",
+      "cover": "img/events/seko-unseen-2026.webp",
+      "rewards": ["SMG 东方娱乐合作", "城市地标大屏展映"],
+      "format": "线上 · 四大赛道",
       "entryFee": "免费",
       "region": "海内外创作者",
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-09",
       "startsAt": "2026-03-15T00:00:00+08:00",
       "endsAt": "2026-11-01T00:00:00+08:00",
       "deadlineBasis": "day",
       "deadlineNote": "已于 2026-10-31 截稿",
-      "prize": "金/银/优秀奖奖金 + SMG 合作与大屏展映",
-      "prizeShort": "奖金 + 展映合作",
-      "prizeDetail": "设金奖 1 名、银奖 2 名及优秀奖若干，配套 SMG 东方娱乐优先合作权、文创基金对接与城区地标户外大屏展映",
-      "summary": "商汤科技独家冠名、Seko 担任独家视频生成平台的年度 AI 短片计划，设全球视野、技术创新、国际传播与静安创想四大方向。",
-      "specs": "微短片与常规短片（30 秒至 8 分钟为主），每人/队最多提交 3 件",
-      "tools": "须使用商汤 Seko 作为核心视频生成平台，片头标注 AIGC 创作、片尾注明 Seko 及应用环节",
-      "eligibility": "个人及创作团队均可免费投递",
-      "submission": "通过官方邮箱投递报名信息、作品网盘链接、原创承诺及创作说明（已截稿）",
+      "prize": "金/银/优秀奖奖金 + SMG 优先合作权与户外大屏展映",
+      "prizeShort": "奖金 + SMG 合作",
+      "prizeDetail": "设金奖 1 名、银奖 2 名及优秀奖若干，配套 SMG 东方娱乐优先合作权、文创基金对接与城区地标大屏展映",
+      "summary": "商汤科技独家冠名、Seko 独家视频生成平台支持的年度 AI 短片计划，设开放、技术创新、国际传播与静安创想四大赛道。",
+      "specs": "30 秒–8 分钟短片为主，每人/队最多投递 3 件",
+      "tools": "须使用商汤 Seko 创作，片头标注 AIGC 创作、片尾注明 Seko 与应用环节",
+      "eligibility": "个人及创作团队免费投递",
+      "submission": "已于 10-31 截稿，可查看商汤官方公告原文",
       "timeline": [
         { "date": "2026-03-15", "label": "开通线上投稿通道" },
         { "date": "2026-10-31", "label": "征稿截止" }
       ],
       "rules": [
-        "四大赛道涵盖开放叙事、多模态/实时互动前沿技术探索、中外文化国际传播及「静安创想」城市命题（特约命题要求 AIGC 参与度 ≥ 70%）。",
-        "片头须标注「本作品由 AIGC 技术创作」，片尾明确署名 Seko 平台与具体 AI 参与环节。"
+        "特约命题「静安创想」要求 AIGC 参与度不低于 70%。"
       ],
       "sources": [
-        { "label": "商汤官方启动公告原文", "cta": "查看官方公告", "url": "https://www.sensetime.com/cn/news/51170558" },
-        { "label": "商汤 Seko 创作平台", "url": "https://seko.sensetime.com/explore" }
-      ]
-    },
-    {
-      "id": "pixverse-pixlight-2026",
-      "platform": "PixVerse",
-      "title": "PixLight 2026 全球 AI 电影大赛",
-      "visual": {
-        "theme": "pixverse-light",
-        "kicker": "PIXVERSE · GLOBAL FILM",
-        "display": "PixLight 2026",
-        "subtitle": "首届全球 AI 电影大赛，95 国 1,726 部作品参赛，强调故事优先与 IP 归创作者。",
-        "watermark": "LIGHT",
-        "prizeSub": "33 项获奖 · 总大奖 $100K · 金奖 $50K",
-        "specShort": "先导片 3–20 分钟 · 剧本赛道 45–90 分钟",
-        "toolShort": "以 PixVerse Canvas 为主 · 允许混搭实拍与视效",
-        "scheduleShort": [
-          { "t": "08-07", "d": "赛事启动" },
-          { "t": "10-09", "d": "全球截稿" },
-          { "t": "12-03", "d": "33 项获奖公布" }
-        ]
-      },
-      "category": "festival",
-      "format": "线上 · 个人 / 团队",
-      "entryFee": "免费",
-      "region": "全球开放",
-      "checkedAt": "2026-12-08",
-      "startsAt": "2026-08-07T00:00:00Z",
-      "endsAt": "2026-10-10T00:00:00Z",
-      "deadlineBasis": "day",
-      "deadlineNote": "已于 2026-10-09 截稿，2026-12-03 公布 33 部获奖作品",
-      "prize": "$300,000 总奖池",
-      "prizeShort": "$300,000",
-      "prizeDetail": "共 33 个获奖项目，含 $100,000 总大奖及 $50,000 金奖等",
-      "summary": "PixVerse 首届全球 AI 电影竞赛，共吸引 95 个国家与地区 1,726 部作品参赛，强调「故事优先」并承诺创作者保留完整 IP 归属权。",
-      "specs": "先导片赛道 3–20 分钟成片；剧本赛道 45–90 分钟长片剧本 + 提案短片",
-      "tools": "先导片赛道以 PixVerse Canvas 为主制作，允许融合实拍镜头与传统视效",
-      "eligibility": "全球创作者免费参与，可同时申报双赛道",
-      "submission": "已截稿并完成评选，获奖作品展映已于 12 月 3 日上线",
-      "timeline": [
-        { "date": "2026-08-07", "label": "赛事启动" },
-        { "date": "2026-10-09", "label": "全球截稿" },
-        { "date": "2026-12-03", "label": "公布 33 项获奖名单" }
-      ],
-      "rules": [
-        "分设 Under the Skin（剧情/现实）、Worlds Beyond（科幻/奇幻）、Edge of Seat（悬疑/惊悚/动作）三大主题单元。",
-        "创作者保留故事、角色、世界观与剧本的完整独立知识产权（IP）。"
-      ],
-      "sources": [
-        { "label": "PixLight 获奖展映页", "cta": "获奖展映页", "url": "https://app.pixverse.ai/challenge/pixlight/winners" },
-        { "label": "PixVerse 官网", "url": "https://pixverse.ai/" }
+        { "label": "商汤官方启动公告原文", "url": "https://www.sensetime.com/cn/news/51170558" },
+        { "label": "商汤 Seko 平台", "url": "https://seko.sensetime.com/explore" }
       ]
     }
   ]
