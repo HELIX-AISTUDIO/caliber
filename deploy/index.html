@@ -5675,10 +5675,15 @@ document.addEventListener('DOMContentLoaded', function(){
     window.addEventListener('scroll', alignFilterPanel, {passive: true});
     new ResizeObserver(alignFilterPanel).observe(trigger);
     panel.querySelector('.filter-popover-close').addEventListener('click', closeFilterPanel);
+    let insidePointer = false;
+    filters.addEventListener('pointerdown', () => { insidePointer = true; });
+    document.addEventListener('pointerup', () => { insidePointer = false; }, true);
+    document.addEventListener('pointercancel', () => { insidePointer = false; }, true);
     document.addEventListener('pointerdown', event => {
       if (filters.open && !filters.contains(event.target)) filters.open = false;
     });
     filters.addEventListener('focusout', event => {
+      if (insidePointer) return;
       if (filters.open && event.relatedTarget && !filters.contains(event.relatedTarget)) filters.open = false;
     });
     filters.addEventListener('keydown', event => {
