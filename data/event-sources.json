@@ -6,9 +6,9 @@
       "id": "higgsfield-contests",
       "platform": "Higgsfield",
       "name": "Higgsfield 官方竞赛与黑客松专区",
-      "url": "https://higgsfield.ai/contests/runtime-contest",
+      "url": "https://higgsfield.ai/zh/contests/runtime-contest",
       "fallbackUrls": [
-        "https://higgsfield.ai/"
+        "https://higgsfield.ai/zh/community/contests"
       ],
       "searchQuery": "Higgsfield AI contest hackathon competition submission deadline rules"
     },
@@ -32,24 +32,30 @@
     {
       "id": "libtv-challenges",
       "platform": "libtv",
-      "name": "LibTV 官方挑战赛与黑客松",
-      "url": "https://www.liblib.tv/",
+      "name": "LibTV 官方挑战赛与黑客松专区",
+      "url": "https://www.liblib.tv/activity",
+      "fallbackUrls": [
+        "https://www.liblib.tv/"
+      ],
       "searchQuery": "LibTV OR LiblibAI 创作大赛 挑战赛 黑客松 截止时间 规则"
     },
     {
       "id": "jimeng-events",
       "platform": "即梦",
-      "name": "即梦 AI 创作计划与专项赛事",
-      "url": "https://jimeng.jianying.com/",
+      "name": "即梦 AI 短剧工作室与创作活动",
+      "url": "https://jimeng.jianying.com/ai-tool/novel",
+      "fallbackUrls": [
+        "https://jimeng.jianying.com/ai-tool/home"
+      ],
       "searchQuery": "即梦AI 创作大赛 短剧创作计划 征集 截止时间 规则"
     },
     {
       "id": "kling-waytoagi",
       "platform": "可灵",
       "name": "可灵 Kling AI 创作大赛与联合黑客松",
-      "url": "https://hackathon.waytoagi.com/kling-image4/",
+      "url": "https://hackathon.waytoagi.com/c/kling-image4",
       "fallbackUrls": [
-        "https://app.klingai.com/cn/"
+        "https://klingai.com/app/"
       ],
       "searchQuery": "可灵 Kling AI 创作大赛 黑客松 征集 截止时间 规则"
     },
@@ -59,15 +65,18 @@
       "name": "RunningHub AIGC 赛事与工作流大赛",
       "url": "https://www.runninghub.cn/",
       "fallbackUrls": [
-        "https://www.runninghub.ai/"
+        "https://www.runninghub.ai/zh-cn"
       ],
       "searchQuery": "RunningHub 创作大赛 黑客松 截止时间 规则"
     },
     {
       "id": "seko-events",
       "platform": "Seko",
-      "name": "商汤 Seko AI 短片计划与赛事",
-      "url": "https://seko.sensetime.com/explore",
+      "name": "商汤 Seko AI 短片计划与赛事公告",
+      "url": "https://www.sensetime.com/cn/news/51170558",
+      "fallbackUrls": [
+        "https://seko.sensetime.com/explore"
+      ],
       "searchQuery": "商汤 Seko AI 短片大赛 创作计划 截止时间 规则"
     },
     {

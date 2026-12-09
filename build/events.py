@@ -120,6 +120,7 @@ def event_poster(event, categories, platforms, external_platforms, plogo, source
     if not sources:
         raise ValueError(f"{eid} 缺少官方来源")
     primary_source = sources[0]
+    cta_label = primary_source.get("cta") or "直达活动页"
     primary_link = (
         f'<a class="event-primary-link" href="{escape(primary_source["url"], quote=True)}" '
         f'target="_blank" rel="noopener noreferrer">{escape(primary_source["label"])} ↗</a>'
@@ -222,7 +223,7 @@ def event_poster(event, categories, platforms, external_platforms, plogo, source
           <span class="poster-foot-meta">{escape(foot_meta)}</span>
           <div class="poster-actions">
             <button type="button" class="poster-more-btn" data-open-event="{escape(eid)}" aria-haspopup="dialog">完整规则</button>
-            <a class="poster-cta" href="{escape(primary_source['url'], quote=True)}" target="_blank" rel="noopener noreferrer">官方入口 ↗</a>
+            <a class="poster-cta" href="{escape(primary_source['url'], quote=True)}" target="_blank" rel="noopener noreferrer">{escape(cta_label)} ↗</a>
           </div>
         </div>
       </div>
