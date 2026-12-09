@@ -24,6 +24,11 @@
       "href": "promotions.html"
     },
     {
+      "key": "events",
+      "label": "赛事活动",
+      "href": "events.html"
+    },
+    {
       "key": "cycles",
       "label": "详细排名",
       "href": "cycles.html"

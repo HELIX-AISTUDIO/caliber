@@ -1,0 +1,97 @@
+name: Sync Events Leaderboard
+
+on:
+  schedule:
+    # 每天北京时间 09:00（UTC 01:00）自动巡检一次
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      fetch_only:
+        description: "仅执行官方源可达性巡检（不调用大模型抽取）"
+        type: boolean
+        default: false
+      disable_search:
+        description: "调用 Gemini 时关闭 Google Search 联网发现"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-events
+  cancel-in-progress: false
+
+jobs:
+  sync-events:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 20 (for JS syntax selfcheck)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Sync event sources and check updates
+        id: sync
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+        run: |
+          args=(--report harvest/events-sync-report.md)
+          if [ "${{ inputs.fetch_only }}" = "true" ]; then
+            args+=(--fetch-only)
+          fi
+          if [ "${{ inputs.disable_search }}" = "true" ]; then
+            args+=(--no-search)
+          fi
+          python3 -X utf8 build/sync_events.py "${args[@]}"
+
+      - name: Rebuild site and run independent audit
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          python3 -X utf8 build/build_site.py
+          python3 -X utf8 build/audit_independent.py
+
+      - name: Open or update Pull Request
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "工作区无改动，跳过提交与 PR。"
+            exit 0
+          fi
+
+          BRANCH="bot/sync-events"
+          TODAY="$(TZ=Asia/Shanghai date +%Y-%m-%d)"
+          ADDED="${{ steps.sync.outputs.added }}"
+          UPDATED="${{ steps.sync.outputs.updated }}"
+          TITLE="chore(events): 自动同步赛事活动（+${ADDED} / ~${UPDATED} · ${TODAY}）"
+
+          git config user.name "caliber-bot[bot]"
+          git config user.email "caliber-bot[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add -A
+          git commit -m "$TITLE"
+          git push --force origin "$BRANCH"
+
+          EXISTING_PR="$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --title "$TITLE" --body-file harvest/events-sync-report.md
+          else
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file harvest/events-sync-report.md
+          fi

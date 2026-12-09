@@ -29,6 +29,7 @@ from compare import (COMPARE_CSS, DEFAULT_RESOLUTION, DISCLOSURE_JS, DISPLAY_NAM
                      compare_dataset, compare_view, membership_anchor, membership_budget_view,
                      membership_ledger_js)
 from promotions import PROMOTION_CSS, PROMOTION_JS, promotions_view
+from events import EVENTS_CSS, EVENTS_JS, events_view
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # site/
 DATA = os.path.join(ROOT, "data")
@@ -54,6 +55,7 @@ UPFRONT_PERIODS = {name: p["upfrontCreditPeriods"] for name, p in PLATFORMS.item
                    if "upfrontCreditPeriods" in p}
 COST = load("cost-seedance25.json")
 PROMOTIONS = load("promotions.json")
+EVENTS = load("events.json")
 GLOSSARY = load("glossary.json")
 CINEMATIQUE = load("cinematique.json")
 GLOS_MAP = {x["k"]: x for x in GLOSSARY["terms"]}
@@ -632,7 +634,7 @@ def main_rows_for(key):
 
 # 指纹：随数据集变化
 import hashlib
-_sig = json.dumps([COST["plans"], COST["canvasTests"], UPFRONT_PERIODS, PROMOTIONS, RATE, SPEC, BRAND],
+_sig = json.dumps([COST["plans"], COST["canvasTests"], UPFRONT_PERIODS, PROMOTIONS, EVENTS, RATE, SPEC, BRAND],
                   ensure_ascii=False, sort_keys=True)
 # ── 溯源指纹（两级）──────────────────────────────────────────────
 # FP_WORK    作品指纹：永久稳定，回答「这始终是我的作品」，任何数据更新都不变。
@@ -2598,7 +2600,7 @@ def nav(active):
     resource_group = " current" if active in {"glossary", "prompts"} else ""
     desktop = (f'<details class="nav-group{cost_group}"><summary>成本榜</summary>'
                f'<div class="nav-submenu">{items["home"]}<a href="index.html#benchmark-board">完整榜单</a>'
-               f'</div></details>{items["compare"]}{items["cost"]}{items["promotions"]}{items["cycles"]}'
+               f'</div></details>{items["compare"]}{items["cost"]}{items["promotions"]}{items["events"]}{items["cycles"]}'
                f'<details class="nav-group{resource_group}"><summary>资料</summary>'
                f'<div class="nav-submenu">{items["glossary"]}{items["prompts"]}</div></details>')
     mobile = "".join(items.values())
@@ -4415,6 +4417,10 @@ PAGES = {
                                                               source_link, table, PERIODS, SEC_PER_CLIP, COST["fx"]) + foot(),
                             canon="promotions", extra_css=COMPARE_CSS + PROMOTION_CSS,
                             extra_js=PROMOTION_JS + DISCLOSURE_JS),
+    "events.html": page("赛事活动", "AI 视频与创意平台的创作大赛、黑客松、挑战赛与影展排期及参赛规则。",
+                        nav("events"), events_view(EVENTS, PLATFORMS, plogo, source_link) + foot(),
+                        canon="events", extra_css=COMPARE_CSS + EVENTS_CSS,
+                        extra_js=EVENTS_JS + DISCLOSURE_JS),
     "compare.html": page("会员方案对比", "按统一规格并排比较会员方案的实付、可生成时长、每分钟成本和画布积分。",
                          nav("compare"), WORKSPACE_VIEW + foot(), canon="compare",
                          extra_css=COMPARE_CSS, extra_js=WORKSPACE_JS + DISCLOSURE_JS),
@@ -4684,12 +4690,14 @@ def selfcheck():
 
     tmp = os.path.join(os.path.dirname(ROOT), "harvest", "_selfcheck.js")
     os.makedirs(os.path.dirname(tmp), exist_ok=True)
-    with io.open(tmp, "w", encoding="utf-8") as f:
-        f.write(js_all)
     if NODE:
-        r = subprocess.run([NODE, "--check", tmp], capture_output=True, text=True)
-        if r.returncode != 0:
-            errs.append("cost.html: JS 语法错误\n" + (r.stderr or "")[-500:])
+        for _js_page in ("cost.html", "events.html"):
+            _page_js = "\n".join(re.findall(r"<script>(.*?)</script>", PAGES[_js_page], re.S))
+            with io.open(tmp, "w", encoding="utf-8") as f:
+                f.write(_page_js)
+            r = subprocess.run([NODE, "--check", tmp], capture_output=True, text=True)
+            if r.returncode != 0:
+                errs.append(f"{_js_page}: JS 语法错误\n" + (r.stderr or "")[-500:])
 
     return errs, warns, n_th
 

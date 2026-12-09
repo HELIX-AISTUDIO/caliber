@@ -225,6 +225,18 @@ _headers                   Cloudflare Pages 安全响应头
 
 限时权益维护在 `data/promotions.json`。每项活动保留来源和带时区的 `endsAt`，独立活动页按北京时间显示时间。官网只给截止日期时，取北京时间次日零点归档。浏览器到期后自动移入历史记录，旧活动的赠送成本按其留档报价和积分重算。
 
+## 赛事活动与自动更新
+
+独立赛事页 `events.html` 与会员积分核算完全隔离，数据维护在 `data/events.json`，自动监控源维护在 `data/event-sources.json`。浏览器端按实时时间自动流转「征集中 / 即将开赛 / 已结束」状态。
+
+定时发现新赛事与规则变更由 GitHub Actions 工作流 `.github/workflows/sync-events.yml`（每天北京时间 09:00 运行，亦支持手动 `workflow_dispatch`）配合 `build/sync_events.py` 执行：
+
+1. 在仓库 `Settings → Secrets and variables → Actions` 配置任一密钥以开启结构化抽取：
+   - **推荐**：`GEMINI_API_KEY`（默认 `gemini-2.5-flash`，原生支持 Google Search 联网发现，可在 Variables 中用 `GEMINI_MODEL` 覆盖）
+   - **备选**：`OPENAI_API_KEY`（兼容任意 OpenAI 格式接口，可在 Variables 中配置 `OPENAI_BASE_URL` 与 `OPENAI_MODEL`）
+2. 在 `Settings → Actions → General` 勾选 `Allow GitHub Actions to create and approve pull requests`。
+3. 巡检发现确凿新增或变更后，脚本先经强字段门禁校验，再依次跑完 `build/build_site.py` 与 `build/audit_independent.py`，全部通过才自动更新 `bot/sync-events` 分支并提 PR；确认合并进 `main` 后由 Cloudflare Pages 自动发布。未配密钥时自动降级为官方源可达性巡检。
+
 ## 周期结构（月付 / 季付 / 年付）
 
 `PLANS[].credits[]` 每个选项带三个周期的实付总额：

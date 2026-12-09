@@ -8,6 +8,7 @@ import io
 import json
 import re
 import os
+from datetime import datetime
 from decimal import Decimal, ROUND_HALF_UP
 from fractions import Fraction
 from html import unescape
@@ -18,6 +19,8 @@ DAT = os.path.join(ROOT, "data")
 C = json.load(io.open(os.path.join(DAT, "cost-seedance25.json"), encoding="utf-8"))
 P = json.load(io.open(os.path.join(DAT, "platforms.json"), encoding="utf-8"))
 ACTIVITIES = json.load(io.open(os.path.join(DAT, "promotions.json"), encoding="utf-8"))
+EVENTS_DATA = json.load(io.open(os.path.join(DAT, "events.json"), encoding="utf-8"))
+EVENT_SOURCES = json.load(io.open(os.path.join(DAT, "event-sources.json"), encoding="utf-8"))
 
 readings = C["canvasTests"]["rows"]
 columns = C["canvasTests"]["columns"]
@@ -292,6 +295,49 @@ for activity, resolution, period, tier, total, monthly, row in re.findall(rank_p
 chk(promotion_displayed == promotion_expected, "限时榜单的档位、赠分折算、首期实付或排序与独立复算不一致")
 chk('href="promotions.html#promotion-ranking"' in read_html("index.html"), "首页缺少限时活动榜单直达链接")
 print(f"  ✓ {len(promotion_displayed)} 条限时榜单记录独立重算，校对规格、赠分、价格与排序")
+
+events_h = read_html("events.html")
+ext_platforms = EVENTS_DATA.get("externalPlatforms", {})
+valid_event_platforms = set(P) | set(ext_platforms)
+valid_event_categories = set(EVENTS_DATA.get("categories", {}))
+event_expected = {}
+for ev in EVENTS_DATA.get("events", []):
+    eid = ev["id"]
+    chk(eid not in event_expected and re.fullmatch(r"[a-z][a-z0-9-]*", eid) is not None, f"赛事 ID 重复或无效：{eid}")
+    chk(ev["platform"] in valid_event_platforms, f"赛事平台未定义：{ev['platform']}")
+    chk(ev["category"] in valid_event_categories, f"赛事分类未定义：{ev['category']}")
+    end_dt = datetime.fromisoformat(ev["endsAt"])
+    chk(end_dt.tzinfo is not None, f"赛事截止时间缺少时区：{eid}")
+    if ev.get("startsAt"):
+        start_dt = datetime.fromisoformat(ev["startsAt"])
+        chk(start_dt.tzinfo is not None and start_dt < end_dt, f"赛事开始时间无效或晚于截止：{eid}")
+    sources = ev.get("sources", [])
+    chk(bool(sources) and all(s.get("url", "").startswith("https://") and "vertexaisearch" not in s["url"] for s in sources),
+        f"赛事来源 URL 缺失或含临时跳转链接：{eid}")
+    event_expected[eid] = (ev["platform"], ev["category"], ev["endsAt"])
+rendered_events = {
+    eid: (unescape(plat), cat, ends)
+    for eid, plat, cat, ends in re.findall(
+        r'id="([a-z][a-z0-9-]*)" data-event-card\s+data-platform="([^"]+)"\s+data-platform-name="[^"]*"\s+data-category="([^"]+)"'
+        r'.*?data-ends-at="([^"]+)"',
+        events_h,
+        re.S,
+    )
+}
+chk(rendered_events == event_expected, "赛事页渲染记录与 data/events.json 不一致")
+chk(all('data-event-card' not in read_html(pg) for pg in ("index.html", "cost.html", "compare.html", "cycles.html", "promotions.html")),
+    "常规价格或限时活动页面不应混入赛事卡片")
+chk(all('href="events.html"' in read_html(pg) for pg in ("index.html", "cost.html", "compare.html", "cycles.html", "promotions.html", "events.html")),
+    "部分页面导航缺少 events.html 入口")
+seen_event_sources = set()
+for src in EVENT_SOURCES.get("sources", []):
+    sid = src.get("id", "")
+    chk(sid not in seen_event_sources and re.fullmatch(r"[a-z][a-z0-9-]*", sid) is not None, f"赛事监控源 ID 重复或无效：{sid}")
+    seen_event_sources.add(sid)
+    chk(src.get("platform") in valid_event_platforms, f"赛事监控源平台未定义：{src.get('platform')}")
+    urls = [src.get("url", "")] + list(src.get("fallbackUrls", []))
+    chk(all(u.startswith("https://") and "vertexaisearch" not in u for u in urls), f"赛事监控源 URL 无效：{sid}")
+print(f"  ✓ 核对 {len(event_expected)} 场赛事活动与 {len(seen_event_sources)} 个自动巡检监控源")
 
 # 按 data-pt 切出三张主表 —— 不能用「下一个 <div class=\"pt」做前瞻：
 # 周期顺序改成 m→q→y 后，年付是最后一个，前瞻匹配不到任何东西。

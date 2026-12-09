@@ -1,0 +1,287 @@
+(() => {
+  const root = document.getElementById('events-root');
+  if (!root) return;
+
+  const list = document.getElementById('events-list');
+  const empty = document.getElementById('events-empty');
+  const controls = document.getElementById('events-controls');
+  const search = document.getElementById('events-search');
+  const platformMenu = document.getElementById('events-platform-menu');
+  const platformScope = document.getElementById('events-platform-scope');
+  const resetBtn = document.getElementById('events-reset');
+  const upcomingTab = document.getElementById('events-tab-upcoming');
+  const liveRegion = document.getElementById('events-announce');
+
+  const URGENT_MS = 72 * 3600 * 1000;
+  let activeTab = 'live';
+  let timer;
+
+  const items = [...list.querySelectorAll('[data-event-card]')].map(el => ({
+    el,
+    id: el.id,
+    platform: el.dataset.platform || '',
+    platformName: el.dataset.platformName || '',
+    category: el.dataset.category || '',
+    title: el.dataset.title || '',
+    start: el.dataset.startsAt ? Date.parse(el.dataset.startsAt) : NaN,
+    end: el.dataset.endsAt ? Date.parse(el.dataset.endsAt) : NaN,
+    deadlineLabel: el.dataset.deadlineLabel || '',
+    prize: el.dataset.prize || '',
+    url: el.dataset.sourceUrl || '',
+    searchText: (el.dataset.search || '').toLowerCase(),
+    remain: el.querySelector('[data-event-remain]'),
+    trigger: el.querySelector('.event-trigger'),
+    panel: el.querySelector('.event-panel'),
+  }));
+
+  const params = new URLSearchParams(location.search);
+  if (['live', 'upcoming', 'archived'].includes(params.get('status'))) {
+    activeTab = params.get('status');
+  }
+  const reqType = params.get('type') || '';
+  const typeInput = [...controls.querySelectorAll('[name="event-category"]')].find(el => el.value === reqType);
+  if (typeInput) typeInput.checked = true;
+
+  const reqPlat = params.get('platform') || '';
+  const platInput = [...controls.querySelectorAll('[name="event-platform"]')].find(el => el.value === reqPlat);
+  if (platInput) platInput.checked = true;
+
+  search.value = params.get('q') || '';
+
+  function formatRemain(ms, prefix) {
+    if (ms <= 0) return '已结束';
+    const totalMinutes = Math.floor(ms / 60000);
+    const days = Math.floor(totalMinutes / 1440);
+    const hours = Math.floor((totalMinutes % 1440) / 60);
+    const minutes = totalMinutes % 60;
+    if (days >= 7) return prefix + days + ' 天';
+    if (days >= 1) return prefix + days + ' 天 ' + hours + ' 小时';
+    if (hours >= 1) return prefix + hours + ' 小时 ' + minutes + ' 分';
+    return prefix + Math.max(1, minutes) + ' 分钟';
+  }
+
+  function currentCategory() {
+    return controls.querySelector('[name="event-category"]:checked')?.value || '';
+  }
+
+  function currentPlatform() {
+    return controls.querySelector('[name="event-platform"]:checked')?.value || '';
+  }
+
+  function matchesFilter(item, category, platform, query) {
+    if (category && item.category !== category) return false;
+    if (platform && item.platform !== platform) return false;
+    if (query) {
+      const tokens = query.split(/\s+/).filter(Boolean);
+      if (!tokens.every(tok => item.searchText.includes(tok))) return false;
+    }
+    return true;
+  }
+
+  function setExpanded(item, expanded) {
+    item.trigger.setAttribute('aria-expanded', String(expanded));
+    item.panel.hidden = !expanded;
+  }
+
+  function refresh() {
+    clearTimeout(timer);
+    const now = Date.now();
+    const category = currentCategory();
+    const platform = currentPlatform();
+    const query = search.value.trim().toLowerCase();
+
+    const checkedPlat = controls.querySelector('[name="event-platform"]:checked');
+    platformScope.textContent = checkedPlat?.dataset.label || '全部平台';
+    resetBtn.hidden = !(category || platform || query);
+
+    const groups = { live: [], upcoming: [], archived: [] };
+    let nextTick = 60000;
+
+    for (const item of items) {
+      const hasStart = Number.isFinite(item.start);
+      const hasEnd = Number.isFinite(item.end);
+      let bucket = 'live';
+      let state = 'active';
+      let text = '征集中';
+
+      if (hasEnd && now >= item.end) {
+        bucket = 'archived';
+        state = 'expired';
+        text = '已结束';
+      } else if (hasStart && now < item.start) {
+        bucket = 'upcoming';
+        state = 'upcoming';
+        text = formatRemain(item.start - now, '距开赛 ');
+        nextTick = Math.min(nextTick, Math.max(1000, item.start - now));
+      } else {
+        const remain = hasEnd ? item.end - now : Infinity;
+        state = remain <= URGENT_MS ? 'closing' : 'active';
+        text = Number.isFinite(remain) ? formatRemain(remain, '剩 ') : '征集中';
+        if (Number.isFinite(remain)) {
+          nextTick = Math.min(nextTick, Math.max(1000, remain));
+        }
+      }
+
+      item.bucket = bucket;
+      item.el.dataset.state = state;
+      if (item.remain) item.remain.textContent = text;
+      groups[bucket].push(item);
+    }
+
+    upcomingTab.hidden = groups.upcoming.length === 0;
+    if (activeTab === 'upcoming' && groups.upcoming.length === 0) {
+      activeTab = 'live';
+    }
+
+    root.querySelector('[data-count=live]').textContent = String(groups.live.length);
+    root.querySelector('[data-count=upcoming]').textContent = String(groups.upcoming.length);
+    root.querySelector('[data-count=archived]').textContent = String(groups.archived.length);
+
+    for (const btn of controls.querySelectorAll('[data-tab]')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.tab === activeTab));
+    }
+
+    const ordered = [...groups[activeTab]].sort((a, b) => {
+      if (activeTab === 'archived') return (b.end || 0) - (a.end || 0);
+      if (activeTab === 'upcoming') return (a.start || 0) - (b.start || 0);
+      return (a.end || Infinity) - (b.end || Infinity);
+    });
+
+    const visible = ordered.filter(it => matchesFilter(it, category, platform, query));
+    const visibleSet = new Set(visible);
+
+    for (const item of items) {
+      item.el.hidden = !visibleSet.has(item);
+    }
+    visible.forEach((item, idx) => {
+      if (list.children[idx] !== item.el) {
+        list.insertBefore(item.el, list.children[idx] ?? null);
+      }
+    });
+
+    empty.hidden = visible.length > 0;
+    timer = setTimeout(refresh, Math.min(nextTick, 60000));
+  }
+
+  function escapeIcs(text) {
+    return String(text || '')
+      .replace(/\\/g, '\\\\')
+      .replace(/\r?\n/g, '\\n')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,');
+  }
+
+  function toIcsUtc(dateMs) {
+    return new Date(dateMs).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+  }
+
+  function downloadIcs(item) {
+    if (!Number.isFinite(item.end)) return;
+    const startMs = item.end - 3600 * 1000;
+    const summary = item.platformName + ' · ' + item.title + '（截稿）';
+    const desc = [
+      '奖池：' + item.prize,
+      '截稿：' + item.deadlineLabel,
+      item.url ? '官方入口：' + item.url : '',
+      '来源：CALIBER 赛事活动',
+    ].filter(Boolean).join('\n');
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//HELIX AI Studio//CALIBER Events//ZH',
+      'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      'UID:' + item.id + '@caliber.helix',
+      'DTSTAMP:' + toIcsUtc(Date.now()),
+      'DTSTART:' + toIcsUtc(startMs),
+      'DTEND:' + toIcsUtc(item.end),
+      'SUMMARY:' + escapeIcs(summary),
+      'DESCRIPTION:' + escapeIcs(desc),
+      item.url ? 'URL:' + item.url : '',
+      'BEGIN:VALARM',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:' + escapeIcs(summary + ' 还有 24 小时截稿'),
+      'TRIGGER:-P1D',
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ].filter(Boolean);
+
+    const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+    const href = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = href;
+    a.download = item.id + '.ics';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 2000);
+    if (liveRegion) liveRegion.textContent = '已导出日历提醒：' + item.title;
+  }
+
+  function openHashTarget() {
+    if (location.hash.length <= 1) return;
+    const targetId = location.hash.slice(1);
+    const item = items.find(it => it.id === targetId);
+    if (!item) return;
+    if (item.bucket && item.bucket !== activeTab) {
+      activeTab = item.bucket;
+      refresh();
+    }
+    setExpanded(item, true);
+    item.el.classList.add('is-highlighted');
+    item.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => item.el.classList.remove('is-highlighted'), 2200);
+  }
+
+  controls.addEventListener('submit', event => event.preventDefault());
+  controls.addEventListener('click', event => {
+    const tab = event.target.closest('[data-tab]');
+    if (!tab) return;
+    activeTab = tab.dataset.tab;
+    refresh();
+  });
+  controls.addEventListener('change', event => {
+    if (event.target.name === 'event-platform') {
+      platformMenu.open = false;
+      platformMenu.querySelector('summary').focus({ preventScroll: true });
+    }
+    refresh();
+  });
+  search.addEventListener('input', refresh);
+
+  function resetFilters() {
+    controls.reset();
+    refresh();
+  }
+  resetBtn.addEventListener('click', resetFilters);
+  document.getElementById('events-clear-empty')?.addEventListener('click', resetFilters);
+
+  list.addEventListener('click', event => {
+    const calBtn = event.target.closest('[data-ics-id]');
+    if (calBtn) {
+      const item = items.find(c => c.id === calBtn.dataset.icsId);
+      if (item) {
+        downloadIcs(item);
+        const orig = calBtn.textContent;
+        calBtn.textContent = '已导出 .ics';
+        setTimeout(() => { calBtn.textContent = orig; }, 2000);
+      }
+      return;
+    }
+    const trigger = event.target.closest('.event-trigger');
+    if (!trigger) return;
+    const item = items.find(c => c.trigger === trigger);
+    if (item) {
+      setExpanded(item, trigger.getAttribute('aria-expanded') !== 'true');
+    }
+  });
+
+  refresh();
+  openHashTarget();
+  window.addEventListener('hashchange', openHashTarget);
+  window.addEventListener('pageshow', refresh);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refresh();
+  });
+})();
