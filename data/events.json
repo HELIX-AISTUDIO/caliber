@@ -48,8 +48,16 @@
         "theme": "higgs-runtime",
         "kicker": "黑 客 松",
         "display": "RUN:TIME",
-        "subtitle": "48 小时 AI 视频黑客松 · 45–90 秒",
-        "watermark": "48H"
+        "subtitle": "单人 48 小时限时 AI 影片冲刺，开赛公布命题并在平台内全流程生成。",
+        "watermark": "48H",
+        "prizeSub": "5 名大奖各 $50K · 50 名奖项各 $5K",
+        "specShort": "45–90 秒 · 16:9 横屏或方屏",
+        "toolShort": "全程 Higgsfield 内生成（含音画）· 加水印发 X",
+        "scheduleShort": [
+          { "t": "12-07 20:00", "d": "公布命题开赛" },
+          { "t": "12-09 19:59", "d": "48h 投稿截止" },
+          { "t": "12-09–12-12", "d": "官方评审期" }
+        ]
       },
       "category": "hackathon",
       "format": "线上 · 个人赛",
@@ -91,8 +99,15 @@
         "theme": "kling-beyond",
         "kicker": "KLING IMAGE 4.0",
         "display": "界面之外",
-        "subtitle": "原生 8K 视觉与多图一致性创作赛",
-        "watermark": "8K"
+        "subtitle": "WaytoAGI 联合可灵推出，探索原生 8K 直出、长文本排版与多图一致性。",
+        "watermark": "8K",
+        "prizeSub": "具体奖项与细则见 WaytoAGI 主页公示",
+        "specShort": "高分辨率图片为主 · 可附社媒视频链接",
+        "toolShort": "基于 Kling Image 4.0 创作 · 题材风格自定",
+        "scheduleShort": [
+          { "t": "11-18", "d": "开放线上征集" },
+          { "t": "12-13", "d": "投稿截止（北京时间）" }
+        ]
       },
       "category": "contest",
       "format": "线上 · 个人 / 团队",
@@ -134,8 +149,16 @@
         "theme": "tapnow-arena",
         "kicker": "TAPNOW ARENA · WINTER",
         "display": "MetaMorph",
-        "subtitle": "30 秒–10 分钟公开画布短片赛",
-        "watermark": "ARENA"
+        "subtitle": "MetaMorph AI Award 2027 冬季分站赛，入围作品直通年度总决赛。",
+        "watermark": "ARENA",
+        "prizeSub": "冠军 £500 + 2 万分 · 亚军 1 万分 · 晋级总评",
+        "specShort": "30 秒–10 分钟原创 AI 短片",
+        "toolShort": "≥50% 由 TapNow 生成 · 须公开画布核验",
+        "scheduleShort": [
+          { "t": "10-29", "d": "冬季赛开放征集" },
+          { "t": "12-30 23:59", "d": "冬季赛截稿" },
+          { "t": "2027 年", "d": "四季优胜进总评" }
+        ]
       },
       "category": "contest",
       "format": "线上 · 个人 / 团队",
@@ -176,8 +199,15 @@
         "theme": "libtv-drama",
         "kicker": "LIBTV · AI 短剧计划",
         "display": "抓马剧场",
-        "subtitle": "50 万+ 热门 IP 授权 · 剧情短剧招募",
-        "watermark": "DRAMA"
+        "subtitle": "联合短剧版权方开放 50 万+ 热门 IP 库，重点扶持强剧情 AI 短剧与漫剧。",
+        "watermark": "DRAMA",
+        "prizeSub": "最高 15 万现金 + 15 万积分 · 2000 万积分池",
+        "specShort": "短片/剧情短剧/漫剧 · 可交剧本或概念片",
+        "toolShort": "基于 LibTV 平台创作 · 面向团队与工作室",
+        "scheduleShort": [
+          { "t": "11-20", "d": "首期招募启动" },
+          { "t": "12-31", "d": "首期征集截止" }
+        ]
       },
       "category": "challenge",
       "format": "线上 · 创作者 / 工作室",
@@ -217,8 +247,15 @@
         "theme": "libtv-mobile",
         "kicker": "LIBTV APP · 线上挑战",
         "display": "手机出大片",
-        "subtitle": "移动端无限画布 · 影视/广告/概念片",
-        "watermark": "MOBILE"
+        "subtitle": "配合 LibTV App 移动端无限画布上线，征集手机轻量化 AI 影像大片。",
+        "watermark": "MOBILE",
+        "prizeSub": "¥20 万现金池 + 200 万+ 算力积分",
+        "specShort": "影视短片 / 广告片 / 创意美学概念片",
+        "toolShort": "须用 LibTV App 移动端画布创作并社媒发布",
+        "scheduleShort": [
+          { "t": "11-30", "d": "线上挑战开启" },
+          { "t": "2027-01-03", "d": "投稿截止日" }
+        ]
       },
       "category": "challenge",
       "format": "线上 · 个人 / 团队",
@@ -258,8 +295,16 @@
         "theme": "jimeng-drama",
         "kicker": "即梦 AI · 12 周短剧计划",
         "display": "让灵感在光影里发生",
-        "subtitle": "开放原创与官方 IP 改编双赛道",
-        "watermark": "JIMENG"
+        "subtitle": "即梦联合抖音、红果短剧与番茄小说发起，设开放原创与官方 IP 改编双赛道。",
+        "watermark": "JIMENG",
+        "prizeSub": "一等 100 万保底+100 万分 · 另设双周 TOP10 激励",
+        "specShort": "开放赛道 ≥20 分钟 · IP 赛道 ≥60 分钟（单集 >30s）",
+        "toolShort": "即梦 AI / 短剧工作室 · 限漫剧 PUGC 认证",
+        "scheduleShort": [
+          { "t": "10-15", "d": "征稿启动（12 周）" },
+          { "t": "2027-01-06", "d": "24:00 截稿" },
+          { "t": "2027-02-02", "d": "获奖公示" }
+        ]
       },
       "category": "contest",
       "format": "线上 · 认证 PUGC 创作者",
@@ -302,8 +347,16 @@
         "theme": "runway-aif",
         "kicker": "RUNWAY · AIF 2027",
         "display": "AI Festival",
-        "subtitle": "纽约 / 东京全球展映 · 3–10 分钟叙事短片",
-        "watermark": "2027"
+        "subtitle": "Runway 旗舰全球 AI 影展，横跨电影/广告/时尚/游戏/设计，入选享线下大银幕展映。",
+        "watermark": "2027",
+        "prizeSub": "大奖 $50K+100 万分 · 金 $25K · 银 $10K",
+        "specShort": "电影赛道 3–10 分钟完整叙事短片",
+        "toolShort": "须含 AI 视频 · 不强制独家使用 Runway",
+        "scheduleShort": [
+          { "t": "11-18", "d": "开放全球征片" },
+          { "t": "2027-04-06", "d": "00:00 截稿" },
+          { "t": "06-10 / 07-02", "d": "纽约 / 东京展映" }
+        ]
       },
       "category": "festival",
       "format": "线上投稿 · 多城线下展映",
@@ -345,8 +398,16 @@
         "theme": "libtv-hack",
         "kicker": "BEIJING · 3H 线下黑客松",
         "display": "手机 AI 黑客松",
-        "subtitle": "北京现场 3 小时极限组队创作",
-        "watermark": "3H"
+        "subtitle": "北京跳海酒吧线下 3 小时极限黑客松，现已完赛并进入人气奖展映公示期。",
+        "watermark": "3H",
+        "prizeSub": "金奖 iPhone Duo+5 万分 · 入围即得 1 万分与无限算力",
+        "specShort": "现场 3 小时限时创作 · 每组上限 2 人",
+        "toolShort": "全程使用 LibTV 移动端 App · 自备手机/平板",
+        "scheduleShort": [
+          { "t": "12-04", "d": "报名截止" },
+          { "t": "12-07", "d": "北京线下完赛" },
+          { "t": "12-08–12-15", "d": "人气奖公示" }
+        ]
       },
       "category": "hackathon",
       "format": "线下 · 3 小时限时赛（北京）",
@@ -386,8 +447,15 @@
         "theme": "higgs-film",
         "kicker": "HIGGSFIELD · GLOBAL FILM",
         "display": "Talent Contest",
-        "subtitle": "百万美元原生 AI 叙事短片大赛",
-        "watermark": "$1M"
+        "subtitle": "百万美元级平台原生 AI 短片大赛，国际影视与概念艺术评审团评选。",
+        "watermark": "$1M",
+        "prizeSub": "共 20 个奖项 · 一等奖 $200,000",
+        "specShort": "3–7 分钟完整 AI 叙事短片",
+        "toolShort": "全部画面须在赛期内原生生成于 Higgsfield",
+        "scheduleShort": [
+          { "t": "11-26", "d": "全球截稿" },
+          { "t": "12-03", "d": "公布获奖名单" }
+        ]
       },
       "category": "festival",
       "format": "线上 · 个人 / 团队",
@@ -426,8 +494,16 @@
         "theme": "rhtv-scifi",
         "kicker": "RUNNINGHUB × 星云奖",
         "display": "全球 AIGC 长片大赛",
-        "subtitle": "影视级长片与 ComfyUI / RHTV 工作流",
-        "watermark": "550W"
+        "subtitle": "联合华语科幻星云奖与金瞳奖发起，刘慈欣任顾问，聚焦影视级长片工作流。",
+        "watermark": "550W",
+        "prizeSub": "总奖池 ¥550 万元 · 已举办颁奖典礼",
+        "specShort": "分先导片与最终正片两阶段提交",
+        "toolShort": "基于 RunningHub 公开模型与 ComfyUI/RHTV 工作流",
+        "scheduleShort": [
+          { "t": "09-08", "d": "开放报名" },
+          { "t": "11-03", "d": "正片最终截稿" },
+          { "t": "11-14–11-15", "d": "颁奖典礼" }
+        ]
       },
       "category": "contest",
       "format": "线上 · 个人 / 团队",
@@ -470,8 +546,15 @@
         "theme": "seko-unseen",
         "kicker": "SEKO × SMG · 年度短片",
         "display": "创所未见",
-        "subtitle": "四大赛道 · 城市地标大屏展映",
-        "watermark": "2026"
+        "subtitle": "商汤 Seko 独家技术支持，设全球视野/技术创新/国际传播/静安创想四大赛道。",
+        "watermark": "2026",
+        "prizeSub": "金/银/优秀奖奖金 + SMG 东方娱乐合作与大屏展映",
+        "specShort": "30 秒–8 分钟短片 · 每人/队限投 3 件",
+        "toolShort": "须用商汤 Seko 创作 · 片头片尾规范标注",
+        "scheduleShort": [
+          { "t": "03-15", "d": "开通投稿" },
+          { "t": "10-31", "d": "征稿截止" }
+        ]
       },
       "category": "contest",
       "format": "线上 · 个人 / 团队",
@@ -510,8 +593,16 @@
         "theme": "pixverse-light",
         "kicker": "PIXVERSE · GLOBAL FILM",
         "display": "PixLight 2026",
-        "subtitle": "故事优先 · 创作者保留完整 IP 归属",
-        "watermark": "LIGHT"
+        "subtitle": "首届全球 AI 电影大赛，95 国 1,726 部作品参赛，强调故事优先与 IP 归创作者。",
+        "watermark": "LIGHT",
+        "prizeSub": "33 项获奖 · 总大奖 $100K · 金奖 $50K",
+        "specShort": "先导片 3–20 分钟 · 剧本赛道 45–90 分钟",
+        "toolShort": "以 PixVerse Canvas 为主 · 允许混搭实拍与视效",
+        "scheduleShort": [
+          { "t": "08-07", "d": "赛事启动" },
+          { "t": "10-09", "d": "全球截稿" },
+          { "t": "12-03", "d": "33 项获奖公布" }
+        ]
       },
       "category": "festival",
       "format": "线上 · 个人 / 团队",

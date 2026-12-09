@@ -196,7 +196,7 @@
 
   function openDetail(item, triggerEl) {
     if (!item || !dialog) return;
-    lastTrigger = triggerEl || item.el.querySelector('.poster-surface');
+    lastTrigger = triggerEl || item.el.querySelector('[data-open-event]');
     dialogBanner.style.setProperty('--dlg-bg', item.dlgBg);
     dialogBanner.style.setProperty('--dlg-accent', item.dlgAccent);
     dialogMark.replaceChildren();

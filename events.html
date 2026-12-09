@@ -24,7 +24,7 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23171717%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M7%2018.5%2011%2016v8H7zm7-4.5%204-2.5V24h-4zm7-4.5L25%207v17h-4z%22%2F%3E%3C%2Fsvg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23171717%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M7%2018.5%2011%2016v8H7zm7-4.5%204-2.5V24h-4zm7-4.5L25%207v17h-4z%22%2F%3E%3C%2Fsvg%3E">
 <!-- ============================================================
-     HX-CLB-WORK-20260921-A215F0AB　|　HX-CLB-ED-20261204-B6DB4A4A
+     HX-CLB-WORK-20260921-A215F0AB　|　HX-CLB-ED-20261204-14C91C7B
      © 2026 HELIX AI Studio. 保留所有权利 / All Rights Reserved.
      数据更新日期：2026-12-04　作者：HELIX AI Studio
      本页内容（含全部价格数据、归一化模型、边际成本与达标阶梯算法、结论文字及版面设计）为作者原创成果。未经书面许可，禁止：复制或转载全文/部分内容、二次发布或镜像托管、用于商业用途、用于任何 AI 模型的训练或微调、移除或篡改版权声明与溯源指纹。允许：转发原始链接、引用结论并注明出处。
@@ -34,7 +34,7 @@
 <meta name="rights" content="本页内容（含全部价格数据、归一化模型、边际成本与达标阶梯算法、结论文字及版面设计）为作者原创成果。未经书面许可，禁止：复制或转载全文/部分内容、二次发布或镜像托管、用于商业用途、用于任何 AI 模型的训练或微调、移除或篡改版权声明与溯源指纹。允许：转发原始链接、引用结论并注明出处。">
 <meta name="dcterms.rights" content="© 2026 HELIX AI Studio. 保留所有权利 / All Rights Reserved.">
 <meta name="fingerprint" content="HX-CLB-WORK-20260921-A215F0AB">
-<meta name="edition" content="HX-CLB-ED-20261204-B6DB4A4A">
+<meta name="edition" content="HX-CLB-ED-20261204-14C91C7B">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
@@ -2368,21 +2368,10 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   z-index: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
+  gap: 14px;
   width: 100%;
   height: 100%;
-  min-height: 252px;
   padding: clamp(18px, 2vw, 24px) clamp(20px, 2.2vw, 26px);
-  border: 0;
-  background: transparent;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.poster-surface:focus-visible {
-  outline: 2px solid var(--ev-accent);
-  outline-offset: -3px;
 }
 
 /* 背景巨型隐约水印（致敬 RUN:TIME 官站暗字层次） */
@@ -2443,8 +2432,10 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   text-overflow: ellipsis;
 }
 .poster-cat {
+  padding-left: 9px;
+  border-left: 1px solid rgba(255, 255, 255, .18);
   color: var(--ev-muted);
-  font-size: .75rem;
+  font-size: .74rem;
   font-weight: 540;
   white-space: nowrap;
 }
@@ -2476,12 +2467,23 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   color: rgba(255, 255, 255, .52);
 }
 
-.poster-hero {
+.poster-hero-btn {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  min-width: 0;
-  margin-block: auto;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 2px 0 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.poster-hero-btn:focus-visible {
+  outline: 2px solid var(--ev-accent);
+  outline-offset: 4px;
+  border-radius: 8px;
 }
 .poster-kicker {
   color: var(--ev-accent);
@@ -2496,77 +2498,179 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   margin: 0;
   color: var(--ev-ink);
   font-family: var(--ev-font);
-  font-size: clamp(1.75rem, 2.7vw, 2.55rem);
+  font-size: clamp(1.65rem, 2.5vw, 2.35rem);
   font-weight: var(--ev-weight);
-  line-height: 1.1;
+  line-height: 1.12;
   letter-spacing: var(--ev-track);
   text-transform: var(--ev-transform);
   text-wrap: balance;
 }
 .poster-sub {
   margin: 2px 0 0;
+  color: rgba(244, 246, 250, .78);
+  font-size: .84375rem;
+  line-height: 1.52;
+}
+
+.poster-body {
+  display: grid;
+  gap: 12px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255, 255, 255, .10);
+  margin-top: auto;
+}
+.poster-prize-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.poster-field-label {
   color: var(--ev-muted);
-  font-size: var(--type-label);
-  line-height: 1.45;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.poster-prize-vals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.poster-prize-vals strong {
+  color: #fff;
+  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+  font-weight: 740;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.poster-prize-vals span {
+  color: rgba(244, 246, 250, .72);
+  font-size: .78rem;
+  line-height: 1.4;
+}
+
+.poster-rule-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin: 0;
+  padding-top: 11px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+.poster-rule-pair > div {
+  min-width: 0;
+}
+.poster-rule-pair dt {
+  margin: 0;
+  color: var(--ev-muted);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+.poster-rule-pair dd {
+  margin: 3px 0 0;
+  color: rgba(255, 255, 255, .90);
+  font-size: .8125rem;
+  line-height: 1.46;
+}
+
+.poster-schedule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 11px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  list-style: none;
+}
+.poster-schedule li {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding-left: 11px;
+  font-size: .75rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.poster-schedule li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ev-accent);
+  transform: translateY(-50%);
+}
+.poster-schedule b {
+  color: #fff;
+  font-weight: 640;
+  white-space: nowrap;
+}
+.poster-schedule span {
+  color: var(--ev-muted);
 }
 
 .poster-bottom {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px 18px;
+  gap: 10px 14px;
   width: 100%;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, .1);
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, .10);
 }
-.poster-stats {
-  display: flex;
-  align-items: stretch;
-  gap: 18px;
-  min-width: 0;
-}
-.poster-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-.poster-stat + .poster-stat {
-  padding-left: 18px;
-  border-left: 1px solid rgba(255, 255, 255, .14);
-}
-.poster-stat span {
+.poster-foot-meta {
   color: var(--ev-muted);
-  font-size: .72rem;
-  font-weight: 540;
+  font-size: .75rem;
 }
-.poster-stat strong {
-  color: #fff;
-  font-size: clamp(.95rem, 1.35vw, 1.15rem);
-  font-weight: 700;
-  line-height: 1.25;
-  font-variant-numeric: tabular-nums;
+.poster-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.poster-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  color: rgba(255, 255, 255, .92);
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
   white-space: nowrap;
+  transition: border-color var(--studio-feedback) var(--studio-ease), background var(--studio-feedback) var(--studio-ease);
 }
-
+.poster-more-btn:hover {
+  border-color: var(--ev-accent);
+  background: rgba(255, 255, 255, .12);
+}
 .poster-cta {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 5px 15px;
+  gap: 4px;
+  min-height: 34px;
+  padding: 4px 14px;
   border-radius: 999px;
   background: var(--ev-btn-bg);
-  color: var(--ev-btn-ink);
-  font-size: var(--type-caption);
+  color: var(--ev-btn-ink) !important;
+  font-size: .78rem;
   font-weight: 700;
+  text-decoration: none;
   white-space: nowrap;
   transition: opacity var(--studio-feedback) var(--studio-ease), transform var(--studio-feedback) var(--studio-ease);
 }
-.event-poster:hover .poster-cta {
-  opacity: .94;
-  transform: translateX(2px);
+.poster-cta:hover {
+  opacity: .9;
+  color: var(--ev-btn-ink) !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -2601,7 +2705,7 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 6px 24px rgba(244, 102, 180, .32));
 }
-.event-poster[data-theme-id="higgs-runtime"] .poster-stat strong {
+.event-poster[data-theme-id="higgs-runtime"] .poster-prize-vals strong {
   font-family: "Geist", ui-monospace, monospace;
   color: #ffd9ee;
   letter-spacing: .04em;
@@ -3064,9 +3168,8 @@ body :is(.budtip,.vptitle span,.scopenote,.pjh span,.pjnote,.note.warn b,.intro 
 }
 
 @media (max-width: 560px) {
-  .poster-surface { min-height: 244px; padding: 18px; gap: 16px; }
-  .poster-stats { gap: 14px; }
-  .poster-stat + .poster-stat { padding-left: 14px; }
+  .poster-surface { padding: 16px; gap: 12px; }
+  .poster-rule-pair { grid-template-columns: minmax(0, 1fr); gap: 9px; }
   .event-specs > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 
@@ -3190,36 +3293,53 @@ i.lg-rhtv{background-size:68%}
              data-deadline-label="2026-12-09 19:59 (北京时间)"
              data-prize="$500,000 总奖池"
              data-source-url="https://higgsfield.ai/contests/runtime-contest"
-             data-search="Higgsfield RUN:TIME 48 小时黑客松 RUN:TIME 48 小时 AI 视频黑客松 · 45–90 秒 黑客松 线上 · 个人赛 全球开放 $500,000 总奖池 $500,000 5 名 Hackathon Winners 各 $50,000 + 50 名 Hackathon Awards 各 $5,000（共 55 个获奖席位） 单人 48 小时 AI 短片极限黑客松。开赛时揭晓命题约束，要求全程在 Higgsfield 竞赛项目内完成画面、配乐与配音。 45–90 秒成片，横屏（16:9）或方屏 画面、音乐、人声与对白须全流程在 Higgsfield Contest Project / Cinema Studio 内由 AI 生成 全球个人创作者，免费参与 加指定水印后公开发布至 X（附 Made in @higgsfield），并在 Higgsfield 竞赛控制台回填提交 开赛时公布具体创作命题与必含元素（如本轮开赛简报要求画面中融入绿色元素），须严格按命题落地。 须在 Higgsfield 平台内创建专属 Contest Project 完成制作，所有视觉素材、配乐与人声均须为平台内 AI 生成。 最终成片需保留指定水印并在 X 平台公开分享，同时将作品链接回填至 Higgsfield 竞赛控制台方视为有效提交。">
+             data-search="Higgsfield RUN:TIME 48 小时黑客松 RUN:TIME 单人 48 小时限时 AI 影片冲刺，开赛公布命题并在平台内全流程生成。 黑客松 线上 · 个人赛 全球开放 $500,000 总奖池 $500,000 5 名 Hackathon Winners 各 $50,000 + 50 名 Hackathon Awards 各 $5,000（共 55 个获奖席位） 单人 48 小时 AI 短片极限黑客松。开赛时揭晓命题约束，要求全程在 Higgsfield 竞赛项目内完成画面、配乐与配音。 45–90 秒成片，横屏（16:9）或方屏 画面、音乐、人声与对白须全流程在 Higgsfield Contest Project / Cinema Studio 内由 AI 生成 全球个人创作者，免费参与 加指定水印后公开发布至 X（附 Made in @higgsfield），并在 Higgsfield 竞赛控制台回填提交 开赛时公布具体创作命题与必含元素（如本轮开赛简报要求画面中融入绿色元素），须严格按命题落地。 须在 Higgsfield 平台内创建专属 Contest Project 完成制作，所有视觉素材、配乐与人声均须为平台内 AI 生成。 最终成片需保留指定水印并在 X 平台公开分享，同时将作品链接回填至 Higgsfield 竞赛控制台方视为有效提交。">
       <span class="poster-watermark" aria-hidden="true">48H</span>
-      <button type="button" class="poster-surface" data-open-event="higgsfield-runtime-2026" aria-haspopup="dialog">
+      <div class="poster-surface">
         <div class="poster-top">
           <div class="poster-brand">
             <i class="comparison-mark lg-higgsfield" aria-hidden="true"></i>
             <span class="poster-brand-name">Higgsfield</span>
-            <span class="poster-cat">· 黑客松</span>
+            <span class="poster-cat">线上 · 个人赛</span>
           </div>
           <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <div class="poster-hero">
+
+        <button type="button" class="poster-hero-btn" data-open-event="higgsfield-runtime-2026" aria-haspopup="dialog">
           <span class="poster-kicker">黑 客 松</span>
-          <h2 class="poster-display">RUN:TIME</h2>
-          <p class="poster-sub">48 小时 AI 视频黑客松 · 45–90 秒</p>
-        </div>
-        <div class="poster-bottom">
-          <div class="poster-stats">
-            <div class="poster-stat">
-              <span>奖池激励</span>
+          <h3 class="poster-display">RUN:TIME</h3>
+          <p class="poster-sub">单人 48 小时限时 AI 影片冲刺，开赛公布命题并在平台内全流程生成。</p>
+        </button>
+
+        <div class="poster-body">
+          <div class="poster-prize-row">
+            <span class="poster-field-label">奖池激励</span>
+            <div class="poster-prize-vals">
               <strong>$500,000</strong>
-            </div>
-            <div class="poster-stat">
-              <span>截稿时间</span>
-              <strong>12-09 19:59</strong>
+              <span>5 名大奖各 $50K · 50 名奖项各 $5K</span>
             </div>
           </div>
-          <span class="poster-cta">查看规则 →</span>
+          <dl class="poster-rule-pair">
+            <div>
+              <dt>作品规格</dt>
+              <dd>45–90 秒 · 16:9 横屏或方屏</dd>
+            </div>
+            <div>
+              <dt>工具与门槛</dt>
+              <dd>全程 Higgsfield 内生成（含音画）· 加水印发 X</dd>
+            </div>
+          </dl>
+          <ul class="poster-schedule" aria-label="关键时间节点"><li><b>12-07 20:00</b><span>公布命题开赛</span></li><li><b>12-09 19:59</b><span>48h 投稿截止</span></li><li><b>12-09–12-12</b><span>官方评审期</span></li></ul>
         </div>
-      </button>
+
+        <div class="poster-bottom">
+          <span class="poster-foot-meta">全球开放 · 报名免费</span>
+          <div class="poster-actions">
+            <button type="button" class="poster-more-btn" data-open-event="higgsfield-runtime-2026" aria-haspopup="dialog">完整规则</button>
+            <a class="poster-cta" href="https://higgsfield.ai/contests/runtime-contest" target="_blank" rel="noopener noreferrer">官方入口 ↗</a>
+          </div>
+        </div>
+      </div>
       <template data-event-detail>
         <p class="event-panel-intro">单人 48 小时 AI 短片极限黑客松。开赛时揭晓命题约束，要求全程在 Higgsfield 竞赛项目内完成画面、配乐与配音。</p>
         <div class="event-panel-grid">
@@ -3265,36 +3385,53 @@ i.lg-rhtv{background-size:68%}
              data-deadline-label="2026-12-07 23:59 (北京时间)"
              data-prize="金奖 iPhone Duo + 5 万积分等"
              data-source-url="https://www.liblib.tv/"
-             data-search="LibTV 首届手机 AI 黑客松（北京站） 手机 AI 黑客松 北京现场 3 小时极限组队创作 黑客松 线下 · 3 小时限时赛（北京） 北京线下 金奖 iPhone Duo + 5 万积分等 iPhone / iPad + 积分 入围即享 1 万积分与现场无限算力；金奖 iPhone Duo (256G) + 5 万分/人、银奖 iPad Pro 11&quot; + 3 万分/人、铜奖 ¥5,000 + 2 万分/人 配合 LibTV 移动端 App 推出的 3 小时线下极限黑客松，选手在北京跳海酒吧安定门店现场自由组队，用手机或平板完成创作。 现场 3 小时限时完成 AI 影像作品，每组上限 2 人 全程须使用 LibTV App 制作，选手自备兼容手机或平板设备 线上报名筛选约 50 名创作者赴北京线下参赛 12-04 报名截止，12-07 现场完赛并评选；12-08 至 12-15 开启人气奖展映公示 线下实作阶段严格限定 3 小时内使用 LibTV 移动端 App 完成作品，现场自由组队（每组至多 2 人）。 线下比赛与主评审已于 12 月 7 日结束，当前（12 月 8 日至 15 日）处于人气奖展映与公示阶段。">
+             data-search="LibTV 首届手机 AI 黑客松（北京站） 手机 AI 黑客松 北京跳海酒吧线下 3 小时极限黑客松，现已完赛并进入人气奖展映公示期。 黑客松 线下 · 3 小时限时赛（北京） 北京线下 金奖 iPhone Duo + 5 万积分等 iPhone / iPad + 积分 入围即享 1 万积分与现场无限算力；金奖 iPhone Duo (256G) + 5 万分/人、银奖 iPad Pro 11&quot; + 3 万分/人、铜奖 ¥5,000 + 2 万分/人 配合 LibTV 移动端 App 推出的 3 小时线下极限黑客松，选手在北京跳海酒吧安定门店现场自由组队，用手机或平板完成创作。 现场 3 小时限时完成 AI 影像作品，每组上限 2 人 全程须使用 LibTV App 制作，选手自备兼容手机或平板设备 线上报名筛选约 50 名创作者赴北京线下参赛 12-04 报名截止，12-07 现场完赛并评选；12-08 至 12-15 开启人气奖展映公示 线下实作阶段严格限定 3 小时内使用 LibTV 移动端 App 完成作品，现场自由组队（每组至多 2 人）。 线下比赛与主评审已于 12 月 7 日结束，当前（12 月 8 日至 15 日）处于人气奖展映与公示阶段。">
       <span class="poster-watermark" aria-hidden="true">3H</span>
-      <button type="button" class="poster-surface" data-open-event="libtv-mobile-hackathon-bj-2026" aria-haspopup="dialog">
+      <div class="poster-surface">
         <div class="poster-top">
           <div class="poster-brand">
             <i class="comparison-mark lg-libtv" aria-hidden="true"></i>
             <span class="poster-brand-name">LibTV</span>
-            <span class="poster-cat">· 黑客松</span>
+            <span class="poster-cat">线下 · 3 小时限时赛（北京）</span>
           </div>
           <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <div class="poster-hero">
+
+        <button type="button" class="poster-hero-btn" data-open-event="libtv-mobile-hackathon-bj-2026" aria-haspopup="dialog">
           <span class="poster-kicker">BEIJING · 3H 线下黑客松</span>
-          <h2 class="poster-display">手机 AI 黑客松</h2>
-          <p class="poster-sub">北京现场 3 小时极限组队创作</p>
-        </div>
-        <div class="poster-bottom">
-          <div class="poster-stats">
-            <div class="poster-stat">
-              <span>奖池激励</span>
+          <h3 class="poster-display">手机 AI 黑客松</h3>
+          <p class="poster-sub">北京跳海酒吧线下 3 小时极限黑客松，现已完赛并进入人气奖展映公示期。</p>
+        </button>
+
+        <div class="poster-body">
+          <div class="poster-prize-row">
+            <span class="poster-field-label">奖池激励</span>
+            <div class="poster-prize-vals">
               <strong>iPhone / iPad + 积分</strong>
-            </div>
-            <div class="poster-stat">
-              <span>截稿时间</span>
-              <strong>12-07 23:59</strong>
+              <span>金奖 iPhone Duo+5 万分 · 入围即得 1 万分与无限算力</span>
             </div>
           </div>
-          <span class="poster-cta">查看规则 →</span>
+          <dl class="poster-rule-pair">
+            <div>
+              <dt>作品规格</dt>
+              <dd>现场 3 小时限时创作 · 每组上限 2 人</dd>
+            </div>
+            <div>
+              <dt>工具与门槛</dt>
+              <dd>全程使用 LibTV 移动端 App · 自备手机/平板</dd>
+            </div>
+          </dl>
+          <ul class="poster-schedule" aria-label="关键时间节点"><li><b>12-04</b><span>报名截止</span></li><li><b>12-07</b><span>北京线下完赛</span></li><li><b>12-08–12-15</b><span>人气奖公示</span></li></ul>
         </div>
-      </button>
+
+        <div class="poster-bottom">
+          <span class="poster-foot-meta">北京线下 · 报名免费（入围制，约 50 人）</span>
+          <div class="poster-actions">
+            <button type="button" class="poster-more-btn" data-open-event="libtv-mobile-hackathon-bj-2026" aria-haspopup="dialog">完整规则</button>
+            <a class="poster-cta" href="https://www.liblib.tv/" target="_blank" rel="noopener noreferrer">官方入口 ↗</a>
+          </div>
+        </div>
+      </div>
       <template data-event-detail>
         <p class="event-panel-intro">配合 LibTV 移动端 App 推出的 3 小时线下极限黑客松，选手在北京跳海酒吧安定门店现场自由组队，用手机或平板完成创作。</p>
         <div class="event-panel-grid">
@@ -3348,36 +3485,53 @@ i.lg-rhtv{background-size:68%}
              data-deadline-label="2026-12-13 (当日截止)"
              data-prize="见官网实时公示"
              data-source-url="https://hackathon.waytoagi.com/kling-image4/"
-             data-search="可灵 Kling AI WaytoAGI Kling Image 4.0「界面之外」创作大赛 界面之外 原生 8K 视觉与多图一致性创作赛 创作大赛 线上 · 个人 / 团队 全球开放 见官网实时公示 见官网公示 具体奖项金额与评审细则以 WaytoAGI 赛事主页当期公示为准 WaytoAGI 联合可灵 AI 推出的 Kling Image 4.0 专题创作赛，鼓励跳脱物理与数字界面限制，探索高分辨率、长文本渲染与跨图一致性视觉表达。 图片创作为主；欢迎同步提交关联视频（需附社媒发布链接与对应图片材料） 须基于可灵 Kling Image 4.0 创作，题材、画面主体与风格完全自定 全球 AI 创作者、设计爱好者与开发者，不限专业背景 在 WaytoAGI 官方赛事页面提交图片材料；含视频作品需先发社媒再回填链接 作品围绕「界面之外」主题自由发挥，鼓励结合 Kling Image 4.0 原生高分辨率直出、长文本排版渲染及多图角色/场景一致性能力。 同时欢迎结合视频延伸创作，但须将视频公开发布至社交媒体并在投稿表单回填链接，连同图片原材一并提交。 奖金与评审细则由主办方在赛事主页实时更新，参赛前请核对当期公告。">
+             data-search="可灵 Kling AI WaytoAGI Kling Image 4.0「界面之外」创作大赛 界面之外 WaytoAGI 联合可灵推出，探索原生 8K 直出、长文本排版与多图一致性。 创作大赛 线上 · 个人 / 团队 全球开放 见官网实时公示 见官网公示 具体奖项金额与评审细则以 WaytoAGI 赛事主页当期公示为准 WaytoAGI 联合可灵 AI 推出的 Kling Image 4.0 专题创作赛，鼓励跳脱物理与数字界面限制，探索高分辨率、长文本渲染与跨图一致性视觉表达。 图片创作为主；欢迎同步提交关联视频（需附社媒发布链接与对应图片材料） 须基于可灵 Kling Image 4.0 创作，题材、画面主体与风格完全自定 全球 AI 创作者、设计爱好者与开发者，不限专业背景 在 WaytoAGI 官方赛事页面提交图片材料；含视频作品需先发社媒再回填链接 作品围绕「界面之外」主题自由发挥，鼓励结合 Kling Image 4.0 原生高分辨率直出、长文本排版渲染及多图角色/场景一致性能力。 同时欢迎结合视频延伸创作，但须将视频公开发布至社交媒体并在投稿表单回填链接，连同图片原材一并提交。 奖金与评审细则由主办方在赛事主页实时更新，参赛前请核对当期公告。">
       <span class="poster-watermark" aria-hidden="true">8K</span>
-      <button type="button" class="poster-surface" data-open-event="kling-image4-beyond-interface" aria-haspopup="dialog">
+      <div class="poster-surface">
         <div class="poster-top">
           <div class="poster-brand">
             <i class="poster-ext-mark" style="--ext-color:#0EA5E9" aria-hidden="true">KL</i>
             <span class="poster-brand-name">可灵 Kling AI × WaytoAGI</span>
-            <span class="poster-cat">· 创作大赛</span>
+            <span class="poster-cat">线上 · 个人 / 团队</span>
           </div>
           <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <div class="poster-hero">
+
+        <button type="button" class="poster-hero-btn" data-open-event="kling-image4-beyond-interface" aria-haspopup="dialog">
           <span class="poster-kicker">KLING IMAGE 4.0</span>
-          <h2 class="poster-display">界面之外</h2>
-          <p class="poster-sub">原生 8K 视觉与多图一致性创作赛</p>
-        </div>
-        <div class="poster-bottom">
-          <div class="poster-stats">
-            <div class="poster-stat">
-              <span>奖池激励</span>
+          <h3 class="poster-display">界面之外</h3>
+          <p class="poster-sub">WaytoAGI 联合可灵推出，探索原生 8K 直出、长文本排版与多图一致性。</p>
+        </button>
+
+        <div class="poster-body">
+          <div class="poster-prize-row">
+            <span class="poster-field-label">奖池激励</span>
+            <div class="poster-prize-vals">
               <strong>见官网公示</strong>
-            </div>
-            <div class="poster-stat">
-              <span>截稿时间</span>
-              <strong>12-13 截止</strong>
+              <span>具体奖项与细则见 WaytoAGI 主页公示</span>
             </div>
           </div>
-          <span class="poster-cta">查看规则 →</span>
+          <dl class="poster-rule-pair">
+            <div>
+              <dt>作品规格</dt>
+              <dd>高分辨率图片为主 · 可附社媒视频链接</dd>
+            </div>
+            <div>
+              <dt>工具与门槛</dt>
+              <dd>基于 Kling Image 4.0 创作 · 题材风格自定</dd>
+            </div>
+          </dl>
+          <ul class="poster-schedule" aria-label="关键时间节点"><li><b>11-18</b><span>开放线上征集</span></li><li><b>12-13</b><span>投稿截止（北京时间）</span></li></ul>
         </div>
-      </button>
+
+        <div class="poster-bottom">
+          <span class="poster-foot-meta">全球开放 · 报名免费</span>
+          <div class="poster-actions">
+            <button type="button" class="poster-more-btn" data-open-event="kling-image4-beyond-interface" aria-haspopup="dialog">完整规则</button>
+            <a class="poster-cta" href="https://hackathon.waytoagi.com/kling-image4/" target="_blank" rel="noopener noreferrer">官方入口 ↗</a>
+          </div>
+        </div>
+      </div>
       <template data-event-detail>
         <p class="event-panel-intro">WaytoAGI 联合可灵 AI 推出的 Kling Image 4.0 专题创作赛，鼓励跳脱物理与数字界面限制，探索高分辨率、长文本渲染与跨图一致性视觉表达。</p>
         <div class="event-panel-grid">
@@ -3423,36 +3577,53 @@ i.lg-rhtv{background-size:68%}
              data-deadline-label="2026-12-30 23:59 (北京时间)"
              data-prize="£500 现金 + 20,000 Tapies"
              data-source-url="https://app.tapnow.ai/event/72"
-             data-search="TapNow MetaMorph MetaMorph × TapNow AI 短片赛（冬季赛） MetaMorph 30 秒–10 分钟公开画布短片赛 创作大赛 线上 · 个人 / 团队 全球开放 £500 现金 + 20,000 Tapies £500 + 2 万分 冬季赛冠军 £500 + 20,000 Tapies，亚军 10,000 Tapies；入围作品晋级 MetaMorph AI Award 2027 总评 MetaMorph AI Award 2027 全年四季分站赛之一，邀请创作者在公开画布中完成原创 AI 短片并角逐年度总决赛席位。 30 秒至 10 分钟原创短片 成片至少 50% 须由 TapNow 生成，且创作画布必须设为 Public 供评审核验 全球创作者，四季分站赛免费参与 可通过 FilmFreeway 了解与登记，但所有有效参赛作品必须在截止前经 TapNow Arena 正式提交 作品必须为原创，长度控制在 30 秒至 10 分钟之间。 成片内容至少 50% 使用 TapNow 生成；用于创作的 TapNow 画布须设置为公开（Public），以便组委会核验制作过程。 仅在 FilmFreeway 登记不视为完成参赛，须在截止时间前于 TapNow Arena 活动页提交完整作品。">
+             data-search="TapNow MetaMorph MetaMorph × TapNow AI 短片赛（冬季赛） MetaMorph MetaMorph AI Award 2027 冬季分站赛，入围作品直通年度总决赛。 创作大赛 线上 · 个人 / 团队 全球开放 £500 现金 + 20,000 Tapies £500 + 2 万分 冬季赛冠军 £500 + 20,000 Tapies，亚军 10,000 Tapies；入围作品晋级 MetaMorph AI Award 2027 总评 MetaMorph AI Award 2027 全年四季分站赛之一，邀请创作者在公开画布中完成原创 AI 短片并角逐年度总决赛席位。 30 秒至 10 分钟原创短片 成片至少 50% 须由 TapNow 生成，且创作画布必须设为 Public 供评审核验 全球创作者，四季分站赛免费参与 可通过 FilmFreeway 了解与登记，但所有有效参赛作品必须在截止前经 TapNow Arena 正式提交 作品必须为原创，长度控制在 30 秒至 10 分钟之间。 成片内容至少 50% 使用 TapNow 生成；用于创作的 TapNow 画布须设置为公开（Public），以便组委会核验制作过程。 仅在 FilmFreeway 登记不视为完成参赛，须在截止时间前于 TapNow Arena 活动页提交完整作品。">
       <span class="poster-watermark" aria-hidden="true">ARENA</span>
-      <button type="button" class="poster-surface" data-open-event="tapnow-metamorph-winter-2026" aria-haspopup="dialog">
+      <div class="poster-surface">
         <div class="poster-top">
           <div class="poster-brand">
             <i class="comparison-mark lg-tapnow" aria-hidden="true"></i>
             <span class="poster-brand-name">TapNow × MetaMorph</span>
-            <span class="poster-cat">· 创作大赛</span>
+            <span class="poster-cat">线上 · 个人 / 团队</span>
           </div>
           <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <div class="poster-hero">
+
+        <button type="button" class="poster-hero-btn" data-open-event="tapnow-metamorph-winter-2026" aria-haspopup="dialog">
           <span class="poster-kicker">TAPNOW ARENA · WINTER</span>
-          <h2 class="poster-display">MetaMorph</h2>
-          <p class="poster-sub">30 秒–10 分钟公开画布短片赛</p>
-        </div>
-        <div class="poster-bottom">
-          <div class="poster-stats">
-            <div class="poster-stat">
-              <span>奖池激励</span>
+          <h3 class="poster-display">MetaMorph</h3>
+          <p class="poster-sub">MetaMorph AI Award 2027 冬季分站赛，入围作品直通年度总决赛。</p>
+        </button>
+
+        <div class="poster-body">
+          <div class="poster-prize-row">
+            <span class="poster-field-label">奖池激励</span>
+            <div class="poster-prize-vals">
               <strong>£500 + 2 万分</strong>
-            </div>
-            <div class="poster-stat">
-              <span>截稿时间</span>
-              <strong>12-30 23:59</strong>
+              <span>冠军 £500 + 2 万分 · 亚军 1 万分 · 晋级总评</span>
             </div>
           </div>
-          <span class="poster-cta">查看规则 →</span>
+          <dl class="poster-rule-pair">
+            <div>
+              <dt>作品规格</dt>
+              <dd>30 秒–10 分钟原创 AI 短片</dd>
+            </div>
+            <div>
+              <dt>工具与门槛</dt>
+              <dd>≥50% 由 TapNow 生成 · 须公开画布核验</dd>
+            </div>
+          </dl>
+          <ul class="poster-schedule" aria-label="关键时间节点"><li><b>10-29</b><span>冬季赛开放征集</span></li><li><b>12-30 23:59</b><span>冬季赛截稿</span></li><li><b>2027 年</b><span>四季优胜进总评</span></li></ul>
         </div>
-      </button>
+
+        <div class="poster-bottom">
+          <span class="poster-foot-meta">全球开放 · 报名免费</span>
+          <div class="poster-actions">
+            <button type="button" class="poster-more-btn" data-open-event="tapnow-metamorph-winter-2026" aria-haspopup="dialog">完整规则</button>
+            <a class="poster-cta" href="https://app.tapnow.ai/event/72" target="_blank" rel="noopener noreferrer">官方入口 ↗</a>
+          </div>
+        </div>
+      </div>
       <template data-event-detail>
         <p class="event-panel-intro">MetaMorph AI Award 2027 全年四季分站赛之一，邀请创作者在公开画布中完成原创 AI 短片并角逐年度总决赛席位。</p>
         <div class="event-panel-grid">
@@ -3498,36 +3669,53 @@ i.lg-rhtv{background-size:68%}
              data-deadline-label="2027-01-06 (当日截止)"
              data-prize="一等奖 ¥100 万保底 + 100 万积分"
              data-source-url="https://jimeng.jianying.com/"
-             data-search="即梦 即梦 AI 短剧创作计划「让灵感在光影里发生」 让灵感在光影里发生 开放原创与官方 IP 改编双赛道 创作大赛 线上 · 认证 PUGC 创作者 中国大陆 一等奖 ¥100 万保底 + 100 万积分 ¥100 万保底起 二等奖 10 名各 ¥10 万保底 + 10 万积分；三等奖 20 名各 ¥5 万保底 + 5 万积分；另设 5 轮双周 TOP10（各 3 万积分）及 ¥20 万 DOU+ 流量池 即梦 AI 联合抖音、红果短剧与番茄小说发起的 12 周 AI 短剧专项扶持计划，支持开放原创与官方 IP 改编双赛道。 开放赛道总时长 ≥ 20 分钟；IP 改编赛道总时长 ≥ 60 分钟；单集时长均须 &gt; 30 秒 结合即梦 AI 及短剧工作室创作，限非同人衍生二创的合规 AI 短剧 短剧创作者中心【个人身份-版权人-漫剧】认证 PUGC 创作者 短剧创作者中心直接投稿、即梦网页端活动页问卷、番茄小说或红果短剧 App 搜索活动名（四选一） 仅限非同人衍生二创的 AI 短剧作品；IP 改编赛道须选用官方 IP 库，且作品仅通过短剧创作者中心上线至抖音、红果短剧等指定平台。 终极评选共遴选 100 部入围/获奖作品，除保底金与即梦积分外，优质项目可获亿级宣发曝光与品牌商单对接。 参赛账号需先完成版权人/漫剧 PUGC 身份认证，版权授权与保底结算条款以官方活动细则为准。">
+             data-search="即梦 即梦 AI 短剧创作计划「让灵感在光影里发生」 让灵感在光影里发生 即梦联合抖音、红果短剧与番茄小说发起，设开放原创与官方 IP 改编双赛道。 创作大赛 线上 · 认证 PUGC 创作者 中国大陆 一等奖 ¥100 万保底 + 100 万积分 ¥100 万保底起 二等奖 10 名各 ¥10 万保底 + 10 万积分；三等奖 20 名各 ¥5 万保底 + 5 万积分；另设 5 轮双周 TOP10（各 3 万积分）及 ¥20 万 DOU+ 流量池 即梦 AI 联合抖音、红果短剧与番茄小说发起的 12 周 AI 短剧专项扶持计划，支持开放原创与官方 IP 改编双赛道。 开放赛道总时长 ≥ 20 分钟；IP 改编赛道总时长 ≥ 60 分钟；单集时长均须 &gt; 30 秒 结合即梦 AI 及短剧工作室创作，限非同人衍生二创的合规 AI 短剧 短剧创作者中心【个人身份-版权人-漫剧】认证 PUGC 创作者 短剧创作者中心直接投稿、即梦网页端活动页问卷、番茄小说或红果短剧 App 搜索活动名（四选一） 仅限非同人衍生二创的 AI 短剧作品；IP 改编赛道须选用官方 IP 库，且作品仅通过短剧创作者中心上线至抖音、红果短剧等指定平台。 终极评选共遴选 100 部入围/获奖作品，除保底金与即梦积分外，优质项目可获亿级宣发曝光与品牌商单对接。 参赛账号需先完成版权人/漫剧 PUGC 身份认证，版权授权与保底结算条款以官方活动细则为准。">
       <span class="poster-watermark" aria-hidden="true">JIMENG</span>
-      <button type="button" class="poster-surface" data-open-event="jimeng-short-drama-2026" aria-haspopup="dialog">
+      <div class="poster-surface">
         <div class="poster-top">
           <div class="poster-brand">
             <i class="comparison-mark lg-jimeng" aria-hidden="true"></i>
             <span class="poster-brand-name">即梦</span>
-            <span class="poster-cat">· 创作大赛</span>
+            <span class="poster-cat">线上 · 认证 PUGC 创作者</span>
           </div>
           <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <div class="poster-hero">
+
+        <button type="button" class="poster-hero-btn" data-open-event="jimeng-short-drama-2026" aria-haspopup="dialog">
           <span class="poster-kicker">即梦 AI · 12 周短剧计划</span>
-          <h2 class="poster-display">让灵感在光影里发生</h2>
-          <p class="poster-sub">开放原创与官方 IP 改编双赛道</p>
-        </div>
-        <div class="poster-bottom">
-          <div class="poster-stats">
-            <div class="poster-stat">
-              <span>奖池激励</span>
+          <h3 class="poster-display">让灵感在光影里发生</h3>
+          <p class="poster-sub">即梦联合抖音、红果短剧与番茄小说发起，设开放原创与官方 IP 改编双赛道。</p>
+        </button>
+
+        <div class="poster-body">
+          <div class="poster-prize-row">
+            <span class="poster-field-label">奖池激励</span>
+            <div class="poster-prize-vals">
               <strong>¥100 万保底起</strong>
-            </div>
-            <div class="poster-stat">
-              <span>截稿时间</span>
-              <strong>2027-01-06</strong>
+              <span>一等 100 万保底+100 万分 · 另设双周 TOP10 激励</span>
             </div>
           </div>
-          <span class="poster-cta">查看规则 →</span>
+          <dl class="poster-rule-pair">
+            <div>
+              <dt>作品规格</dt>
+              <dd>开放赛道 ≥20 分钟 · IP 赛道 ≥60 分钟（单集 &gt;30s）</dd>
+            </div>
+            <div>
+              <dt>工具与门槛</dt>
+              <dd>即梦 AI / 短剧工作室 · 限漫剧 PUGC 认证</dd>
+            </div>
+          </dl>
+          <ul class="poster-schedule" aria-label="关键时间节点"><li><b>10-15</b><span>征稿启动（12 周）</span></li><li><b>2027-01-06</b><span>24:00 截稿</span></li><li><b>2027-02-02</b><span>获奖公示</span></li></ul>
         </div>
-      </button>
+
+        <div class="poster-bottom">
+          <span class="poster-foot-meta">中国大陆 · 报名免费</span>
+          <div class="poster-actions">
+            <button type="button" class="poster-more-btn" data-open-event="jimeng-short-drama-2026" aria-haspopup="dialog">完整规则</button>
+            <a class="poster-cta" href="https://jimeng.jianying.com/" target="_blank" rel="noopener noreferrer">官方入口 ↗</a>
+          </div>
+        </div>
+      </div>
       <template data-event-detail>
         <p class="event-panel-intro">即梦 AI 联合抖音、红果短剧与番茄小说发起的 12 周 AI 短剧专项扶持计划，支持开放原创与官方 IP 改编双赛道。</p>
         <div class="event-panel-grid">
@@ -3573,36 +3761,53 @@ i.lg-rhtv{background-size:68%}
              data-deadline-label="2026-11-03 (当日截止)"
              data-prize="¥550 万元总奖池"
              data-source-url="https://www.runninghub.cn/"
-             data-search="RunningHub RHTV 华语科幻星云奖 · 金瞳奖 RunningHub 全球 AIGC 长片创作大赛 全球 AIGC 长片大赛 影视级长片与 ComfyUI / RHTV 工作流 创作大赛 线上 · 个人 / 团队 全球开放 ¥550 万元总奖池 ¥550 万 联合第十七届华语科幻星云奖、金瞳奖发起，刘慈欣担任顾问 聚焦影视级 AIGC 长片与科幻叙事的大型赛事，鼓励依托 RunningHub 公开模型与 ComfyUI/RHTV 工作流完成长篇制作。 分预告片/先导片阶段与最终正片阶段提交 要求基于 RunningHub 平台公开部署的模型或工作流完成创作 海内外 AIGC 创作者与制作团队 报名、先导片与正片阶段均已收官，颁奖典礼已于 11 月中旬举办 强调高性价比云端算力与可复用的 ComfyUI 节点/RHTV 工作流落地能力。 已于 2026 年 11 月圆满收官，保留作历届大型 AI 长片赛事时间线与规则参考。">
+             data-search="RunningHub RHTV 华语科幻星云奖 · 金瞳奖 RunningHub 全球 AIGC 长片创作大赛 全球 AIGC 长片大赛 联合华语科幻星云奖与金瞳奖发起，刘慈欣任顾问，聚焦影视级长片工作流。 创作大赛 线上 · 个人 / 团队 全球开放 ¥550 万元总奖池 ¥550 万 联合第十七届华语科幻星云奖、金瞳奖发起，刘慈欣担任顾问 聚焦影视级 AIGC 长片与科幻叙事的大型赛事，鼓励依托 RunningHub 公开模型与 ComfyUI/RHTV 工作流完成长篇制作。 分预告片/先导片阶段与最终正片阶段提交 要求基于 RunningHub 平台公开部署的模型或工作流完成创作 海内外 AIGC 创作者与制作团队 报名、先导片与正片阶段均已收官，颁奖典礼已于 11 月中旬举办 强调高性价比云端算力与可复用的 ComfyUI 节点/RHTV 工作流落地能力。 已于 2026 年 11 月圆满收官，保留作历届大型 AI 长片赛事时间线与规则参考。">
       <span class="poster-watermark" aria-hidden="true">550W</span>
-      <button type="button" class="poster-surface" data-open-event="runninghub-feature-film-2026" aria-haspopup="dialog">
+      <div class="poster-surface">
         <div class="poster-top">
           <div class="poster-brand">
             <i class="comparison-mark lg-rhtv" aria-hidden="true"></i>
             <span class="poster-brand-name">RunningHub RHTV × 华语科幻星云奖 · 金瞳奖</span>
-            <span class="poster-cat">· 创作大赛</span>
+            <span class="poster-cat">线上 · 个人 / 团队</span>
           </div>
           <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <div class="poster-hero">
+
+        <button type="button" class="poster-hero-btn" data-open-event="runninghub-feature-film-2026" aria-haspopup="dialog">
           <span class="poster-kicker">RUNNINGHUB × 星云奖</span>
-          <h2 class="poster-display">全球 AIGC 长片大赛</h2>
-          <p class="poster-sub">影视级长片与 ComfyUI / RHTV 工作流</p>
-        </div>
-        <div class="poster-bottom">
-          <div class="poster-stats">
-            <div class="poster-stat">
-              <span>奖池激励</span>
+          <h3 class="poster-display">全球 AIGC 长片大赛</h3>
+          <p class="poster-sub">联合华语科幻星云奖与金瞳奖发起，刘慈欣任顾问，聚焦影视级长片工作流。</p>
+        </button>
+
+        <div class="poster-body">
+          <div class="poster-prize-row">
+            <span class="poster-field-label">奖池激励</span>
+            <div class="poster-prize-vals">
               <strong>¥550 万</strong>
-            </div>
-            <div class="poster-stat">
-              <span>截稿时间</span>
-              <strong>11-03 截止</strong>
+              <span>总奖池 ¥550 万元 · 已举办颁奖典礼</span>
             </div>
           </div>
-          <span class="poster-cta">查看规则 →</span>
+          <dl class="poster-rule-pair">
+            <div>
+              <dt>作品规格</dt>
+              <dd>分先导片与最终正片两阶段提交</dd>
+            </div>
+            <div>
+              <dt>工具与门槛</dt>
+              <dd>基于 RunningHub 公开模型与 ComfyUI/RHTV 工作流</dd>
+            </div>
+          </dl>
+          <ul class="poster-schedule" aria-label="关键时间节点"><li><b>09-08</b><span>开放报名</span></li><li><b>11-03</b><span>正片最终截稿</span></li><li><b>11-14–11-15</b><span>颁奖典礼</span></li></ul>
         </div>
-      </button>
+
+        <div class="poster-bottom">
+          <span class="poster-foot-meta">全球开放 · 报名免费</span>
+          <div class="poster-actions">
+            <button type="button" class="poster-more-btn" data-open-event="runninghub-feature-film-2026" aria-haspopup="dialog">完整规则</button>
+            <a class="poster-cta" href="https://www.runninghub.cn/" target="_blank" rel="noopener noreferrer">官方入口 ↗</a>
+          </div>
+        </div>
+      </div>
       <template data-event-detail>
         <p class="event-panel-intro">聚焦影视级 AIGC 长片与科幻叙事的大型赛事，鼓励依托 RunningHub 公开模型与 ComfyUI/RHTV 工作流完成长篇制作。</p>
         <div class="event-panel-grid">
@@ -3648,36 +3853,53 @@ i.lg-rhtv{background-size:68%}
              data-deadline-label="2026-10-31 (当日截止)"
              data-prize="金/银/优秀奖奖金 + SMG 合作与大屏展映"
              data-source-url="https://seko.sensetime.com/explore"
-             data-search="Seko 上海广播电视台 · 静安区政府 「创所未见」2026 年度 AI 短片计划 创所未见 四大赛道 · 城市地标大屏展映 创作大赛 线上 · 个人 / 团队 海内外创作者 金/银/优秀奖奖金 + SMG 合作与大屏展映 奖金 + 展映合作 设金奖 1 名、银奖 2 名及优秀奖若干，配套 SMG 东方娱乐优先合作权、文创基金对接与城区地标户外大屏展映 商汤科技独家冠名、Seko 担任独家视频生成平台的年度 AI 短片计划，设全球视野、技术创新、国际传播与静安创想四大方向。 微短片与常规短片（30 秒至 8 分钟为主），每人/队最多提交 3 件 须使用商汤 Seko 作为核心视频生成平台，片头标注 AIGC 创作、片尾注明 Seko 及应用环节 个人及创作团队均可免费投递 通过官方邮箱投递报名信息、作品网盘链接、原创承诺及创作说明（已截稿） 四大赛道涵盖开放叙事、多模态/实时互动前沿技术探索、中外文化国际传播及「静安创想」城市命题（特约命题要求 AIGC 参与度 ≥ 70%）。 片头须标注「本作品由 AIGC 技术创作」，片尾明确署名 Seko 平台与具体 AI 参与环节。">
+             data-search="Seko 上海广播电视台 · 静安区政府 「创所未见」2026 年度 AI 短片计划 创所未见 商汤 Seko 独家技术支持，设全球视野/技术创新/国际传播/静安创想四大赛道。 创作大赛 线上 · 个人 / 团队 海内外创作者 金/银/优秀奖奖金 + SMG 合作与大屏展映 奖金 + 展映合作 设金奖 1 名、银奖 2 名及优秀奖若干，配套 SMG 东方娱乐优先合作权、文创基金对接与城区地标户外大屏展映 商汤科技独家冠名、Seko 担任独家视频生成平台的年度 AI 短片计划，设全球视野、技术创新、国际传播与静安创想四大方向。 微短片与常规短片（30 秒至 8 分钟为主），每人/队最多提交 3 件 须使用商汤 Seko 作为核心视频生成平台，片头标注 AIGC 创作、片尾注明 Seko 及应用环节 个人及创作团队均可免费投递 通过官方邮箱投递报名信息、作品网盘链接、原创承诺及创作说明（已截稿） 四大赛道涵盖开放叙事、多模态/实时互动前沿技术探索、中外文化国际传播及「静安创想」城市命题（特约命题要求 AIGC 参与度 ≥ 70%）。 片头须标注「本作品由 AIGC 技术创作」，片尾明确署名 Seko 平台与具体 AI 参与环节。">
       <span class="poster-watermark" aria-hidden="true">2026</span>
-      <button type="button" class="poster-surface" data-open-event="seko-unseen-2026" aria-haspopup="dialog">
+      <div class="poster-surface">
         <div class="poster-top">
           <div class="poster-brand">
             <i class="comparison-mark lg-seko" aria-hidden="true"></i>
             <span class="poster-brand-name">Seko × 上海广播电视台 · 静安区政府</span>
-            <span class="poster-cat">· 创作大赛</span>
+            <span class="poster-cat">线上 · 个人 / 团队</span>
           </div>
           <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <div class="poster-hero">
+
+        <button type="button" class="poster-hero-btn" data-open-event="seko-unseen-2026" aria-haspopup="dialog">
           <span class="poster-kicker">SEKO × SMG · 年度短片</span>
-          <h2 class="poster-display">创所未见</h2>
-          <p class="poster-sub">四大赛道 · 城市地标大屏展映</p>
-        </div>
-        <div class="poster-bottom">
-          <div class="poster-stats">
-            <div class="poster-stat">
-              <span>奖池激励</span>
+          <h3 class="poster-display">创所未见</h3>
+          <p class="poster-sub">商汤 Seko 独家技术支持，设全球视野/技术创新/国际传播/静安创想四大赛道。</p>
+        </button>
+
+        <div class="poster-body">
+          <div class="poster-prize-row">
+            <span class="poster-field-label">奖池激励</span>
+            <div class="poster-prize-vals">
               <strong>奖金 + 展映合作</strong>
-            </div>
-            <div class="poster-stat">
-              <span>截稿时间</span>
-              <strong>10-31 截止</strong>
+              <span>金/银/优秀奖奖金 + SMG 东方娱乐合作与大屏展映</span>
             </div>
           </div>
-          <span class="poster-cta">查看规则 →</span>
+          <dl class="poster-rule-pair">
+            <div>
+              <dt>作品规格</dt>
+              <dd>30 秒–8 分钟短片 · 每人/队限投 3 件</dd>
+            </div>
+            <div>
+              <dt>工具与门槛</dt>
+              <dd>须用商汤 Seko 创作 · 片头片尾规范标注</dd>
+            </div>
+          </dl>
+          <ul class="poster-schedule" aria-label="关键时间节点"><li><b>03-15</b><span>开通投稿</span></li><li><b>10-31</b><span>征稿截止</span></li></ul>
         </div>
-      </button>
+
+        <div class="poster-bottom">
+          <span class="poster-foot-meta">海内外创作者 · 报名免费</span>
+          <div class="poster-actions">
+            <button type="button" class="poster-more-btn" data-open-event="seko-unseen-2026" aria-haspopup="dialog">完整规则</button>
+            <a class="poster-cta" href="https://seko.sensetime.com/explore" target="_blank" rel="noopener noreferrer">官方入口 ↗</a>
+          </div>
+        </div>
+      </div>
       <template data-event-detail>
         <p class="event-panel-intro">商汤科技独家冠名、Seko 担任独家视频生成平台的年度 AI 短片计划，设全球视野、技术创新、国际传播与静安创想四大方向。</p>
         <div class="event-panel-grid">
@@ -3731,36 +3953,53 @@ i.lg-rhtv{background-size:68%}
              data-deadline-label="2026-12-31 (当日截止)"
              data-prize="单部最高 ¥30 万激励"
              data-source-url="https://www.liblib.tv/"
-             data-search="LibTV 「抓马剧场」AI 短剧创作挑战赛 抓马剧场 50 万+ 热门 IP 授权 · 剧情短剧招募 挑战赛 线上 · 创作者 / 工作室 海内外团队 单部最高 ¥30 万激励 最高 ¥30 万 单部爆款最高 ¥15 万现金 + ¥15 万等值积分；总计 2,000 万 LibTV 积分池及 50 万+ 册合作 IP 库 LibTV 联合短剧版权方推出的 AI 短剧首期招募与创作挑战赛，开放热门 IP 授权资源，重点发掘强剧情短剧与漫剧项目。 影视短片、剧情短剧、AI 漫剧、仿真人剧（支持提交剧本改编、概念片或成片企划） 基于 LibTV 平台创作与提交 国内短剧机构、海外本土团队、出海工作室及具备短剧制作能力的 AI 创作者 通过 LibTV 官网挑战赛专区报名并提交企划或作品，通过审核后对接 IP 与宣发扶持 重点面向剧情向 AI 短剧、AI 漫剧与仿真人剧创作者及机构团队，支持选用官方提供的热门 IP 库进行改编。 爆款激励由现金与等值平台积分共同构成，并配套商单推荐与宣发资源扶持。 具体立项审核标准、分账及版权合作条款以 LibTV 官网活动专区细则为准。">
+             data-search="LibTV 「抓马剧场」AI 短剧创作挑战赛 抓马剧场 联合短剧版权方开放 50 万+ 热门 IP 库，重点扶持强剧情 AI 短剧与漫剧。 挑战赛 线上 · 创作者 / 工作室 海内外团队 单部最高 ¥30 万激励 最高 ¥30 万 单部爆款最高 ¥15 万现金 + ¥15 万等值积分；总计 2,000 万 LibTV 积分池及 50 万+ 册合作 IP 库 LibTV 联合短剧版权方推出的 AI 短剧首期招募与创作挑战赛，开放热门 IP 授权资源，重点发掘强剧情短剧与漫剧项目。 影视短片、剧情短剧、AI 漫剧、仿真人剧（支持提交剧本改编、概念片或成片企划） 基于 LibTV 平台创作与提交 国内短剧机构、海外本土团队、出海工作室及具备短剧制作能力的 AI 创作者 通过 LibTV 官网挑战赛专区报名并提交企划或作品，通过审核后对接 IP 与宣发扶持 重点面向剧情向 AI 短剧、AI 漫剧与仿真人剧创作者及机构团队，支持选用官方提供的热门 IP 库进行改编。 爆款激励由现金与等值平台积分共同构成，并配套商单推荐与宣发资源扶持。 具体立项审核标准、分账及版权合作条款以 LibTV 官网活动专区细则为准。">
       <span class="poster-watermark" aria-hidden="true">DRAMA</span>
-      <button type="button" class="poster-surface" data-open-event="libtv-drama-theater-2026" aria-haspopup="dialog">
+      <div class="poster-surface">
         <div class="poster-top">
           <div class="poster-brand">
             <i class="comparison-mark lg-libtv" aria-hidden="true"></i>
             <span class="poster-brand-name">LibTV</span>
-            <span class="poster-cat">· 挑战赛</span>
+            <span class="poster-cat">线上 · 创作者 / 工作室</span>
           </div>
           <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <div class="poster-hero">
+
+        <button type="button" class="poster-hero-btn" data-open-event="libtv-drama-theater-2026" aria-haspopup="dialog">
           <span class="poster-kicker">LIBTV · AI 短剧计划</span>
-          <h2 class="poster-display">抓马剧场</h2>
-          <p class="poster-sub">50 万+ 热门 IP 授权 · 剧情短剧招募</p>
-        </div>
-        <div class="poster-bottom">
-          <div class="poster-stats">
-            <div class="poster-stat">
-              <span>奖池激励</span>
+          <h3 class="poster-display">抓马剧场</h3>
+          <p class="poster-sub">联合短剧版权方开放 50 万+ 热门 IP 库，重点扶持强剧情 AI 短剧与漫剧。</p>
+        </button>
+
+        <div class="poster-body">
+          <div class="poster-prize-row">
+            <span class="poster-field-label">奖池激励</span>
+            <div class="poster-prize-vals">
               <strong>最高 ¥30 万</strong>
-            </div>
-            <div class="poster-stat">
-              <span>截稿时间</span>
-              <strong>12-31 截止</strong>
+              <span>最高 15 万现金 + 15 万积分 · 2000 万积分池</span>
             </div>
           </div>
-          <span class="poster-cta">查看规则 →</span>
+          <dl class="poster-rule-pair">
+            <div>
+              <dt>作品规格</dt>
+              <dd>短片/剧情短剧/漫剧 · 可交剧本或概念片</dd>
+            </div>
+            <div>
+              <dt>工具与门槛</dt>
+              <dd>基于 LibTV 平台创作 · 面向团队与工作室</dd>
+            </div>
+          </dl>
+          <ul class="poster-schedule" aria-label="关键时间节点"><li><b>11-20</b><span>首期招募启动</span></li><li><b>12-31</b><span>首期征集截止</span></li></ul>
         </div>
-      </button>
+
+        <div class="poster-bottom">
+          <span class="poster-foot-meta">海内外团队 · 报名免费</span>
+          <div class="poster-actions">
+            <button type="button" class="poster-more-btn" data-open-event="libtv-drama-theater-2026" aria-haspopup="dialog">完整规则</button>
+            <a class="poster-cta" href="https://www.liblib.tv/" target="_blank" rel="noopener noreferrer">官方入口 ↗</a>
+          </div>
+        </div>
+      </div>
       <template data-event-detail>
         <p class="event-panel-intro">LibTV 联合短剧版权方推出的 AI 短剧首期招募与创作挑战赛，开放热门 IP 授权资源，重点发掘强剧情短剧与漫剧项目。</p>
         <div class="event-panel-grid">
@@ -3806,36 +4045,53 @@ i.lg-rhtv{background-size:68%}
              data-deadline-label="2027-01-03 (当日截止)"
              data-prize="¥20 万现金池 + 200 万+ 积分"
              data-source-url="https://www.liblib.tv/"
-             data-search="LibTV 「手机出大片」移动端创作挑战赛 手机出大片 移动端无限画布 · 影视/广告/概念片 挑战赛 线上 · 个人 / 团队 国内及线上 ¥20 万现金池 + 200 万+ 积分 ¥20 万 + 积分 结合社媒传播热度、集赞表现与专业评审瓜分现金及算力积分 配合 LibTV App 移动端无限画布上线的跨年线上创作挑战赛，聚焦手机端轻量化影像创作。 设影视短片、广告片、创意美学概念片三大方向 须通过 LibTV App 移动端画布创作并发布 全体 AI 影像创作者，免费参加 前往 LibTV 官网或 App 挑战赛专区按活动指引投稿，并按要求同步社媒传播 围绕影视短片、广告片与创意美学概念片三个方向投稿，鼓励发挥移动端随时创作工作流。 综合考量作品的创意表现、技术完成度、社媒互动与专业评委意见分配 20 万元现金池及 200 万+ 积分算力。 投稿画质、时长及话题标签规范以 LibTV 活动专区当期公告为准。">
+             data-search="LibTV 「手机出大片」移动端创作挑战赛 手机出大片 配合 LibTV App 移动端无限画布上线，征集手机轻量化 AI 影像大片。 挑战赛 线上 · 个人 / 团队 国内及线上 ¥20 万现金池 + 200 万+ 积分 ¥20 万 + 积分 结合社媒传播热度、集赞表现与专业评审瓜分现金及算力积分 配合 LibTV App 移动端无限画布上线的跨年线上创作挑战赛，聚焦手机端轻量化影像创作。 设影视短片、广告片、创意美学概念片三大方向 须通过 LibTV App 移动端画布创作并发布 全体 AI 影像创作者，免费参加 前往 LibTV 官网或 App 挑战赛专区按活动指引投稿，并按要求同步社媒传播 围绕影视短片、广告片与创意美学概念片三个方向投稿，鼓励发挥移动端随时创作工作流。 综合考量作品的创意表现、技术完成度、社媒互动与专业评委意见分配 20 万元现金池及 200 万+ 积分算力。 投稿画质、时长及话题标签规范以 LibTV 活动专区当期公告为准。">
       <span class="poster-watermark" aria-hidden="true">MOBILE</span>
-      <button type="button" class="poster-surface" data-open-event="libtv-mobile-film-2026" aria-haspopup="dialog">
+      <div class="poster-surface">
         <div class="poster-top">
           <div class="poster-brand">
             <i class="comparison-mark lg-libtv" aria-hidden="true"></i>
             <span class="poster-brand-name">LibTV</span>
-            <span class="poster-cat">· 挑战赛</span>
+            <span class="poster-cat">线上 · 个人 / 团队</span>
           </div>
           <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <div class="poster-hero">
+
+        <button type="button" class="poster-hero-btn" data-open-event="libtv-mobile-film-2026" aria-haspopup="dialog">
           <span class="poster-kicker">LIBTV APP · 线上挑战</span>
-          <h2 class="poster-display">手机出大片</h2>
-          <p class="poster-sub">移动端无限画布 · 影视/广告/概念片</p>
-        </div>
-        <div class="poster-bottom">
-          <div class="poster-stats">
-            <div class="poster-stat">
-              <span>奖池激励</span>
+          <h3 class="poster-display">手机出大片</h3>
+          <p class="poster-sub">配合 LibTV App 移动端无限画布上线，征集手机轻量化 AI 影像大片。</p>
+        </button>
+
+        <div class="poster-body">
+          <div class="poster-prize-row">
+            <span class="poster-field-label">奖池激励</span>
+            <div class="poster-prize-vals">
               <strong>¥20 万 + 积分</strong>
-            </div>
-            <div class="poster-stat">
-              <span>截稿时间</span>
-              <strong>2027-01-03</strong>
+              <span>¥20 万现金池 + 200 万+ 算力积分</span>
             </div>
           </div>
-          <span class="poster-cta">查看规则 →</span>
+          <dl class="poster-rule-pair">
+            <div>
+              <dt>作品规格</dt>
+              <dd>影视短片 / 广告片 / 创意美学概念片</dd>
+            </div>
+            <div>
+              <dt>工具与门槛</dt>
+              <dd>须用 LibTV App 移动端画布创作并社媒发布</dd>
+            </div>
+          </dl>
+          <ul class="poster-schedule" aria-label="关键时间节点"><li><b>11-30</b><span>线上挑战开启</span></li><li><b>2027-01-03</b><span>投稿截止日</span></li></ul>
         </div>
-      </button>
+
+        <div class="poster-bottom">
+          <span class="poster-foot-meta">国内及线上 · 报名免费</span>
+          <div class="poster-actions">
+            <button type="button" class="poster-more-btn" data-open-event="libtv-mobile-film-2026" aria-haspopup="dialog">完整规则</button>
+            <a class="poster-cta" href="https://www.liblib.tv/" target="_blank" rel="noopener noreferrer">官方入口 ↗</a>
+          </div>
+        </div>
+      </div>
       <template data-event-detail>
         <p class="event-panel-intro">配合 LibTV App 移动端无限画布上线的跨年线上创作挑战赛，聚焦手机端轻量化影像创作。</p>
         <div class="event-panel-grid">
@@ -3889,36 +4145,53 @@ i.lg-rhtv{background-size:68%}
              data-deadline-label="2027-04-06 00:00 (北京时间)"
              data-prize="电影赛道最高 $50,000 + 100 万 Credits"
              data-source-url="https://aif.runwayml.com/"
-             data-search="Runway Runway AI Festival 2027（AIF） AI Festival 纽约 / 东京全球展映 · 3–10 分钟叙事短片 影展 线上投稿 · 多城线下展映 全球开放（含受限区除外） 电影赛道最高 $50,000 + 100 万 Credits 最高 $50,000 电影赛道：Grand Prix $50,000 + 100 万分、Gold $25,000 + 50 万分、Silver $10,000 + 50 万分、Honoree×2 各 $5,000 + 10 万分、Merit×5 各 $1,000 + 10 万分；另设广告/时尚/游戏/设计赛道 Runway 旗舰级全球 AI 影像与创意节，横跨电影、广告、时尚、游戏与设计多赛道，入选作品将登陆纽约、东京与洛杉矶线下大银幕展映。 电影赛道要求 3–10 分钟完整叙事短片（题材与线性/非线性结构不限） 须包含 AI 生成视频，不强制独家使用 Runway 工具（允许混合其他生成模型） 全球年满 18 周岁个人或团队，不含法律制裁受限地区 提交视频链接（Runway/YouTube/Vimeo）、200 词内简介与 200 词内 AI 工作流说明；提交后不可修改 全程免费报名，不强制购买订阅；不限制必须独家使用 Runway 工具，但需在申请表中清晰说明 AI 在制作流程中的使用方式。 作品一经最终提交不可再编辑修改，建议提前核对视频外链访问权限与字幕完整性。 古巴、伊朗、朝鲜、俄罗斯、叙利亚及乌克兰特定受限地区居民无法参赛，完整法律细则以官网为准。">
+             data-search="Runway Runway AI Festival 2027（AIF） AI Festival Runway 旗舰全球 AI 影展，横跨电影/广告/时尚/游戏/设计，入选享线下大银幕展映。 影展 线上投稿 · 多城线下展映 全球开放（含受限区除外） 电影赛道最高 $50,000 + 100 万 Credits 最高 $50,000 电影赛道：Grand Prix $50,000 + 100 万分、Gold $25,000 + 50 万分、Silver $10,000 + 50 万分、Honoree×2 各 $5,000 + 10 万分、Merit×5 各 $1,000 + 10 万分；另设广告/时尚/游戏/设计赛道 Runway 旗舰级全球 AI 影像与创意节，横跨电影、广告、时尚、游戏与设计多赛道，入选作品将登陆纽约、东京与洛杉矶线下大银幕展映。 电影赛道要求 3–10 分钟完整叙事短片（题材与线性/非线性结构不限） 须包含 AI 生成视频，不强制独家使用 Runway 工具（允许混合其他生成模型） 全球年满 18 周岁个人或团队，不含法律制裁受限地区 提交视频链接（Runway/YouTube/Vimeo）、200 词内简介与 200 词内 AI 工作流说明；提交后不可修改 全程免费报名，不强制购买订阅；不限制必须独家使用 Runway 工具，但需在申请表中清晰说明 AI 在制作流程中的使用方式。 作品一经最终提交不可再编辑修改，建议提前核对视频外链访问权限与字幕完整性。 古巴、伊朗、朝鲜、俄罗斯、叙利亚及乌克兰特定受限地区居民无法参赛，完整法律细则以官网为准。">
       <span class="poster-watermark" aria-hidden="true">2027</span>
-      <button type="button" class="poster-surface" data-open-event="runway-aif-2027" aria-haspopup="dialog">
+      <div class="poster-surface">
         <div class="poster-top">
           <div class="poster-brand">
             <i class="poster-ext-mark" style="--ext-color:#111111" aria-hidden="true">RW</i>
             <span class="poster-brand-name">Runway</span>
-            <span class="poster-cat">· 影展</span>
+            <span class="poster-cat">线上投稿 · 多城线下展映</span>
           </div>
           <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <div class="poster-hero">
+
+        <button type="button" class="poster-hero-btn" data-open-event="runway-aif-2027" aria-haspopup="dialog">
           <span class="poster-kicker">RUNWAY · AIF 2027</span>
-          <h2 class="poster-display">AI Festival</h2>
-          <p class="poster-sub">纽约 / 东京全球展映 · 3–10 分钟叙事短片</p>
-        </div>
-        <div class="poster-bottom">
-          <div class="poster-stats">
-            <div class="poster-stat">
-              <span>奖池激励</span>
+          <h3 class="poster-display">AI Festival</h3>
+          <p class="poster-sub">Runway 旗舰全球 AI 影展，横跨电影/广告/时尚/游戏/设计，入选享线下大银幕展映。</p>
+        </button>
+
+        <div class="poster-body">
+          <div class="poster-prize-row">
+            <span class="poster-field-label">奖池激励</span>
+            <div class="poster-prize-vals">
               <strong>最高 $50,000</strong>
-            </div>
-            <div class="poster-stat">
-              <span>截稿时间</span>
-              <strong>2027-04-06 00:00</strong>
+              <span>大奖 $50K+100 万分 · 金 $25K · 银 $10K</span>
             </div>
           </div>
-          <span class="poster-cta">查看规则 →</span>
+          <dl class="poster-rule-pair">
+            <div>
+              <dt>作品规格</dt>
+              <dd>电影赛道 3–10 分钟完整叙事短片</dd>
+            </div>
+            <div>
+              <dt>工具与门槛</dt>
+              <dd>须含 AI 视频 · 不强制独家使用 Runway</dd>
+            </div>
+          </dl>
+          <ul class="poster-schedule" aria-label="关键时间节点"><li><b>11-18</b><span>开放全球征片</span></li><li><b>2027-04-06</b><span>00:00 截稿</span></li><li><b>06-10 / 07-02</b><span>纽约 / 东京展映</span></li></ul>
         </div>
-      </button>
+
+        <div class="poster-bottom">
+          <span class="poster-foot-meta">全球开放（含受限区除外） · 报名免费</span>
+          <div class="poster-actions">
+            <button type="button" class="poster-more-btn" data-open-event="runway-aif-2027" aria-haspopup="dialog">完整规则</button>
+            <a class="poster-cta" href="https://aif.runwayml.com/" target="_blank" rel="noopener noreferrer">官方入口 ↗</a>
+          </div>
+        </div>
+      </div>
       <template data-event-detail>
         <p class="event-panel-intro">Runway 旗舰级全球 AI 影像与创意节，横跨电影、广告、时尚、游戏与设计多赛道，入选作品将登陆纽约、东京与洛杉矶线下大银幕展映。</p>
         <div class="event-panel-grid">
@@ -3964,36 +4237,53 @@ i.lg-rhtv{background-size:68%}
              data-deadline-label="2026-11-27 (当日截止)"
              data-prize="$1,000,000 总奖池"
              data-source-url="https://higgsfield.ai/"
-             data-search="Higgsfield Higgsfield Global Film Festival / Talent Contest Talent Contest 百万美元原生 AI 叙事短片大赛 影展 线上 · 个人 / 团队 全球开放 $1,000,000 总奖池 $1,000,000 设 20 个奖项，含 $200,000 一等奖、专项分类奖与观众选择奖 Higgsfield 百万美元级平台原生 AI 短片大赛，聚焦 3–7 分钟完整叙事短片，由国际影视及概念艺术评委评审。 3–7 分钟完整 AI 生成短片 所有视频与图像须在比赛窗口期内原生生成于 Higgsfield 平台 全球创作者 已在竞赛期内通过 Higgsfield 官方渠道完成投稿，结果已于 12 月 3 日公布 要求全部画面素材在指定比赛窗口内于 Higgsfield 原生生成，用于区分过往存量素材。 评审团涵盖影视工业从业者与知名概念艺术家（如 Jama Jurabayev 等），聚焦叙事与电影感完成度。">
+             data-search="Higgsfield Higgsfield Global Film Festival / Talent Contest Talent Contest 百万美元级平台原生 AI 短片大赛，国际影视与概念艺术评审团评选。 影展 线上 · 个人 / 团队 全球开放 $1,000,000 总奖池 $1,000,000 设 20 个奖项，含 $200,000 一等奖、专项分类奖与观众选择奖 Higgsfield 百万美元级平台原生 AI 短片大赛，聚焦 3–7 分钟完整叙事短片，由国际影视及概念艺术评委评审。 3–7 分钟完整 AI 生成短片 所有视频与图像须在比赛窗口期内原生生成于 Higgsfield 平台 全球创作者 已在竞赛期内通过 Higgsfield 官方渠道完成投稿，结果已于 12 月 3 日公布 要求全部画面素材在指定比赛窗口内于 Higgsfield 原生生成，用于区分过往存量素材。 评审团涵盖影视工业从业者与知名概念艺术家（如 Jama Jurabayev 等），聚焦叙事与电影感完成度。">
       <span class="poster-watermark" aria-hidden="true">$1M</span>
-      <button type="button" class="poster-surface" data-open-event="higgsfield-film-festival-2026" aria-haspopup="dialog">
+      <div class="poster-surface">
         <div class="poster-top">
           <div class="poster-brand">
             <i class="comparison-mark lg-higgsfield" aria-hidden="true"></i>
             <span class="poster-brand-name">Higgsfield</span>
-            <span class="poster-cat">· 影展</span>
+            <span class="poster-cat">线上 · 个人 / 团队</span>
           </div>
           <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <div class="poster-hero">
+
+        <button type="button" class="poster-hero-btn" data-open-event="higgsfield-film-festival-2026" aria-haspopup="dialog">
           <span class="poster-kicker">HIGGSFIELD · GLOBAL FILM</span>
-          <h2 class="poster-display">Talent Contest</h2>
-          <p class="poster-sub">百万美元原生 AI 叙事短片大赛</p>
-        </div>
-        <div class="poster-bottom">
-          <div class="poster-stats">
-            <div class="poster-stat">
-              <span>奖池激励</span>
+          <h3 class="poster-display">Talent Contest</h3>
+          <p class="poster-sub">百万美元级平台原生 AI 短片大赛，国际影视与概念艺术评审团评选。</p>
+        </button>
+
+        <div class="poster-body">
+          <div class="poster-prize-row">
+            <span class="poster-field-label">奖池激励</span>
+            <div class="poster-prize-vals">
               <strong>$1,000,000</strong>
-            </div>
-            <div class="poster-stat">
-              <span>截稿时间</span>
-              <strong>11-27 截止</strong>
+              <span>共 20 个奖项 · 一等奖 $200,000</span>
             </div>
           </div>
-          <span class="poster-cta">查看规则 →</span>
+          <dl class="poster-rule-pair">
+            <div>
+              <dt>作品规格</dt>
+              <dd>3–7 分钟完整 AI 叙事短片</dd>
+            </div>
+            <div>
+              <dt>工具与门槛</dt>
+              <dd>全部画面须在赛期内原生生成于 Higgsfield</dd>
+            </div>
+          </dl>
+          <ul class="poster-schedule" aria-label="关键时间节点"><li><b>11-26</b><span>全球截稿</span></li><li><b>12-03</b><span>公布获奖名单</span></li></ul>
         </div>
-      </button>
+
+        <div class="poster-bottom">
+          <span class="poster-foot-meta">全球开放 · 报名免费</span>
+          <div class="poster-actions">
+            <button type="button" class="poster-more-btn" data-open-event="higgsfield-film-festival-2026" aria-haspopup="dialog">完整规则</button>
+            <a class="poster-cta" href="https://higgsfield.ai/" target="_blank" rel="noopener noreferrer">官方入口 ↗</a>
+          </div>
+        </div>
+      </div>
       <template data-event-detail>
         <p class="event-panel-intro">Higgsfield 百万美元级平台原生 AI 短片大赛，聚焦 3–7 分钟完整叙事短片，由国际影视及概念艺术评委评审。</p>
         <div class="event-panel-grid">
@@ -4039,36 +4329,53 @@ i.lg-rhtv{background-size:68%}
              data-deadline-label="2026-10-10 (当日截止)"
              data-prize="$300,000 总奖池"
              data-source-url="https://app.pixverse.ai/challenge/pixlight/winners"
-             data-search="PixVerse PixLight 2026 全球 AI 电影大赛 PixLight 2026 故事优先 · 创作者保留完整 IP 归属 影展 线上 · 个人 / 团队 全球开放 $300,000 总奖池 $300,000 共 33 个获奖项目，含 $100,000 总大奖及 $50,000 金奖等 PixVerse 首届全球 AI 电影竞赛，共吸引 95 个国家与地区 1,726 部作品参赛，强调「故事优先」并承诺创作者保留完整 IP 归属权。 先导片赛道 3–20 分钟成片；剧本赛道 45–90 分钟长片剧本 + 提案短片 先导片赛道以 PixVerse Canvas 为主制作，允许融合实拍镜头与传统视效 全球创作者免费参与，可同时申报双赛道 已截稿并完成评选，获奖作品展映已于 12 月 3 日上线 分设 Under the Skin（剧情/现实）、Worlds Beyond（科幻/奇幻）、Edge of Seat（悬疑/惊悚/动作）三大主题单元。 创作者保留故事、角色、世界观与剧本的完整独立知识产权（IP）。">
+             data-search="PixVerse PixLight 2026 全球 AI 电影大赛 PixLight 2026 首届全球 AI 电影大赛，95 国 1,726 部作品参赛，强调故事优先与 IP 归创作者。 影展 线上 · 个人 / 团队 全球开放 $300,000 总奖池 $300,000 共 33 个获奖项目，含 $100,000 总大奖及 $50,000 金奖等 PixVerse 首届全球 AI 电影竞赛，共吸引 95 个国家与地区 1,726 部作品参赛，强调「故事优先」并承诺创作者保留完整 IP 归属权。 先导片赛道 3–20 分钟成片；剧本赛道 45–90 分钟长片剧本 + 提案短片 先导片赛道以 PixVerse Canvas 为主制作，允许融合实拍镜头与传统视效 全球创作者免费参与，可同时申报双赛道 已截稿并完成评选，获奖作品展映已于 12 月 3 日上线 分设 Under the Skin（剧情/现实）、Worlds Beyond（科幻/奇幻）、Edge of Seat（悬疑/惊悚/动作）三大主题单元。 创作者保留故事、角色、世界观与剧本的完整独立知识产权（IP）。">
       <span class="poster-watermark" aria-hidden="true">LIGHT</span>
-      <button type="button" class="poster-surface" data-open-event="pixverse-pixlight-2026" aria-haspopup="dialog">
+      <div class="poster-surface">
         <div class="poster-top">
           <div class="poster-brand">
             <i class="poster-ext-mark" style="--ext-color:#7C3AED" aria-hidden="true">PV</i>
             <span class="poster-brand-name">PixVerse</span>
-            <span class="poster-cat">· 影展</span>
+            <span class="poster-cat">线上 · 个人 / 团队</span>
           </div>
           <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <div class="poster-hero">
+
+        <button type="button" class="poster-hero-btn" data-open-event="pixverse-pixlight-2026" aria-haspopup="dialog">
           <span class="poster-kicker">PIXVERSE · GLOBAL FILM</span>
-          <h2 class="poster-display">PixLight 2026</h2>
-          <p class="poster-sub">故事优先 · 创作者保留完整 IP 归属</p>
-        </div>
-        <div class="poster-bottom">
-          <div class="poster-stats">
-            <div class="poster-stat">
-              <span>奖池激励</span>
+          <h3 class="poster-display">PixLight 2026</h3>
+          <p class="poster-sub">首届全球 AI 电影大赛，95 国 1,726 部作品参赛，强调故事优先与 IP 归创作者。</p>
+        </button>
+
+        <div class="poster-body">
+          <div class="poster-prize-row">
+            <span class="poster-field-label">奖池激励</span>
+            <div class="poster-prize-vals">
               <strong>$300,000</strong>
-            </div>
-            <div class="poster-stat">
-              <span>截稿时间</span>
-              <strong>10-10 截止</strong>
+              <span>33 项获奖 · 总大奖 $100K · 金奖 $50K</span>
             </div>
           </div>
-          <span class="poster-cta">查看规则 →</span>
+          <dl class="poster-rule-pair">
+            <div>
+              <dt>作品规格</dt>
+              <dd>先导片 3–20 分钟 · 剧本赛道 45–90 分钟</dd>
+            </div>
+            <div>
+              <dt>工具与门槛</dt>
+              <dd>以 PixVerse Canvas 为主 · 允许混搭实拍与视效</dd>
+            </div>
+          </dl>
+          <ul class="poster-schedule" aria-label="关键时间节点"><li><b>08-07</b><span>赛事启动</span></li><li><b>10-09</b><span>全球截稿</span></li><li><b>12-03</b><span>33 项获奖公布</span></li></ul>
         </div>
-      </button>
+
+        <div class="poster-bottom">
+          <span class="poster-foot-meta">全球开放 · 报名免费</span>
+          <div class="poster-actions">
+            <button type="button" class="poster-more-btn" data-open-event="pixverse-pixlight-2026" aria-haspopup="dialog">完整规则</button>
+            <a class="poster-cta" href="https://app.pixverse.ai/challenge/pixlight/winners" target="_blank" rel="noopener noreferrer">官方入口 ↗</a>
+          </div>
+        </div>
+      </div>
       <template data-event-detail>
         <p class="event-panel-intro">PixVerse 首届全球 AI 电影竞赛，共吸引 95 个国家与地区 1,726 部作品参赛，强调「故事优先」并承诺创作者保留完整 IP 归属权。</p>
         <div class="event-panel-grid">
@@ -4613,7 +4920,7 @@ var GLOS = {"koujing": {"t": "口径", "s": "把各平台互不相通的积分�
 
   function openDetail(item, triggerEl) {
     if (!item || !dialog) return;
-    lastTrigger = triggerEl || item.el.querySelector('.poster-surface');
+    lastTrigger = triggerEl || item.el.querySelector('[data-open-event]');
     dialogBanner.style.setProperty('--dlg-bg', item.dlgBg);
     dialogBanner.style.setProperty('--dlg-accent', item.dlgAccent);
     dialogMark.replaceChildren();

@@ -98,12 +98,23 @@ def event_poster(event, categories, platforms, external_platforms, plogo, source
     theme_id = visual.get("theme") or DEFAULT_THEME_BY_PLATFORM.get(platform_key, "libtv-mobile")
     kicker = visual.get("kicker") or f"{platform_name} · {cat_label}"
     display_title = visual.get("display") or event["title"]
-    subtitle = visual.get("subtitle") or event.get("format", "")
+    subtitle = visual.get("subtitle") or event["summary"]
     watermark = visual.get("watermark") or platform_name[:6].upper()
+    prize_sub = visual.get("prizeSub") or event.get("prizeDetail") or ""
+    spec_short = visual.get("specShort") or event["specs"]
+    tool_short = visual.get("toolShort") or event["tools"]
+    schedule_nodes = visual.get("scheduleShort") or [
+        {"t": node["date"], "d": node["label"]} for node in event.get("timeline", [])[:3]
+    ]
     dlg_bg, dlg_accent = DIALOG_BANNER_PALETTE.get(theme_id, ("#0e1014", "#d1fe17"))
 
     provider_text = f"{platform_name} × {event['coHost']}" if event.get("coHost") else platform_name
     prize_short = event.get("prizeShort") or event["prize"]
+    foot_meta = " · ".join(filter(None, [event.get("region", ""), f"报名{event['entryFee']}" if event.get("entryFee") else ""]))
+    schedule_html = "".join(
+        f'<li><b>{escape(node["t"])}</b><span>{escape(node["d"])}</span></li>'
+        for node in schedule_nodes
+    )
 
     sources = event.get("sources", [])
     if not sources:
@@ -170,34 +181,51 @@ def event_poster(event, categories, platforms, external_platforms, plogo, source
              data-source-url="{escape(primary_source['url'], quote=True)}"
              data-search="{escape(search_blob)}">
       <span class="poster-watermark" aria-hidden="true">{escape(watermark)}</span>
-      <button type="button" class="poster-surface" data-open-event="{escape(eid)}" aria-haspopup="dialog">
+      <div class="poster-surface">
         <div class="poster-top">
           <div class="poster-brand">
             {mark}
             <span class="poster-brand-name">{escape(provider_text)}</span>
-            <span class="poster-cat">· {escape(cat_label)}</span>
+            <span class="poster-cat">{escape(event.get("format", cat_label))}</span>
           </div>
           <span class="poster-timer" data-event-remain>征集中</span>
         </div>
-        <div class="poster-hero">
+
+        <button type="button" class="poster-hero-btn" data-open-event="{escape(eid)}" aria-haspopup="dialog">
           <span class="poster-kicker">{escape(kicker)}</span>
-          <h2 class="poster-display">{escape(display_title)}</h2>
+          <h3 class="poster-display">{escape(display_title)}</h3>
           <p class="poster-sub">{escape(subtitle)}</p>
-        </div>
-        <div class="poster-bottom">
-          <div class="poster-stats">
-            <div class="poster-stat">
-              <span>奖池激励</span>
+        </button>
+
+        <div class="poster-body">
+          <div class="poster-prize-row">
+            <span class="poster-field-label">奖池激励</span>
+            <div class="poster-prize-vals">
               <strong>{escape(prize_short)}</strong>
-            </div>
-            <div class="poster-stat">
-              <span>截稿时间</span>
-              <strong>{escape(cutoff_short)}</strong>
+              <span>{escape(prize_sub)}</span>
             </div>
           </div>
-          <span class="poster-cta">查看规则 →</span>
+          <dl class="poster-rule-pair">
+            <div>
+              <dt>作品规格</dt>
+              <dd>{escape(spec_short)}</dd>
+            </div>
+            <div>
+              <dt>工具与门槛</dt>
+              <dd>{escape(tool_short)}</dd>
+            </div>
+          </dl>
+          <ul class="poster-schedule" aria-label="关键时间节点">{schedule_html}</ul>
         </div>
-      </button>
+
+        <div class="poster-bottom">
+          <span class="poster-foot-meta">{escape(foot_meta)}</span>
+          <div class="poster-actions">
+            <button type="button" class="poster-more-btn" data-open-event="{escape(eid)}" aria-haspopup="dialog">完整规则</button>
+            <a class="poster-cta" href="{escape(primary_source['url'], quote=True)}" target="_blank" rel="noopener noreferrer">官方入口 ↗</a>
+          </div>
+        </div>
+      </div>
       <template data-event-detail>
         <p class="event-panel-intro">{escape(event["summary"])}</p>
         <div class="event-panel-grid">
