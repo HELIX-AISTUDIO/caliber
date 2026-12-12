@@ -2,6 +2,12 @@
   const profile = document.querySelector('.benchmark-profile');
   const profileToggle = document.getElementById('profile-toggle');
   const profileCalculation = document.getElementById('profile-calculation');
+  const expandOverview = document.querySelector('.overview-expand');
+  expandOverview?.addEventListener('click', () => {
+    const providers = document.getElementById('overview-providers');
+    providers.hidden = !providers.hidden;
+    expandOverview.setAttribute('aria-expanded', String(!providers.hidden));
+  });
   profileToggle?.addEventListener('click', () => {
     profileCalculation.hidden = !profileCalculation.hidden;
     profileToggle.setAttribute('aria-expanded', String(!profileCalculation.hidden));
@@ -84,10 +90,18 @@
       caption.className = 'profile-caption';
       caption.textContent = byBudget ? '预算内最多可生成 · 分钟/月' : '达标最低实付';
       const used = (byBudget ? offer.capacity : scope.targetTasks) * offer.creditsPerClip;
+      const gauge = document.createElement('span');
+      gauge.className = 'profile-gauge';
+      amount.classList.toggle('profile-wide-value', value.length > 5);
+      const share = used / offer.monthlyCredits;
       const tape = document.createElement('span');
       tape.className = 'profile-credit-meter';
       tape.setAttribute('aria-hidden', 'true');
-      tape.style.setProperty('--fill', used / offer.monthlyCredits * 100 + '%');
+      tape.style.setProperty('--fill', share * 270 + 'deg');
+      const percentage = document.createElement('small');
+      percentage.className = 'profile-percent';
+      percentage.textContent = '月积分用量 ' + (share * 100).toLocaleString('zh-CN', {maximumFractionDigits: 1}) + '%';
+      gauge.append(tape, amount, caption, percentage);
       const credits = document.createElement('span');
       credits.className = 'profile-credit-labels';
       const consumed = document.createElement('span');
@@ -96,12 +110,13 @@
       rate.textContent = minuteCreditsText(offer.creditsPerClip);
       const granted = document.createElement('span');
       granted.textContent = allowanceText(offer);
-      credits.append(rate, consumed, granted);
       const minuteCost = document.createElement('span');
       minuteCost.className = 'profile-minute-cost';
       const delivered = byBudget ? offer.periodCapacity : scope.targetTasks * offer.months;
       minuteCost.textContent = perClip.format(offer.pay / outputMinutes(delivered)) + '/分钟';
-      button.append(amount, caption, minuteCost, tape, credits, identity);
+      credits.append(minuteCost, rate, consumed, granted);
+      button.setAttribute('aria-label', label + '，' + percentage.textContent + '，' + minuteCost.textContent);
+      button.append(gauge, credits, identity);
       return button;
     }));
     if (!sample.length) rows.textContent = scope.issue || '当前条件下暂无可比较的档位。';
@@ -166,6 +181,8 @@
       item.append(header, metric, detail);
       item.addEventListener('click', () => {
         (byBudget ? budget : target).value = amount;
+        rowPlans.clear();
+        sort = null;
         rankView.querySelector('[value=table]').checked = true;
         render();
         result.focus({preventScroll:true});

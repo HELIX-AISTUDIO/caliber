@@ -262,7 +262,7 @@ def campaign_ranking(campaigns, platforms, canvas, plogo, cash, periods, clip_se
         <tr data-promotion-offer="{key}" data-resolution="{resolution}" data-billing="{period}" data-tier="{escape(quote["tier"])}"
             data-period-clips="{total_clips}" data-monthly-clips="{monthly_clips}"
             data-platform="{escape(platform)}" data-platform-name="{platform_name}"
-            data-pay="{pay_cny}" data-capacity="{duration}" data-unit="{unit}" hidden>
+            data-pay="{pay_cny}" data-capacity="{duration}" data-unit="{unit}" data-rate="{credits * 60 / clip_seconds}" hidden>
           <td>
             <div class="compare-row-identity">
               <span class="compare-rank promotion-position"></span>
@@ -332,7 +332,7 @@ def campaign_ranking(campaigns, platforms, canvas, plogo, cash, periods, clip_se
             <legend>分辨率</legend><div>{options}</div>
           </fieldset>
         </div>
-        <div class="board-guide"><span>每家平台默认展示一档，展开可查看该平台的活动档位。</span>
+        <div class="board-guide"><span>每家平台按当前排序展示一档。不同平台积分面值不同，比较价格请看每分钟成本。</span>
           <a id="promotion-coverage-link" href="#promotion-ranking-coverage" hidden>其他平台为何未上榜 <span aria-hidden="true">→</span></a></div>
         <div class="compare-toolbar">
           {ranking_view_choices()}
@@ -424,6 +424,7 @@ def promotions_view(data, platforms, canvas, plogo, cash, source_link, table, pe
     </nav>
   </header>
   <nav class="campaign-status-nav" aria-label="按活动状态跳转">
+    <a href="#promotion-ranking">性价比榜</a>
     <a href="#campaign-current">当前活动 <span data-campaign-count="active"></span></a>
     <a href="#campaign-unconfirmed" data-campaign-unconfirmed hidden>截止待确认 <span data-campaign-count="unconfirmed"></span></a>
     <a href="#campaign-history">活动归档</a>

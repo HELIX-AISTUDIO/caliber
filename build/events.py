@@ -83,7 +83,10 @@ def event_card(event, order_index, categories, platforms, external_platforms, so
         raise ValueError(f"{eid} 类别无效：{cat_key}")
     cat_label = categories[cat_key]["label"].split(" / ")[0]
 
-    cutoff_full, _cutoff_short, cutoff_unit = format_deadline(event, reference_year)
+    cutoff_full, cutoff_short, cutoff_unit = format_deadline(event, reference_year)
+    date_badge = "" if event.get("alwaysLive") else (
+        f'<time class="arena-date" datetime="{escape(event["endsAt"])}">{escape(cutoff_short)} 截稿</time>'
+    )
     starts_at = event.get("startsAt", "")
     if starts_at:
         start_dt = parse_iso(starts_at, f"{eid}.startsAt")
@@ -176,6 +179,7 @@ def event_card(event, order_index, categories, platforms, external_platforms, so
                 aria-haspopup="dialog" aria-label="查看 {escape(event['title'])} 规则与赛程"></button>
         <div class="arena-top">
           <span class="arena-status">{CLOCK_SVG}<span data-event-remain>{escape(ongoing_label)}</span></span>
+          {date_badge}
         </div>
         <div class="arena-bottom">
           <h3 class="arena-title">{escape(event["title"])}</h3>
@@ -260,7 +264,7 @@ def events_view(data, platforms, plogo, source_link):
                 f'<a class="platform-shelf-hub" href="{escape(hub["url"], quote=True)}" '
                 f'target="_blank" rel="noopener noreferrer">{escape(hub_label)} ↗</a>'
             )
-        slug = re.sub(r"[^a-z0-9]+", "-", pkey.lower()).strip("-") or "platform"
+        slug = re.sub(r"[^a-z0-9]+", "-", pkey.lower()).strip("-") or pkey.encode("utf-8").hex()
         shelves_html.append(f"""
     <section class="platform-shelf" data-platform-shelf="{escape(pkey)}" aria-labelledby="shelf-title-{escape(slug)}">
       <header class="platform-shelf-head">
@@ -295,7 +299,7 @@ def events_view(data, platforms, plogo, source_link):
   <header class="events-header">
     <div>
       <h1>赛事活动</h1>
-      <p>按官方平台分排汇总 AI 视频创作大赛、黑客松与影展；点击海报查看规则与赛程，右下角直达官网。</p>
+      <p>按平台查看创作大赛、黑客松与影展。点击海报查看赛程和规则，截稿时间为北京时间。</p>
     </div>
     <span class="events-updated">核对于 <time datetime="{checked}">{checked}</time></span>
   </header>
@@ -329,6 +333,10 @@ def events_view(data, platforms, plogo, source_link):
     </div>
   </form>
 
+  <div class="events-results-head">
+    <span id="events-match" role="status"></span>
+    <button type="button" id="events-soon" aria-pressed="false">72 小时内截稿</button>
+  </div>
   <div class="platform-shelves" id="events-list">{"".join(shelves_html)}</div>
   <p class="events-empty" id="events-empty" hidden>当前条件下暂无赛事。<button type="button" id="events-clear-empty">显示全部</button></p>
 

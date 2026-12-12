@@ -16,6 +16,8 @@
   const providers = document.getElementById('member-providers');
   const pickBar = document.getElementById('member-picks');
   const compare = document.getElementById('member-compare');
+  const expandPlans = document.getElementById('member-expand');
+  let showEveryPlan = false;
   const money = new Intl.NumberFormat('zh-CN', {style:'currency', currency:'CNY', trailingZeroDisplay:'stripIfInteger'});
   const cents = new Intl.NumberFormat('zh-CN', {style:'currency', currency:'CNY'});
   const picked = new Set();
@@ -148,7 +150,12 @@
       if (key) button.prepend(logoFor(key));
       return button;
     }));
-    const visible = platform ? all.filter(offer => offer.plan.platform === platform) : uniqueOffers(all);
+    const visible = platform ? all.filter(offer => offer.plan.platform === platform)
+      : showEveryPlan ? all : uniqueOffers(all);
+    expandPlans.hidden = Boolean(platform) || all.length === provided.length;
+    expandPlans.setAttribute('aria-expanded', String(showEveryPlan));
+    expandPlans.textContent = showEveryPlan ? '每家仅看首选' : '查看全部 ' + all.length + ' 档';
+    amount.setAttribute('aria-invalid', String(!amount.validity.valid));
     status.textContent = amount.validity.valid
       ? money.format(amount.valueAsNumber) + ' 以内 · ' + (platform ? nameOf(platform) + ' · ' + visible.length + ' 档'
         : provided.length + ' 家平台 · ' + all.length + ' 档可选')
@@ -178,19 +185,20 @@
       meter.style.setProperty('--credit-share', spent / quota * 100 + '%');
       const allowance = element('div', 'member-credit-usage');
       allowance.append(
-        element('strong', '', minuteCreditsText(offer.creditsPerClip)),
         element('span', '', data.clipSeconds + ' 秒扣 ' + pointsText(offer.creditsPerClip)),
-        element('span', '', offer.upfront ? '一次到账 ' + pointsText(quota) : allowanceText(offer)),
         element('span', '', '做满用 ' + pointsText(spent)),
         element('span', '', '余 ' + pointsText(remaining))
       );
-      metrics.append(first, meter, allowance);
+      const details = element('details', 'member-ledger');
+      const title = element('summary', '', minuteCreditsText(offer.creditsPerClip) + ' · ' + allowanceText(offer));
+      details.append(title, allowance);
+      metrics.append(first, meter, details);
       if (offer.upfront) {
-        metrics.append(element('small', 'member-period-usage', allowanceText(offer) + ' · 折算 ' + minutesText(offer.capacity) + '/月'));
+        details.append(element('small', 'member-period-usage', '一次到账 ' + pointsText(quota) + ' · 折算 ' + minutesText(offer.capacity) + '/月'));
       } else if (offer.months > 1) {
-        metrics.append(element('small', 'member-period-usage', periodUsageText(offer)));
+        details.append(element('small', 'member-period-usage', periodUsageText(offer)));
       }
-      if (offer.sourceLabel) metrics.append(element('small', 'member-period-usage', offer.sourceLabel));
+      if (offer.sourceLabel) details.append(element('small', 'member-period-usage', offer.sourceLabel));
       const actions = element('div', 'member-plan-actions');
       const pick = element('button', 'member-plan-pick');
       pick.type = 'button';
@@ -228,6 +236,10 @@
 
   controls.addEventListener('submit', event => event.preventDefault());
   controls.addEventListener('change', update);
+  expandPlans.addEventListener('click', () => {
+    showEveryPlan = !showEveryPlan;
+    drawPicker();
+  });
   amount.addEventListener('input', drawPicker);
   priceFilters.addEventListener('click', event => {
     const button = event.target.closest('[data-member-cap]');
@@ -255,7 +267,12 @@
   for (const eventType of ['pointerover', 'focusin']) {
     chart.addEventListener(eventType, event => {
       const column = event.target.closest('[data-member-brief]');
-      if (column) chartHint.textContent = column.dataset.memberBrief;
+      if (column) {
+        chartHint.textContent = column.dataset.memberBrief;
+        for (const bar of chart.querySelectorAll('[data-member-provider]')) {
+          bar.classList.toggle('member-peer', bar.dataset.memberProvider === column.dataset.memberProvider);
+        }
+      }
     });
   }
   for (const eventType of ['pointerout', 'focusout']) {
@@ -263,6 +280,7 @@
       const column = event.target.closest('[data-member-brief]');
       if (column && !column.contains(event.relatedTarget) && (eventType !== 'pointerout' || !column.matches(':focus-visible'))) {
         chartHint.textContent = chartHelp;
+        chart.querySelectorAll('.member-peer').forEach(bar => bar.classList.remove('member-peer'));
       }
     });
   }

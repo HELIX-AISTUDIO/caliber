@@ -1593,7 +1593,10 @@ function applyCap(){
   var _cn = document.getElementById('cycNow');
   if(_cn) _cn.textContent = CM[CT.m].lb + ' \u00b7 ' + PERLB[CT.k] + ' \u00b7 '
     + (CT.o === 'best' ? '最优在前' : '最差在前');
-  if(typeof renderChart === 'function' && document.getElementById('chart')) renderChart();
+  if(document.getElementById('chart')) {
+    renderChart();
+    renderPareto();
+  }
   renderBudget();          /* 预算反查按周期算，换周期必须重算 */
   renderRec(null, true);   /* 反查卡的产能格走它自己的渲染路径，强制重画 */
 }
@@ -2153,6 +2156,12 @@ function renderChart(){
     rows.push({d: d, v: v[idx]});
   }
   document.getElementById('cycChip').textContent = rows.length + ' 档';
+  var resetCycle = document.getElementById('cycle-reset');
+  resetCycle.hidden = !cycleKeyword && !Object.values(CP).includes(false) && CT.o === 'best' && CAPU === 'm';
+  document.querySelector('#metricSeg [data-m=cap]').textContent = CM.cap.lb;
+  document.querySelectorAll('#capSeg2 button').forEach(function(button){
+    button.setAttribute('aria-pressed', String(button.dataset.cap === CAPU));
+  });
   if(!rows.length){
     box.innerHTML = '<tr class="cycle-empty"><td colspan="7">没有匹配档位。请换个关键词，或在筛选中选择更多平台。</td></tr>';
     return;
@@ -2220,6 +2229,7 @@ function renderPareto(){
     pts.push({d: d, x: v[ix], y: v[iy], vm: v[MI[CT.m]],
               key: d.p + '|' + d.t + '|' + (d.l || '')});
   }
+  box.closest('.pareto').hidden = pts.length < 2;
   if(pts.length < 2){ box.innerHTML = ''; return; }
 
   /* 归一化：跨度 ≥3 倍用对数（实付可达 250×，线性会把低价段压成一条竖线） */
@@ -2273,9 +2283,8 @@ function renderPareto(){
   if(a0) a0.textContent = '← ' + (MLOW[mx] ? '更贵' : '更少') + ' ' + CM[mx].f(x1);
   if(a1) a1.textContent = CM[mx].f(x0) + (MLOW[mx] ? ' 更省' : ' 更多') + ' →';
   /* 标题随指标变 —— 否则用户切了指标，图变了标题还写着「花多少钱买到多少产能」 */
-  if(fld) fld.innerHTML = '两个轴都是<b style="color:#D1FE17">越右／越上越好</b> —— '
-    + '<i>右上角＝又能做又便宜</i>，左下角＝又贵又做不动。横轴＝月产能（越右越多）｜纵轴＝'
-    + CM[my].lb + '（' + (MLOW[my] ? '越上越省' : '越上越多') + '）｜每个点是一个档位';
+  if(fld) fld.textContent = '每个点代表一个档位。越往右，' + (capChanged(CT.k) ? '整期产能' : '月产能')
+    + '越高。越往上，' + CM[my].lb + '越低。';
 }
 
 /* 指标元信息：标题、副标、轴方向 —— 用户要求「切指标时标题要变成解释标题」 */
@@ -2304,7 +2313,7 @@ function cycSync(){
   var e4 = document.getElementById('cycTitle');
   if(e4) e4.textContent = METAM[CT.m][0] + '排名';
   var e5 = document.getElementById('cycSub');
-  if(e5) e5.textContent = METAM[CT.m][1];
+  if(e5) e5.textContent = METAM[CT.m][1] + ' 产能按积分比例折算，含不足一次任务的余量。';
   updateMoSum();
 }
 
@@ -2405,6 +2414,7 @@ document.addEventListener('DOMContentLoaded', function(){
     b.addEventListener('click', function(){
       CAPU = b.getAttribute('data-cap');
       applyCap();
+      if (document.getElementById('chart')) linkHover();
     });
   });
 
@@ -2539,7 +2549,12 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll('#cycPlat .pfb'), function(b){
-    b.addEventListener('click', function(){ CP[b.dataset.p] = b.classList.toggle('on'); cycSync(); renderChart(); renderPareto(); linkHover(); });
+    b.setAttribute('aria-pressed', 'true');
+    b.addEventListener('click', function(){
+      CP[b.dataset.p] = b.classList.toggle('on');
+      b.setAttribute('aria-pressed', String(CP[b.dataset.p]));
+      cycSync(); renderChart(); renderPareto(); linkHover();
+    });
   });
 
   if(document.getElementById('viewSeg')){ applyView('all'); applyPeriod(DEFK); }
@@ -2570,7 +2585,24 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   }
 
-  if(document.getElementById('chart')){ renderChart(); renderPareto(); cycSync(); linkHover(); }
+  if(document.getElementById('chart')){
+    document.getElementById('cycle-reset').addEventListener('click', function(){
+      cycleKeyword = cycleSearch.value = '';
+      CT.o = 'best';
+      CP = {};
+      CAPU = 'm';
+      document.querySelectorAll('#cycPlat .pfb').forEach(function(button){
+        button.classList.add('on');
+        button.setAttribute('aria-pressed', 'true');
+      });
+      document.querySelectorAll('#capSeg2 button').forEach(function(button){
+        button.classList.toggle('on', button.dataset.cap === CAPU);
+      });
+      cycSync(); renderChart(); renderPareto(); linkHover();
+      cycleSearch.focus({preventScroll:true});
+    });
+    cycSync(); renderChart(); renderPareto(); linkHover();
+  }
   updateMoSum();
 });
 """
@@ -2592,18 +2624,25 @@ def promo():
 
 def nav(active):
     items = {}
+    hints = {
+        "home": "按用量或预算查成本",
+        "glossary": "积分、费用和产能怎么算",
+        "prompts": "搜索、收藏与复制电影技法",
+    }
     for it in NAV:
         cls = ' class="active" aria-current="page"' if it["key"] == active else ""
         label = "首页总览" if it["key"] == "home" else it["label"]
-        items[it["key"]] = f'<a href="{it["href"]}"{cls}>{label}</a>'
+        hint = f'<small>{hints[it["key"]]}</small>' if it["key"] in hints else ""
+        items[it["key"]] = f'<a href="{it["href"]}"{cls}>{label}{hint}</a>'
     cost_group = " current" if active == "home" else ""
     resource_group = " current" if active in {"glossary", "prompts"} else ""
     desktop = (f'<details class="nav-group{cost_group}"><summary>成本榜</summary>'
-               f'<div class="nav-submenu">{items["home"]}<a href="index.html#benchmark-board">完整榜单</a>'
+               f'<div class="nav-submenu">{items["home"]}<a href="index.html#benchmark-board">完整榜单<small>筛选并比较会员档位</small></a>'
+               f'<a href="index.html#compare-frontier">价格与产能<small>按投入查看各平台产能</small></a>'
                f'</div></details>{items["compare"]}{items["cost"]}{items["promotions"]}{items["events"]}{items["cycles"]}'
                f'<details class="nav-group{resource_group}"><summary>资料</summary>'
                f'<div class="nav-submenu">{items["glossary"]}{items["prompts"]}</div></details>')
-    mobile = "".join(items.values())
+    mobile = "".join(items.values()).replace(items["home"], items["home"] + '<a href="index.html#benchmark-board">完整榜单</a>')
     return (f'<header class="nav"><div class="inner">'
             f'<a class="brand" href="index.html">'
             f'<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">'
@@ -2627,6 +2666,7 @@ def foot():
             f'<span class="footer-credit">© {YEAR} {STUDIO}</span>'
             f'<nav aria-label="页脚导航"><a href="index.html">成本榜</a>'
             f'<a href="cost.html">会员报价</a>'
+            f'<a href="glossary.html#scope">计算口径</a>'
             f'<a href="#" id="introAgain">新手引导</a>'
             f'<a href="{SITE.get("issues", "#")}" target="_blank" rel="noopener">问题反馈</a></nav>'
             f'</div></footer>')
@@ -3276,6 +3316,9 @@ THEME_SCRIPT = """
 
 
 def page(title, desc, nav_html, body, cost_js=False, canon=None, extra_css="", extra_js="", self_imgs=False):
+    if canon is None:
+        # A missing URL can be nested several levels below the site root.
+        nav_html, body = (re.sub(r'href="([a-z]+\.html)', r'href="/\1', part) for part in (nav_html, body))
     main_tag = re.search(r"<main\b[^>]*>", body)
     skip_link = ""
     if main_tag:
@@ -3358,7 +3401,7 @@ def page(title, desc, nav_html, body, cost_js=False, canon=None, extra_css="", e
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="no-referrer">
 <script>{THEME_SCRIPT}</script>
-<style>{sub_css(CSS)}{extra_css}{PLATFORM_MARK_CSS}{TYPE_FONT_CSS}</style></head><body>
+<style>{sub_css(CSS)}{extra_css}{PLATFORM_MARK_CSS}{TYPE_FONT_CSS if canon is not None else TYPE_FONT_CSS.replace('url("fonts/', 'url("/fonts/')}</style></head><body>
 
 {promo()}
 {skip_link}
@@ -3534,9 +3577,9 @@ cycles_body = f"""
           <div class="rank-controls">
   <div class="sgroup">
     <div class="sgt">产能显示单位</div>
-    <div class="segv" id="capSeg2" role="tablist" aria-label="产能口径">
-      <button type="button" class="on" data-cap="m" role="tab">每月</button>
-      <button type="button" data-cap="p" role="tab">整个周期</button>
+    <div class="segv" id="capSeg2" role="group" aria-label="产能口径">
+      <button type="button" class="on" data-cap="m" aria-pressed="true">每月</button>
+      <button type="button" data-cap="p" aria-pressed="false">整个周期</button>
     </div>
   </div>
   <div class="sgroup" id="sgOrder">
@@ -3554,6 +3597,7 @@ cycles_body = f"""
         </div>
       </details>
       <a href="glossary.html#xiangDuiZuiYou" class="cycle-method">怎么看排名</a>
+      <button type="button" id="cycle-reset" class="cycle-method" hidden>清除筛选</button>
     </div>
     <header class="cycle-board-head">
       <div><h2 id="cycTitle">每分钟成本排名</h2><p class="vsub" id="cycSub">用满订阅积分时的平均每分钟成本。</p></div>
@@ -3948,7 +3992,7 @@ home_body = f"""
 # ── 术语表页 ──────────────────────────────────────────────────────
 GLOS_ROW = "".join(
     f'<article class="gterm" id="{x["k"]}">'
-    f'<h2>{x["t"]}</h2><div><p class="gs">{x["s"]}</p>'
+    f'<h2><a href="#{x["k"]}">{x["t"]}</a></h2><div><p class="gs">{x["s"]}</p>'
     f'<p class="gl">{x["l"]}</p></div></article>'
     for x in GLOSSARY["terms"])
 GLOS_INDEX = "".join(f'<a href="#{x["k"]}">{x["t"]}</a>' for x in GLOSSARY["terms"])
@@ -3975,6 +4019,7 @@ GLOS_JS = r"""
     empty.hidden = matches > 0;
     clear.hidden = !search.value;
     shortcuts.hidden = Boolean(words.length);
+    highlightTerm(terms.find(term => !term.hidden)?.id);
   }
   search.addEventListener('input', filterTerms);
   clear.addEventListener('click', () => {
@@ -3982,12 +4027,32 @@ GLOS_JS = r"""
     filterTerms();
     search.focus();
   });
-  function markTerm() {
+  function highlightTerm(id) {
     index.forEach(link => {
-      if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+      if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
   }
+  function markTerm() {
+    const target = terms.find(term => '#' + term.id === location.hash);
+    if (target?.hidden) {
+      search.value = '';
+      filterTerms();
+      target.scrollIntoView({block:'start'});
+    }
+    highlightTerm(target?.id || terms[0]?.id);
+  }
+  let scheduled = false;
+  window.addEventListener('scroll', () => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      const boundary = Math.max(120, innerHeight * .27);
+      const item = terms.find(term => !term.hidden && term.getBoundingClientRect().bottom > boundary);
+      if (item) highlightTerm(item.id);
+      scheduled = false;
+    });
+  }, {passive:true});
   window.addEventListener('hashchange', markTerm);
   markTerm();
 })();
@@ -4028,11 +4093,14 @@ NOTFOUND_BODY = f"""
   <header class="compare-heading">
     <div><span class="notfound-code">404</span>
     <h1>找不到这个页面</h1>
-    <p>请检查网址，或前往下方入口。</p></div>
+    <p>链接可能已过期。回到成本榜，或选择要查看的内容。</p>
+    <a class="notfound-home" href="index.html">返回首页 <i aria-hidden="true" class="workspace-arrow"></i></a></div>
   </header>
   <nav class="notfound-links" aria-label="可访问页面">
-    <a href="index.html">视频生成成本榜</a>
+    <a href="index.html#benchmark-board">会员档位榜</a>
     <a href="cost.html">会员报价与来源</a>
+    <a href="promotions.html#promotion-ranking">限时活动榜单</a>
+    <a href="events.html">赛事活动</a>
     <a href="prompts.html">提示词库</a>
   </nav>
 </main>
@@ -4082,7 +4150,17 @@ CINE_CSS = r"""
 .libcat:hover{background:var(--studio-panel);color:var(--studio-text)}
 .libcat.on{background:var(--studio-ink);color:var(--studio-bg);font-weight:700}
 .libcat .n{color:inherit;font-size:12px;font-variant-numeric:tabular-nums;flex:none}
-.libmain{min-width:0}
+.libmain{min-width:0;margin:0}
+.pc-zoom{display:block;position:relative;width:100%;padding:0;border:0;border-radius:var(--card-radius) var(--card-radius) 0 0;overflow:hidden;background:var(--studio-control);cursor:zoom-in}
+.pc-zoom .pcimg{transition:transform 240ms var(--studio-ease)}
+.pc-zoom:is(:hover,:focus-visible) .pcimg{transform:scale(1.035)}
+.pc-preview{width:min(920px,94vw);max-height:90dvh;margin:auto;padding:12px;border:0;border-radius:var(--surface-radius);background:var(--studio-panel);color:var(--studio-text)}
+.pc-preview::backdrop{background:rgb(7 10 15 / 74%)}
+.pc-preview header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px 10px}
+.pc-preview h2{margin:0;font-size:var(--type-section)}
+.pc-preview img{display:block;width:100%;max-height:68dvh;object-fit:contain;border-radius:var(--card-radius)}
+body:has(.pc-preview[open]){overflow:hidden}
+@media(prefers-reduced-motion:reduce){.pc-zoom .pcimg{transition:none}}
 .libcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:16px 14px}
 .pcard{display:flex;flex-direction:column;min-width:0;border:1px solid var(--studio-line);border-radius:var(--card-radius);background:var(--studio-panel)}
 .pcbody{display:flex;flex:1;flex-direction:column;min-width:0;gap:6px;padding:14px}
@@ -4090,7 +4168,7 @@ CINE_CSS = r"""
 .pctitle{margin:0;color:var(--studio-text);font-size:17px;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
 .pccat{font-size:12px;color:var(--studio-muted)}
 .pcdesc{font-size:14px;line-height:1.6;color:var(--studio-text)}
-.pcprompt{margin:3px 0 0;border-width:1px 0 0 !important;border-radius:0}
+.pcprompt{margin:auto 0 0;border-width:1px 0 0 !important;border-radius:0}
 .pcprompt summary{padding:7px 0;min-height:40px;color:var(--studio-text);font-size:var(--type-caption)}
 .pcprompt summary::after{content:"";height:6px;width:6px;margin-right:3px;border:solid currentColor;
   border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
@@ -4099,7 +4177,7 @@ CINE_CSS = r"""
   background:var(--studio-bg);border:1px solid var(--studio-line);border-radius:8px;
   padding:9px 11px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:156px;overflow:auto}
 .pcp .sb{color:var(--studio-accent);font-weight:700}
-.pcact{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.pcact{display:flex;gap:5px;flex-wrap:wrap;margin-top:0;padding-top:4px}
 .pcbtn.pri{background:var(--studio-action);border-color:var(--studio-action);color:var(--studio-on-action)}
 .pcbtn.pri:hover{filter:brightness(.92)}
 .libmore{display:flex;justify-content:center;margin-top:20px}
@@ -4126,7 +4204,10 @@ CINE_JS = r"""
   var STEP = 48, shown = STEP;
   var SKEY = 'hx-cine-fav-v1';
   var fav = {};
-  try { fav = JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch(e) { fav = {}; }
+  try {
+    const saved = JSON.parse(localStorage.getItem(SKEY) || '{}');
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) fav = saved;
+  } catch(e) { fav = {}; }
   function saveFav(){ try { localStorage.setItem(SKEY, JSON.stringify(fav)); } catch(e){} }
 
   var order = [], cnt = {};
@@ -4140,6 +4221,12 @@ CINE_JS = r"""
   var $ = function(id){ return document.getElementById(id); };
   var sideEl = $('libSide'), cardsEl = $('libCards'), cntEl = $('libCnt'),
       moreEl = $('libMore'), qEl = $('libQ'), sEl = $('libS'), favBtn = $('libFav'), clrBtn = $('libClr');
+  const preview = $('lib-preview');
+  const previewImage = preview.querySelector('img');
+  preview.querySelector('button').addEventListener('click', () => preview.close());
+  preview.addEventListener('click', event => {
+    if (event.target === preview) preview.close();
+  });
 
   /* 分类按钮 */
   var html = '<button type="button" class="libcat" data-c="">全部<span class="n">' + ALL.length + '</span></button>';
@@ -4212,7 +4299,8 @@ CINE_JS = r"""
     for (var i=0;i<n;i++){
       var r = cur[i];
       h += '<article class="pcard" data-id="' + esc(r.i) + '">'
-         + (r.im ? '<img class="pcimg" src="' + esc(r.im) + '" alt="' + esc(r.t) + '" loading="lazy" decoding="async" onerror="this.remove()">' : '')
+         + (r.im ? '<button type="button" class="pc-zoom" aria-haspopup="dialog" aria-label="放大查看' + esc(r.t) + '">'
+            + '<img class="pcimg" src="' + esc(r.im) + '" alt="' + esc(r.t) + '" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></button>' : '')
          + '<div class="pcbody"><h3 class="pctitle">' + esc(r.t) + '</h3>'
          + '<div class="pccat">' + esc(r.c) + '</div>'
          + '<div class="pcdesc">' + esc(r.d) + '</div>'
@@ -4229,7 +4317,14 @@ CINE_JS = r"""
     moreEl.innerHTML = cur.length > n
       ? '<button type="button" class="libbtn" id="libMoreBtn">继续加载（剩余 ' + (cur.length - n) + '）</button>' : '';
     var mb = $('libMoreBtn');
-    if (mb) mb.onclick = function(){ shown += STEP; render(false); };
+    if (mb) mb.onclick = function(){
+      const previous = shown;
+      shown += STEP;
+      render(false);
+      const next = cardsEl.children[previous];
+      next?.querySelector('button,summary')?.focus({preventScroll:true});
+      next?.scrollIntoView({block:'nearest'});
+    };
   }
 
   /* 事件 */
@@ -4241,6 +4336,15 @@ CINE_JS = r"""
     render(true);
   });
   cardsEl.addEventListener('click', function(e){
+    const zoom = e.target.closest('.pc-zoom');
+    if (zoom) {
+      const image = zoom.querySelector('img');
+      previewImage.src = image.src;
+      previewImage.alt = image.alt;
+      $('lib-preview-title').textContent = image.alt;
+      preview.showModal();
+      return;
+    }
     var b = e.target.closest ? e.target.closest('.pcbtn') : null;
     if (!b) return;
     var card = b.closest('.pcard'), id = card.getAttribute('data-id'), r = null;
@@ -4260,9 +4364,11 @@ CINE_JS = r"""
   });
   function copy(text, btn, msg){
     var done = function(){
-      var old = btn.textContent;
+      var old = btn.dataset.originalLabel || btn.textContent;
+      btn.dataset.originalLabel = old;
+      clearTimeout(btn.restoreLabel);
       btn.textContent = msg;
-      setTimeout(function(){ btn.textContent = old; }, 1100);
+      btn.restoreLabel = setTimeout(function(){ btn.textContent = old; }, 1100);
     };
     var tryFallback = function(){
       if (fallback(text)) done();
@@ -4321,25 +4427,21 @@ CINE_JS = r"""
     render(true);
   });
   document.addEventListener('keydown', function(e){
-    if (e.key === '/' && document.activeElement !== qEl && document.activeElement !== sEl){
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !preview.open && document.activeElement !== qEl && document.activeElement !== sEl){
       e.preventDefault(); qEl.focus();
     }
   });
 
   /* 深链：#cat=摄影机运动 */
-  (function(){
-    var m = (location.hash || '').match(/cat=([^&]+)/);
-    if (!m) return;
-    var c = decodeURIComponent(m[1]);
-    var all = sideEl.querySelectorAll('.libcat');
-    for (var i=0;i<all.length;i++){
-      if (all[i].getAttribute('data-c') === c){
-        state.cat = c; return;
-      }
-    }
-  })();
-
-  render(true);
+  function loadCategory(){
+    const category = new URLSearchParams(location.hash.slice(1)).get('cat');
+    const next = order.includes(category) ? category : '';
+    if (state.cat === next && cardsEl.childElementCount) return;
+    state.cat = next;
+    render(true);
+  }
+  window.addEventListener('hashchange', loadCategory);
+  loadCategory();
 })();
 """
 
@@ -4389,6 +4491,10 @@ cine_body = f"""
     </section>
   </div>
 
+  <dialog class="pc-preview" id="lib-preview" aria-labelledby="lib-preview-title">
+    <header><h2 id="lib-preview-title"></h2><button type="button" class="libbtn">关闭预览</button></header>
+    <img alt="" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+  </dialog>
   <div class="libsrc">
     <b>来源与版权：</b>本页条目为 MOKE AIGC「Cinematique 电影技法与胶片词典」提示词库的<b>整理转载</b>，
     原文与提示词文本的著作权归原作者 / 原站点所有，本站不主张原创署名。

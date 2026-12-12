@@ -161,8 +161,8 @@ def compare_view(rows, readings, updated, periods, colors, logos, upfront_period
 """ if workspace else f"""
   <header id="cost" class="benchmark-heading">
     <div class="benchmark-intro">
-      <h1>同一套视频规格<br>比较各平台会员成本</h1>
-      <p class="benchmark-intro-copy">按月用量或预算，<span>比较每分钟成本和可生成时长。</span></p>
+      <h1>生成一分钟视频<br>各平台要花多少钱</h1>
+      <p class="benchmark-intro-copy">按每月用量找最低实付，<span>或输入预算看能生成多少分钟。</span></p>
       {reference}
       <nav class="benchmark-intro-links" aria-label="开始比较">
         {leaderboard_cta("#benchmark-board", "查看完整榜单")}
@@ -188,17 +188,18 @@ def compare_view(rows, readings, updated, periods, colors, logos, upfront_period
         <dl id="profile-metrics"></dl>
         <a href="{records_page}#canvas-comparison">查看画布扣分依据</a>
       </div>
-      <p class="profile-note"><span>每分钟按 {clip_seconds} 秒任务折算</span> <a id="profile-evidence" hidden>报价来源</a></p>
+      <p class="profile-note"><span>按 {clip_seconds} 秒完整任务折算</span> <a id="profile-evidence" hidden>报价来源</a></p>
     </figure>
   </header>
 """
     overview = "" if workspace else f"""
   <section class="benchmark-overview" id="benchmark-overview" aria-label="成本总览">
-    <div class="overview-panel overview-usage">
+    <div class="overview-usage">
       <header><h2 id="overview-usage-title">常用月用量</h2><p id="overview-scope"></p></header>
       <div id="overview-cases" class="overview-cases"></div>
+      <button type="button" class="overview-expand" aria-expanded="false" aria-controls="overview-providers">平台总览</button>
     </div>
-    <div class="overview-panel overview-providers">
+    <div class="overview-panel overview-providers" id="overview-providers" hidden>
       <header><h2 id="overview-provider-title">各平台达标档位</h2><a href="#benchmark-board">完整榜单</a></header>
       <div id="overview-platforms" class="overview-platforms"></div>
     </div>
@@ -230,7 +231,7 @@ def compare_view(rows, readings, updated, periods, colors, logos, upfront_period
       </label>
 """
     board_note = "" if workspace else """
-      <div class="board-guide"><span>选生成规格和用量，查看达标档位。选中两档即可并排对比。</span>
+      <div class="board-guide"><span id="board-guidance">按月用量选档，点平台下方的档位可展开明细。</span>
         <a href="glossary.html#scope">计算口径说明 <span aria-hidden="true">→</span></a></div>"""
     sort_menu = "" if workspace else ranking_sort_menu("按实付")
     tabs = [("period", "会员周期"), ("amount", "用量条件")]
@@ -357,7 +358,7 @@ def compare_view(rows, readings, updated, periods, colors, logos, upfront_period
   <section id="compare-results" class="compare-results" aria-labelledby="compare-results-title">
     <header class="compare-table-head">
       <h2 id="compare-results-title" class="compare-sr-only">会员档位</h2>
-      <span class="compare-table-count"><b>{len(platforms)}</b> 家平台 · <b>{len(plans)}</b> 档方案</span>
+      <span class="compare-table-count" id="matched-count"></span>
       <p id="compare-order" class="compare-order"></p>
       <button id="compare-all" type="button" aria-expanded="false" aria-controls="compare-grid" hidden>查看全部档位</button>
     </header>
@@ -431,8 +432,9 @@ def compare_view(rows, readings, updated, periods, colors, logos, upfront_period
       <p id="workspace-picker-error" class="workspace-picker-error" role="status" hidden></p>
       <div class="workspace-list-head">
         <p id="workspace-plan-status" class="workspace-plan-status" role="status"></p>
+        <label class="workspace-qualified"><input id="workspace-qualified" type="checkbox">只看达标档位</label>
         <button type="button" id="workspace-plan-more" class="workspace-plan-more" aria-controls="workspace-plan-grid" aria-expanded="false" hidden>显示全部档位</button>
-        <button type="button" id="workspace-search-clear" class="workspace-plan-more" hidden>清除搜索</button>
+        <button type="button" id="workspace-search-clear" class="workspace-plan-more" hidden>清除筛选</button>
       </div>
       <div id="workspace-plan-grid" class="workspace-plan-grid" aria-label="可选档位"></div>
       <noscript><p>启用 JavaScript 后可选择档位。<a href="cycles.html#allperiod">查看会员档位表</a></p></noscript>
@@ -532,7 +534,10 @@ def membership_budget_view(dataset):
           <div id="member-providers" class="member-filter-items" role="group" aria-label="预算内的平台"></div>
         </aside>
         <div class="member-results">
-          <p id="member-status" class="member-status" role="status"></p>
+          <div class="member-results-head">
+            <p id="member-status" class="member-status" role="status"></p>
+            <button id="member-expand" type="button" aria-controls="member-plans" aria-expanded="false" hidden>查看全部档位</button>
+          </div>
           <div id="member-plans" class="member-plans"></div>
           <div id="member-picks" class="member-picks" hidden>
             <span id="member-pick-count" role="status"></span><button id="member-clear" type="button">清空</button>
@@ -760,7 +765,12 @@ COMPARE_JS = r"""
           ? budget.value : budget.defaultValue);
       }
     }
-    if (workspace && toWorkspace) link.hash = location.hash;
+    if (workspace && toWorkspace) {
+      link.hash = location.hash;
+      const view = resultViews.querySelector(':checked').value;
+      if (view !== 'overview') link.searchParams.set('result', view);
+      if (picked.has(baselineId)) link.searchParams.set('base', data.plans[baselineId].key);
+    }
     return link;
   }
 
@@ -1122,7 +1132,7 @@ COMPARE_JS = r"""
     calcNote.textContent = (byBudget ? '每分钟成本按本期可生成的时长计算。' : '目标时长按完整任务向上取整，每分钟成本按实际生成时长计算。')
       + '按单账号、报价快照和基础积分估算。' + (cycle[1] > 1 ? '月发额度逐月取整，一次到账按全期取整。' : '')
       + '当前限时权益见活动页。';
-    const fits = byBudget ? offer => (workspace ? offer.periodCapacity : offer.capacity) > 0 && offer.pay <= amount
+    const fits = byBudget ? offer => offer.capacity > 0 && offer.pay <= amount
       : offer => offer.capacity >= targetTasks;
     const minuteCost = offer => offer.pay / (byBudget ? outputMinutes(offer.periodCapacity) : generated * cycle[1]);
     const reasonFor = offer => byBudget ? (offer.pay > amount ? '超预算' : '额度不足') : '未达用量';
@@ -1141,6 +1151,17 @@ COMPARE_JS = r"""
     }
     const pageTitle = byBudget ? '预算产能榜' : '视频生成成本榜';
     title.textContent = pageTitle;
+    document.getElementById('board-guidance').textContent = byBudget
+      ? '预算按所选周期一次支付的总额计算。每分钟成本按整期可生成时长折算。'
+      : '按完整任务向上取整，每分钟成本按目标用量折算。点击档位可查看同平台其他方案。';
+    const matchedCount = document.getElementById('matched-count');
+    matchedCount.textContent = '';
+    document.querySelector('[data-share=table]').disabled = Boolean(issue);
+    const promoLink = document.querySelector('.benchmark-intro-links a[href*="promotions"]');
+    const promoUrl = new URL('promotions.html', location.href);
+    if (resolution.value === '1') promoUrl.searchParams.set('res', '720p');
+    promoUrl.hash = 'promotion-ranking';
+    promoLink.href = promoUrl.href;
     if (table.dataset.mode !== mode.value) sort = null;
     table.dataset.mode = mode.value;
     const sortKey = sort?.key ?? (byBudget ? 'capacity' : 'pay');
@@ -1192,6 +1213,7 @@ COMPARE_JS = r"""
       drawOverview(offers, new Map(), rankBy, byBudget, {spec, specName, cycle, amount, targetTasks, issue});
       result.textContent = issue;
       syncPicks();
+      pickedOpen.disabled = true;
       return;
     }
     const matched = offers.filter(fits).sort(rankBy);
@@ -1225,7 +1247,8 @@ COMPARE_JS = r"""
       answerLink.href = recordHref(best.plan);
       answerLink.hidden = false;
     } else if (search.value.trim() && !available.size && !excluded.length) {
-      result.textContent = '没有匹配的平台，请换一个关键词。';
+      result.textContent = '没有匹配的平台。';
+      suggest('清除搜索', () => { search.value = ''; });
     } else {
       const paidPlans = offers.filter(offer => offer.capacity > 0);
       if (paidPlans.length && byBudget) {
@@ -1274,10 +1297,11 @@ COMPARE_JS = r"""
     const payMax = Math.max(1, ...displayed.map(offer => offer.pay));
     const volumeMax = Math.max(1, ...displayed.map(offer => offer.capacity));
     const unitMax = Math.max(1, ...ranked.map(minuteCost));
-    order.textContent = displayed.length ? sortLabels[sortKey] + (descending ? '从高到低' : '从低到高')
-      + ' · ' + ranked.length + (includeAll ? ' 档' : ' 家') + (byBudget ? '在预算内' : '达标') : '';
+    matchedCount.textContent = platformLeaders.size + ' 家平台 · ' + matched.length + ' 档' + (byBudget ? '在预算内' : '达标');
+    order.textContent = displayed.length ? sortLabels[sortKey] + (descending ? '从高到低' : '从低到高') : '';
     displayed.forEach((offer, index) => {
       const tr = rows.insertRow();
+      tr.classList.toggle('compare-ineligible', index >= ranked.length);
       tr.dataset.chartPlan = offer.plan.id;
       tr.tabIndex = -1;
       const title = tr.insertCell();
@@ -1371,11 +1395,18 @@ COMPARE_JS = r"""
     renderCharts(offers, ranked, byBudget);
   }
   form.addEventListener('submit', event => event.preventDefault());
-  form.addEventListener('change', render);
+  form.addEventListener('change', event => {
+    if (['mode', 'model', 'resolution', 'period'].includes(event.target.name)) {
+      rowPlans.clear();
+      expandedTierPlatform = '';
+    }
+    render();
+  });
   root.querySelector('[data-start-budget]')?.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     mode.value = 'budget';
+    rowPlans.clear();
     selectFilterTab(amountTab);
     render();
     document.getElementById('benchmark-board').scrollIntoView({behavior:'instant'});
@@ -1468,12 +1499,16 @@ COMPARE_JS = r"""
     expandedTierPlatform = '';
     render();
   });
-  [target, budget, search].filter(Boolean).forEach(input => input.addEventListener('input', render));
+  [target, budget, search].filter(Boolean).forEach(input => input.addEventListener('input', () => {
+    if (input !== search) rowPlans.clear();
+    render();
+  }));
   form.addEventListener('click', event => {
     const preset = event.target.closest('[data-target], [data-budget]');
     if (!preset) return;
     if (preset.dataset.budget) budget.value = preset.dataset.budget;
     else target.value = preset.dataset.target;
+    rowPlans.clear();
     render();
   });
   document.getElementById('compare-reset').addEventListener('click', () => {

@@ -3,6 +3,7 @@
   const pickerGrid = document.getElementById('workspace-plan-grid');
   const pickerMore = document.getElementById('workspace-plan-more');
   const pickerClear = document.getElementById('workspace-search-clear');
+  const onlyQualified = document.getElementById('workspace-qualified');
   const pickerShortcuts = document.getElementById('workspace-shortcuts');
   const workspacePicker = document.getElementById('workspace-picker');
   const workspaceEdit = document.getElementById('workspace-edit');
@@ -16,7 +17,7 @@
   const differenceValues = document.getElementById('workspace-difference-values');
   const pickerPageSize = 12;
   let workspaceEditing = picked.size < 2;
-  let baselineId;
+  let baselineId = data.plans.find(plan => plan.key === query.get('base'))?.id;
   let pickerPlatform = '';
   let pickerExpanded = false;
   let pickerCatalog = [];
@@ -69,6 +70,10 @@
     syncSelectionScroll();
   }
 
+  function rememberComparison() {
+    if (!selection.hidden) history.replaceState(null, '', stateLink(true, true));
+  }
+
   function renderWorkspaceDifference(choices, fits, minuteCost) {
     if (!choices.some(({plan}) => plan.id === baselineId)) baselineId = choices[0].plan.id;
     const label = ({plan, quote}) => {
@@ -78,12 +83,12 @@
     const unitFor = ({offer}) => offer && fits(offer) ? minuteCost(offer) : null;
     const capacityFor = ({offer}) => offer ? outputMinutes(offer.capacity) : null;
     const payFor = ({quote}) => quote?.[0] ?? null;
-    const moneyDelta = (value, baseline, format, belowPrecision) => {
+    const moneyDelta = (value, baseline) => {
       const delta = value - baseline;
-      return Math.abs(delta) < belowPrecision ? '实付接近' : (delta > 0 ? '多 ' : '少 ') + format.format(Math.abs(delta));
+      return Math.abs(delta) < .5 ? '实付接近' : (delta > 0 ? '多 ' : '少 ') + upfrontMoney.format(Math.abs(delta));
     };
     const metrics = [
-      ['首期实付', payFor, (value, baseline) => moneyDelta(value, baseline, upfrontMoney, .5)],
+      ['首期实付', payFor, moneyDelta],
       ['月产能', capacityFor, (value, baseline) => value === baseline ? '相同' :
         (value > baseline ? '多 ' : '少 ') + minuteDuration(Math.abs(value - baseline))],
       ['每分钟成本', unitFor, (value, baseline) => Math.abs(value - baseline) < .005 ? '接近' :
@@ -127,6 +132,7 @@
       radio.addEventListener('change', () => {
         baselineId = choice.plan.id;
         drawDeltas();
+        rememberComparison();
       });
       control.append(radio, pickerNode('span', '', label(choice)));
       return control;
@@ -151,7 +157,8 @@
   function drawPickerPlans() {
     const normal = text => text.normalize('NFKC').toLowerCase().replace(/[\s,，·]+/g, '');
     const keywords = pickerSearch.value.trim().split(/\s+/).map(normal).filter(Boolean);
-    const matching = pickerCatalog.filter(({plan, quote}) => {
+    const matching = pickerCatalog.filter(({plan, quote, qualifies}) => {
+      if (onlyQualified.checked && !onlyQualified.disabled && !qualifies) return false;
       if (pickerPlatform && plan.platform !== pickerPlatform) return false;
       const credits = quote?.[1] ?? Object.values(plan.periods)[0][1];
       const index = normal(nameOf(plan.platform) + plan.tier + credits);
@@ -162,10 +169,11 @@
       ? (visible.length < matching.length ? '显示 ' + visible.length + ' / ' : '') + matching.length + ' 个档位'
       : '没有匹配档位。可以更换关键词或选择全部平台。';
     pickerMore.hidden = matching.length <= pickerPageSize;
-    pickerClear.hidden = !keywords.length || matching.length > 0;
+    pickerClear.hidden = !keywords.length && !pickerPlatform && !onlyQualified.checked;
     pickerMore.textContent = pickerExpanded ? '收起档位列表' : '显示全部 ' + matching.length + ' 个档位';
     pickerMore.setAttribute('aria-expanded', String(pickerExpanded && !pickerMore.hidden));
-    pickerGrid.replaceChildren(...visible.map(({plan, quote, allowance, reading, offer}) => {
+    const inputValid = document.getElementById('workspace-picker-error').hidden;
+    pickerGrid.replaceChildren(...visible.map(({plan, quote, allowance, reading, offer, qualifies}) => {
       const active = picked.has(plan.id);
       const card = pickerNode('button', 'workspace-plan');
       card.dataset.workspacePlan = plan.id;
@@ -176,6 +184,10 @@
       const availability = allowance ? allowanceText(allowance) : '无' + data.periods[period.value][0];
       const capacity = offer ? ' · ' + minutesText(offer.capacity) + '/月' : '';
       label.append(pickerNode('small', '', availability + capacity + (quote && typeof reading === 'string' ? ' · 扣分待核实' : '')));
+      if (offer && !qualifies && inputValid) {
+        const reason = mode.value === 'budget' ? (offer.pay > budget.valueAsNumber ? '超预算' : '额度不足') : '未达用量';
+        label.append(pickerNode('small', 'workspace-shortfall', reason));
+      }
       const identity = pickerNode('span', 'workspace-plan-identity');
       identity.append(platformLogo({plan}), label);
       const price = pickerNode('span', 'workspace-plan-price', quote ? upfrontMoney.format(quote[0]) : '—');
@@ -219,6 +231,7 @@
     const pickerError = document.getElementById('workspace-picker-error');
     pickerError.hidden = !issue;
     pickerError.textContent = issue;
+    onlyQualified.disabled = Boolean(issue);
     drawPickerPlatforms();
     drawPickerPlans();
     pickerShortcuts.replaceChildren();
@@ -258,6 +271,12 @@
   }
 
   function bindWorkspacePicker() {
+    const requestedView = [...resultViews.querySelectorAll('input')].find(input => input.value === query.get('result'));
+    if (requestedView) requestedView.checked = true;
+    onlyQualified.addEventListener('change', () => {
+      pickerExpanded = false;
+      drawPickerPlans();
+    });
     pickerSearch.addEventListener('input', () => {
       pickerExpanded = false;
       drawPickerPlans();
@@ -299,6 +318,10 @@
     });
     pickerClear.addEventListener('click', () => {
       pickerSearch.value = '';
+      pickerPlatform = '';
+      platformLabel.textContent = '全部平台';
+      onlyQualified.checked = false;
+      drawPickerPlatforms();
       pickerExpanded = false;
       drawPickerPlans();
       pickerSearch.focus();
@@ -313,7 +336,10 @@
       workspacePicker.scrollIntoView({block:'start'});
       pickerSearch.focus({preventScroll:true});
     });
-    resultViews.addEventListener('change', filterResultMetrics);
+    resultViews.addEventListener('change', () => {
+      filterResultMetrics();
+      rememberComparison();
+    });
     pickerShortcuts.addEventListener('click', event => {
       if (event.target.closest('[data-workspace-manual]')) {
         pickerSearch.focus();

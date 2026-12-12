@@ -23,9 +23,10 @@
   const chart = document.getElementById('promotion-chart');
   const bars = document.getElementById('promotion-chart-bars');
   const formatPay = new Intl.NumberFormat('zh-CN', {style:'currency', currency:'CNY', maximumFractionDigits:0});
-  const sortLabels = {pay:'首期实付', capacity:'月产能', unit:'每分钟成本'};
+  const sortLabels = {pay:'首期实付', capacity:'月产能', rate:'积分/分钟', unit:'每分钟成本'};
   const offers = [...rankTable.querySelectorAll('[data-promotion-offer]')].map(row => ({
-    ...row.dataset, row, pay: Number(row.dataset.pay), capacity: Number(row.dataset.capacity), unit: Number(row.dataset.unit),
+    ...row.dataset, row, pay: Number(row.dataset.pay), capacity: Number(row.dataset.capacity),
+    unit: Number(row.dataset.unit), rate: Number(row.dataset.rate),
     payText: row.querySelector('.promotion-pay strong').textContent,
     capacityText: row.querySelector('.promotion-output strong').textContent,
     unitText: row.querySelector('.promotion-unit strong').textContent,
@@ -49,6 +50,16 @@
     if (option) option.checked = true;
   }
   search.value = params.get('q') || '';
+  if (params.get('metric') === 'capacity') chart.querySelector('[value=capacity]').checked = true;
+  function markSection() {
+    const section = document.getElementById(location.hash.slice(1))?.closest('.campaign-page > section');
+    const target = section?.id || ranking.id;
+    for (const link of nav.querySelectorAll('a')) {
+      if (link.hash === '#' + target) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  window.addEventListener('hashchange', markSection);
 
   function node(tag, className, text) {
     const element = document.createElement(tag);
@@ -185,7 +196,7 @@
     summary.querySelector('#promotion-best-context').textContent = '首期实付 ' + best.payText + ' · 基础月产能 ' + best.capacityText;
     summary.querySelector('#promotion-best-link').href = best.href;
     if (!chart.hidden) drawChart(matching);
-    const maxima = Object.fromEntries(Object.keys(sortLabels).map(key => [key, Math.max(...matching.map(offer => offer[key]))]));
+    const maxima = Object.fromEntries(['pay','capacity','unit'].map(key => [key, Math.max(...matching.map(offer => offer[key]))]));
     const output = [];
     visible.forEach((offer, index) => {
       const group = groups.get(offer.platform);
@@ -229,6 +240,7 @@
   search.addEventListener('input', refreshRanking);
   ranking.querySelector('#promotion-reset').addEventListener('click', () => {
     controls.reset();
+    chart.querySelector('[value=pay]').checked = true;
     all = false;
     selectOrder('unit', false);
     filter.open = false;
@@ -277,6 +289,7 @@
       platform: controls.elements.namedItem('promotion-provider').value,
       q: search.value.trim(),
       view: controls.elements.namedItem('rank-view').value,
+      metric: chart.querySelector(':checked').value,
       sort: sortKey, direction: descending ? 'desc' : 'asc', all: all ? '1' : '0',
     });
     let result;
@@ -333,6 +346,7 @@
     }
     coverageLink.hidden = coverage.hidden = !coverage.querySelector('li:not([hidden])');
     refreshRanking();
+    markSection();
     if (Number.isFinite(next)) {
       timer = setTimeout(refreshCampaigns, Math.min(next - now, 2147483647));
     }

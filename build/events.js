@@ -10,6 +10,8 @@
   const platformScope = document.getElementById('events-platform-scope');
   const resetBtn = document.getElementById('events-reset');
   const liveRegion = document.getElementById('events-announce');
+  const matchCount = document.getElementById('events-match');
+  const soon = document.getElementById('events-soon');
 
   const dialog = document.getElementById('event-dialog');
   const dialogCover = document.getElementById('event-dialog-cover');
@@ -70,6 +72,7 @@
   if (platInput) platInput.checked = true;
 
   search.value = params.get('q') || '';
+  soon.setAttribute('aria-pressed', String(activeTab === 'live' && params.get('soon') === '1'));
 
   function formatLiveStatus(ms) {
     if (ms <= 0) return '已结束';
@@ -120,7 +123,9 @@
 
     const checkedPlat = controls.querySelector('[name="event-platform"]:checked');
     platformScope.textContent = checkedPlat?.dataset.label || '全部平台';
-    resetBtn.hidden = !(category || platform || query);
+    const closingOnly = activeTab === 'live' && soon.getAttribute('aria-pressed') === 'true';
+    soon.hidden = activeTab !== 'live';
+    resetBtn.hidden = !(category || platform || query || closingOnly);
 
     const groups = { live: [], archived: [] };
     let nextTick = 60000;
@@ -174,7 +179,9 @@
       return a.order - b.order;
     });
 
-    const visible = ordered.filter(it => matchesFilter(it, category, platform, query));
+    const visible = ordered.filter(it => (!closingOnly || it.state === 'closing') && matchesFilter(it, category, platform, query));
+    matchCount.textContent = new Set(visible.map(it => it.platform)).size + ' 家平台 · ' + visible.length + ' 场' +
+      (activeTab === 'archived' ? '往期赛事' : '当前赛事');
     const visibleSet = new Set(visible);
     const shelves = [...list.querySelectorAll('[data-platform-shelf]')];
 
@@ -257,7 +264,7 @@
   function downloadIcs(item) {
     if (!Number.isFinite(item.end)) return;
     const startMs = item.end - 3600 * 1000;
-    const summary = item.platformName + ' · ' + item.title + '（截稿）';
+    const summary = item.title + '（截稿）';
     const desc = [
       '奖池：' + item.prize,
       '截稿：' + item.deadlineLabel,
@@ -280,7 +287,7 @@
       'BEGIN:VALARM',
       'ACTION:DISPLAY',
       'DESCRIPTION:' + escapeIcs(summary + ' 还有 24 小时截稿'),
-      'TRIGGER:-P1D',
+      'TRIGGER;RELATED=END:-P1D',
       'END:VALARM',
       'END:VEVENT',
       'END:VCALENDAR',
@@ -311,10 +318,15 @@
   }
 
   controls.addEventListener('submit', event => event.preventDefault());
+  soon.addEventListener('click', () => {
+    soon.setAttribute('aria-pressed', String(soon.getAttribute('aria-pressed') !== 'true'));
+    refresh();
+  });
   controls.addEventListener('click', event => {
     const tab = event.target.closest('[data-tab]');
     if (!tab) return;
     activeTab = tab.dataset.tab;
+    soon.setAttribute('aria-pressed', 'false');
     refresh();
   });
   controls.addEventListener('change', event => {
@@ -328,7 +340,9 @@
 
   function resetFilters() {
     controls.reset();
+    soon.setAttribute('aria-pressed', 'false');
     refresh();
+    search.focus({preventScroll:true});
   }
   resetBtn.addEventListener('click', resetFilters);
   document.getElementById('events-clear-empty')?.addEventListener('click', resetFilters);

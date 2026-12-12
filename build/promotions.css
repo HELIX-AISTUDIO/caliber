@@ -7,6 +7,14 @@
 .campaign-status-nav { display: flex; flex-wrap: wrap; gap: 4px; width: fit-content; max-width: 100%; margin-bottom: 22px; padding: 4px; border-radius: var(--card-radius); background: var(--toolbar-bg); }
 .campaign-status-nav a { display: inline-flex; align-items: center; min-height: 40px; gap: 8px; padding: 5px 12px; border-radius: 999px; font-size: var(--type-label); font-weight: 630; text-decoration: none; }
 .campaign-status-nav a:hover, .campaign-status-nav a:focus-visible { background: var(--studio-panel); }
+.campaign-status-nav a[aria-current] { background: var(--studio-action); color: var(--studio-on-action); }
+.campaign-page .campaign-status-nav a[aria-current]:hover { color: var(--studio-on-action); }
+.campaign-page .campaign-card:target { outline: 2px solid var(--data-blue); outline-offset: 4px; }
+.campaign-page .promotion-ranking .compare-results { margin-top: 12px; }
+.campaign-page .promotion-ranking .promotion-offer-window { line-height: 1.5; }
+.campaign-page .campaign-identity h3 { text-wrap: balance; }
+.campaign-page .campaign-card[data-state=active] [data-campaign-state] { color: var(--data-blue); background: var(--studio-panel); }
+.campaign-page .campaign-quote .campaign-discount { color: var(--data-orange); background: var(--studio-control); }
 .campaign-status-nav span:not(:empty) { min-width: 22px; padding: 1px 5px; border-radius: 999px; background: var(--studio-panel); color: var(--studio-muted); font-size: .75rem; text-align: center; font-variant-numeric: tabular-nums; }
 
 .promotion-ranking { padding-top: 0; }
@@ -195,6 +203,9 @@
   .campaign-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 610px) {
+  .campaign-status-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; gap: 4px; }
+  .campaign-status-nav a { justify-content: center; font-size: var(--type-caption); }
+  .campaign-status-nav a:last-child:nth-child(odd) { grid-column: 1/-1; }
   .campaign-quotes, .campaign-quotes[data-quote-count] { grid-template-columns: minmax(0, 1fr); }
   .campaign-quotes > li {
     display: grid;

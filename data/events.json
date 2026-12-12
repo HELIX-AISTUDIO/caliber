@@ -756,30 +756,31 @@
     {
       "id": "higgsfield-runtime-2026",
       "platform": "Higgsfield",
-      "title": "Higgsfield RUN:TIME 48 小时黑客松",
+      "title": "Higgsfield RUN:TIME 黑客松",
       "category": "hackathon",
       "cover": "img/events/higgsfield-runtime-2026.webp",
       "rewards": ["$500K 总奖池", "5×$50K + 50×$5K"],
-      "format": "线上 · 个人 48h 赛",
+      "format": "线上 · 个人赛",
       "entryFee": "免费",
       "region": "全球开放",
-      "checkedAt": "2026-12-09",
+      "checkedAt": "2026-12-10",
       "startsAt": "2026-12-07T12:00:00Z",
-      "endsAt": "2026-12-09T11:59:00Z",
+      "endsAt": "2026-12-13T12:00:00Z",
       "deadlineBasis": "exact",
-      "deadlineNote": "以官网 Official Rules 为准：2026-12-07 12:00 UTC 开赛、2026-12-09 11:59 UTC（北京时间 12-09 19:59）提交截止（注：官网头图倒计时绑定整场关闭日 12-13 12:00 UTC，投稿须以 12-09 19:59 为准）",
+      "deadlineNote": "官方规则已更新：投稿延期至北京时间 12 月 13 日 20:00（12:00 UTC）。",
       "prize": "$500,000 总奖池（55 个席位）",
       "prizeShort": "$500,000",
       "prizeDetail": "5 名 Hackathon Winners 各 $50,000 + 50 名 Hackathon Awards 各 $5,000，由 Higgsfield Creative Board 按 5 个维度评选（不看点赞与观看量）",
-      "summary": "单人 48 小时 AI 视频黑客松，开赛揭晓必含命题元素（本轮含「绿色」），全程须在 Higgsfield Contest Project 内完成音画制作。",
+      "summary": "单人 AI 视频黑客松，开赛揭晓必含命题元素（本轮含「绿色」），全程须在 Higgsfield Contest Project 内完成音画制作。",
       "specs": "45–90 秒成片，画幅限 1:1 / 4:3 / 16:9 / 21:9（不可竖屏）",
       "tools": "画面、配乐与人声须全流程在 Higgsfield 内由 AI 生成，不可出现真人与真实品牌",
       "eligibility": "全球个人创作者，免费参与",
       "submission": "带水印公开发布至 X（附 Made in @higgsfield），并在 Higgsfield 竞赛项目页粘贴帖子链接提交",
       "timeline": [
         { "date": "2026-12-07 20:00", "label": "公布命题并开赛（12:00 UTC）" },
-        { "date": "2026-12-09 19:59", "label": "48 小时提交截止（11:59 UTC）" },
-        { "date": "2026-12-09 至 12-12", "label": "评审并于 12-12 公布结果" }
+        { "date": "2026-12-13 20:00", "label": "延期后投稿截止（12:00 UTC）" },
+        { "date": "2026-12-13 至 12-16", "label": "官方评审（UTC 日期）" },
+        { "date": "2026-12-16 20:00", "label": "公布结果（12:00 UTC）" }
       ],
       "rules": [
         "视频时长须为 45–90 秒，不可使用竖屏；片尾字幕前须融入官方秘密命题元素（绿色）。",
@@ -787,6 +788,7 @@
       ],
       "sources": [
         { "label": "Higgsfield RUN:TIME 官方活动页", "url": "https://higgsfield.ai/zh/contests/runtime-contest" },
+        { "label": "Higgsfield RUN:TIME 官方规则", "url": "https://higgsfield.ai/contests/runtime-contest?tab=rules" },
         { "label": "Higgsfield 比赛中心", "url": "https://higgsfield.ai/zh/community/contests" }
       ]
     },
