@@ -61,7 +61,7 @@
   function filterResultMetrics() {
     const view = resultViews.querySelector(':checked').value;
     const topMetrics = ['pay', 'capacity', 'unit'];
-    const costs = ['pay', 'unit', 'clip-cost'];
+    const costs = ['pay', 'unit', 'clip-cost', 'renewal', 'quoted'];
     differencePanel.hidden = view !== 'overview';
     for (const row of selectionTable.querySelectorAll('[data-metric]')) {
       row.hidden = view === 'overview' ? !topMetrics.includes(row.dataset.metric)
@@ -181,9 +181,11 @@
       card.disabled = !active && picked.size >= pickLimit;
       const label = pickerNode('span', 'workspace-plan-label');
       label.append(pickerNode('b', '', nameOf(plan.platform) + ' · ' + plan.tier));
+      const dated = priceNote(plan, period.value);
       const availability = allowance ? allowanceText(allowance) : '无' + data.periods[period.value][0];
       const capacity = offer ? ' · ' + minutesText(offer.capacity) + '/月' : '';
       label.append(pickerNode('small', '', availability + capacity + (quote && typeof reading === 'string' ? ' · 扣分待核实' : '')));
+      if (dated) label.append(pickerNode('small', '', dated));
       if (offer && !qualifies && inputValid) {
         const reason = mode.value === 'budget' ? (offer.pay > budget.valueAsNumber ? '超预算' : '额度不足') : '未达用量';
         label.append(pickerNode('small', 'workspace-shortfall', reason));

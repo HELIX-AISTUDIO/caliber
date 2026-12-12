@@ -79,7 +79,7 @@ def ranking_table_head(action):
         </tr></thead>"""
 
 
-def compare_dataset(rows, readings, periods, colors, logos, records_page, upfront_periods, clip_seconds):
+def compare_dataset(rows, readings, periods, colors, logos, records_page, upfront_periods, clip_seconds, updated):
     plans = []
     for index, row in enumerate(rows):
         plat = row["plat"]
@@ -90,9 +90,12 @@ def compare_dataset(rows, readings, periods, colors, logos, records_page, upfron
             "tier": row["tier"],
             "anchor": membership_anchor(plat),
             "videoExampleSeconds": row.get("videoExampleSeconds"),
+            "quoteDates": row.get("quoteDates", {}),
+            "renewals": row.get("renewals", {}),
+            "currency": row.get("cur"),
             "periods": {key: [p["payCNY"], p["cr"]] for key, p in row["byP"].items()},
         })
-    return {"plans": plans, "readings": readings, "names": DISPLAY_NAMES, "colors": colors, "logos": logos,
+    return {"updated": updated, "plans": plans, "readings": readings, "names": DISPLAY_NAMES, "colors": colors, "logos": logos,
             "upfrontPeriods": upfront_periods, "clipSeconds": clip_seconds,
             "recordsPage": records_page, "periods": {key: [label, months] for key, label, months, _ in periods}}
 
@@ -100,7 +103,7 @@ def compare_dataset(rows, readings, periods, colors, logos, records_page, upfron
 def compare_view(rows, readings, updated, periods, colors, logos, upfront_periods, clip_seconds, records_page="",
                  workspace=False, price_examples=None):
     platforms = list(readings)
-    dataset = compare_dataset(rows, readings, periods, colors, logos, records_page, upfront_periods, clip_seconds)
+    dataset = compare_dataset(rows, readings, periods, colors, logos, records_page, upfront_periods, clip_seconds, updated)
     if price_examples:
         dataset["priceExamples"] = price_examples
     plans = dataset["plans"]
@@ -312,12 +315,20 @@ def compare_view(rows, readings, updated, periods, colors, logos, upfront_period
             <div id="filter-amount" role="tabpanel" aria-labelledby="tab-amount" hidden>
 {mode_fields}
       <div id="compare-target-panel" class="compare-amount">
-        <label class="compare-field" for="compare-target"><span class="filter-caption">每月需生成时长</span>
+        <div class="compare-volume-pair">
+        <label class="compare-field" for="compare-target"><span class="filter-caption">每月时长</span>
           <span class="compare-input-unit">
             <input id="compare-target" type="number" inputmode="decimal" min="0.01" max="{10000 * clip_seconds / 60:g}" step="0.01" value="15" aria-describedby="compare-target-estimate compare-amount-error" required>
             <span aria-hidden="true">分钟/月</span>
           </span>
         </label>
+        <label class="compare-field" for="compare-clips"><span class="filter-caption">每月条数</span>
+          <span class="compare-input-unit">
+            <input id="compare-clips" type="number" inputmode="numeric" min="1" max="10000" step="1" value="{15 * 60 // clip_seconds}" aria-describedby="compare-target-estimate compare-amount-error" required>
+            <span aria-hidden="true">条/月</span>
+          </span>
+        </label>
+        </div>
         <div class="compare-presets" aria-label="常用月用量">
           <button type="button" data-target="5" aria-pressed="false">5 分钟</button>
           <button type="button" data-target="15" aria-pressed="true">15 分钟</button>
@@ -386,7 +397,7 @@ def compare_view(rows, readings, updated, periods, colors, logos, upfront_period
         <legend>横轴</legend>
         <div>
           <label><input type="radio" name="frontier-metric" value="spend" checked><span>首期实付</span></label>
-          <label><input type="radio" name="frontier-metric" value="unit"><span>每分钟成本</span></label>
+          <label><input type="radio" name="frontier-metric" value="unit"><span>满产每分钟成本</span></label>
         </div>
       </fieldset>
     </header>
@@ -523,7 +534,7 @@ def membership_budget_view(dataset):
     </section>
     <section id="member-picker" class="member-picker" aria-labelledby="member-picker-title">
       <header><h2 id="member-picker-title">按预算选会员</h2>
-        <p>预算按首期实付计算。各档显示每条扣分、做满用分和余分。</p>
+        <p>按首期实付筛选每月至少能生成 1 条的档位。一次到账的套餐另列整期用量。</p>
       </header>
       <div class="member-picker-layout">
         <aside class="member-rail" aria-label="套餐筛选">
@@ -590,6 +601,23 @@ COMPARE_OFFER = r"""
     return {pay, monthlyCredits, periodLabel, months, upfront, periodCredits: monthlyCredits * months};
   }
 
+  // 月用量与月预算榜均要求每月可持续完成至少一条。整期零散产能仍可在报价表查阅。
+  const monthlyViable = offer => offer.capacity > 0;
+  const costForClips = (offer, count) => Math.round(offer.pay * 100) * 60 / (count * data.clipSeconds * 100);
+  const fullMinuteCost = offer => costForClips(offer, offer.periodCapacity);
+  const periodOnly = offer => offer.upfront && offer.periodCapacity > 0 && !monthlyViable(offer);
+  const periodOnlyText = offer => offer.periodLabel + '共 ' + countText(offer.periodCapacity) + ' 条，无法每月生成 1 条';
+
+  function priceNote(plan, periodKey) {
+    const quoted = plan.quoteDates[periodKey];
+    return quoted && quoted < data.updated ? quoted.slice(5) + ' 留档价' : '';
+  }
+
+  function renewalText(plan, periodKey) {
+    const price = plan.renewals[periodKey];
+    return price == null ? '' : (plan.currency === 'USD' ? '$' : '¥') + countText(price);
+  }
+
   function readingFor(plan, spec, periodKey) {
     const reading = data.readings[plan.platform][spec];
     if ((reading.tier && reading.tier !== plan.tier) || (reading.period && reading.period !== periodKey)) {
@@ -609,6 +637,7 @@ COMPARE_OFFER = r"""
       ? Math.floor(allowance.periodCredits / creditsPerClip) : capacity * allowance.months;
     const periodSpent = periodCapacity * creditsPerClip;
     return {plan, ...allowance, capacity, creditsPerClip, spent, remaining:allowance.monthlyCredits - spent,
+      priceNote:priceNote(plan, periodKey),
       periodCapacity, periodSpent, periodRemaining:allowance.periodCredits - periodSpent,
       sourceDate:reading.date || reading.sourceDate,
       sourceLabel:reading.label || (reading.sourceDate ? '留档' : ''), sourceDetail:reading.detail || ''};
@@ -646,6 +675,8 @@ COMPARE_JS = r"""
   const period = form.elements.namedItem('period');
   const mode = form.elements.namedItem('mode');
   const target = document.getElementById('compare-target');
+  const clips = document.getElementById('compare-clips');
+  let invalidClips = false;
   const targetEstimate = document.getElementById('compare-target-estimate');
   const budget = document.getElementById('compare-budget');
   const targetPanel = document.getElementById('compare-target-panel');
@@ -839,7 +870,7 @@ COMPARE_JS = r"""
   function appendCapacityUsage(cell, offer) {
     const usage = document.createElement('small');
     usage.className = 'compare-credit-usage';
-    for (const text of [countText(offer.capacity) + ' 条', '用 ' + pointsText(offer.spent), '余 ' + pointsText(offer.remaining)]) {
+    for (const text of ['满产 ' + countText(offer.capacity) + ' 条', '用 ' + pointsText(offer.spent), '余 ' + pointsText(offer.remaining)]) {
       const value = document.createElement('span');
       value.textContent = text;
       usage.append(value);
@@ -848,7 +879,10 @@ COMPARE_JS = r"""
   }
 
   function recordHref(plan, overrides = {}) {
-    const scope = new URLSearchParams({model:model.value, res:resolution.value, period:period.value, ...overrides});
+    const byBudget = mode.value === 'budget';
+    const input = byBudget ? budget : target;
+    const scope = new URLSearchParams({model:model.value, res:resolution.value, period:period.value,
+      mode:mode.value, [byBudget ? 'amount' : 'minutes']:input.validity.valid ? input.value : input.defaultValue, ...overrides});
     return data.recordsPage + '?' + scope + '#' + (plan?.anchor || 'membership-prices');
   }
 
@@ -861,7 +895,12 @@ COMPARE_JS = r"""
     return pick;
   }
 
-  function appendTierPanel(current, alternatives, panelId, displayUnit) {
+  function targetBalance(offer, count) {
+    const delta = offer.monthlyCredits - count * offer.creditsPerClip;
+    return (delta < 0 ? '还差 ' : '达标余 ') + pointsText(Math.abs(delta));
+  }
+
+  function appendTierPanel(current, alternatives, panelId, displayUnit, targetCount) {
     const detailRow = rows.insertRow();
     detailRow.id = panelId;
     detailRow.className = 'compare-tier-expansion';
@@ -879,6 +918,14 @@ COMPARE_JS = r"""
     review.className = 'compare-tier-review';
     review.dataset.tierReview = '';
     header.append(heading, review);
+    if (targetCount !== null) {
+      const goal = document.createElement('p');
+      goal.className = 'compare-tier-goal';
+      goal.textContent = '每月 ' + countText(targetCount) + ' 条 × ' + data.clipSeconds + ' 秒 = '
+        + minutesText(targetCount) + '，每条 ' + pointsText(current.creditsPerClip)
+        + '，共需 ' + pointsText(targetCount * current.creditsPerClip) + '。';
+      header.append(goal);
+    }
     const list = document.createElement('div');
     list.className = 'compare-tier-options';
     list.setAttribute('role', 'table');
@@ -930,7 +977,35 @@ COMPARE_JS = r"""
         metric.setAttribute('role', 'cell');
         metric.dataset.label = columns[index + 1];
         metric.textContent = value;
-        if (index === 1) appendCapacityUsage(metric, offer);
+        if (index === 0) {
+          const renewal = renewalText(offer.plan, period.value);
+          const note = document.createElement('small');
+          note.className = 'compare-credit-usage';
+          if (renewal) {
+            const next = document.createElement('span');
+            next.textContent = '续费 ' + renewal;
+            note.append(next);
+          }
+          const date = document.createElement('span');
+          date.textContent = offer.plan.quoteDates[period.value].slice(5) + ' 报价';
+          date.title = offer.plan.quoteDates[period.value];
+          note.append(date);
+          metric.append(note);
+        }
+        if (index === 1) {
+          if (periodOnly(offer)) {
+            const annual = document.createElement('small');
+            annual.className = 'compare-credit-usage';
+            annual.textContent = periodOnlyText(offer);
+            metric.append(annual);
+          } else appendCapacityUsage(metric, offer);
+        }
+        if (index === 2 && targetCount !== null) {
+          const balance = document.createElement('small');
+          balance.className = 'compare-credit-usage';
+          balance.textContent = targetBalance(offer, targetCount);
+          metric.append(balance);
+        }
         line.append(metric);
       });
       const actions = document.createElement('div');
@@ -1013,7 +1088,7 @@ COMPARE_JS = r"""
       name.href = recordHref(plan);
       name.textContent = nameOf(plan.platform);
       const tier = document.createElement('small');
-      tier.textContent = plan.tier + (offer?.sourceLabel ? ' · ' + offer.sourceLabel : '');
+      tier.textContent = [plan.tier, priceNote(plan, period.value), offer?.sourceLabel].filter(Boolean).join(' · ');
       const status = document.createElement('small');
       if (!quote) status.textContent = '无' + data.periods[period.value][0];
       else if (offer && !fits(offer)) status.textContent = reasonFor(offer);
@@ -1049,6 +1124,10 @@ COMPARE_JS = r"""
         return allowance ? '基础额度 ' + pointsText(allowance.periodCredits) : '—';
       }]);
     }
+    if (choices.some(({plan}) => renewalText(plan, period.value))) {
+      metrics.splice(1, 0, ['renewal', '续费原币价', ({plan}) => renewalText(plan, period.value) || '—']);
+    }
+    metrics.push(['quoted', '报价日期', ({plan}) => plan.quoteDates[period.value] || '—']);
     const body = grid.createTBody();
     for (const [metric, label, format, valueOf] of metrics) {
       const row = body.insertRow();
@@ -1108,34 +1187,43 @@ COMPARE_JS = r"""
       + (resolution.value === '0' ? ' · 480p' : ' · 720p');
     const targetLabel = minuteDuration(amount) + '/月';
     const scenario = byBudget ? money.format(amount) + ' 预算' :
-      targetLabel + ' · ' + countText(targetTasks) + ' 次' + (generated > amount ? '（按 ' + minuteDuration(generated) + ' 计）' : '');
+      targetLabel + ' · ' + countText(targetTasks) + ' 条' + (generated > amount ? '（按 ' + minuteDuration(generated) + ' 计）' : '');
     for (const label of root.querySelectorAll('[data-video-reference]')) label.textContent = referenceText(specName);
     const available = new Set();
     const excluded = [];
     const offers = [];
-    target.disabled = targetPanel.hidden = byBudget;
+    clips.disabled = target.disabled = targetPanel.hidden = byBudget;
+    if (target.value && target.validity.valid) invalidClips = false;
+    if (!byBudget && !invalidClips) {
+      const count = target.validity.valid ? String(targetTasks) : '';
+      if (clips.value !== count) clips.value = count;
+    }
     budget.disabled = budgetPanel.hidden = !byBudget;
     amountTab.textContent = byBudget ? '预算条件' : '用量条件';
-    const issue = input.validity.valid ? '' : (byBudget ? '请输入 ¥1 至 ¥1,000,000 的预算，最多保留两位小数。'
+    const issue = !byBudget && invalidClips ? '请输入 1 至 10,000 的整数条数。'
+      : input.validity.valid ? '' : (byBudget ? '请输入 ¥1 至 ¥1,000,000 的预算，最多保留两位小数。'
       : '请输入 0.01 至 ' + countText(Number(target.max)) + ' 分钟，最多保留两位小数。');
-    input.setAttribute('aria-invalid', String(Boolean(issue)));
+    clips.setAttribute('aria-invalid', String(!byBudget && invalidClips));
+    target.setAttribute('aria-invalid', String(!byBudget && !invalidClips && Boolean(issue)));
+    budget.setAttribute('aria-invalid', String(byBudget && Boolean(issue)));
     amountError.hidden = !issue;
     amountError.textContent = issue;
-    filterScope.textContent = cycle[0] + (issue ? '' : ' · ' + (byBudget ? scenario : targetLabel));
+    filterScope.textContent = cycle[0] + (issue ? '' : ' · ' + (byBudget ? scenario : targetLabel + ' · ' + countText(targetTasks) + ' 条'));
     targetEstimate.textContent = !issue && !byBudget
-      ? '每月按 ' + countText(targetTasks) + ' 次 × ' + data.clipSeconds + ' 秒核算，生成 ' + minuteDuration(generated) + '。'
+      ? '每条 ' + data.clipSeconds + ' 秒，' + countText(targetTasks) + ' 条共 ' + minuteDuration(generated) + (generated > amount ? '（不足一条按整条计）。' : '。')
       : '';
     for (const preset of presets) {
       const activeValue = preset.dataset.budget ? budget.valueAsNumber : target.valueAsNumber;
       preset.setAttribute('aria-pressed', String(Number(preset.dataset.budget || preset.dataset.target) === activeValue));
     }
-    calcNote.textContent = (byBudget ? '每分钟成本按本期可生成的时长计算。' : '目标时长按完整任务向上取整，每分钟成本按实际生成时长计算。')
-      + '按单账号、报价快照和基础积分估算。' + (cycle[1] > 1 ? '月发额度逐月取整，一次到账按全期取整。' : '')
+    calcNote.textContent = (byBudget ? '预算按未取整的实付金额筛选，每分钟成本按整期满产时长计算。' : '目标时长按完整任务向上取整，每分钟成本按实际生成时长计算。')
+      + '按单账号、首期报价和基础积分估算，续费与首购价可能不同。' + (cycle[1] > 1 ? '月发额度逐月取整，一次到账按全期取整。' : '')
       + '当前限时权益见活动页。';
-    const fits = byBudget ? offer => offer.capacity > 0 && offer.pay <= amount
+    const fits = byBudget ? offer => monthlyViable(offer) && offer.pay <= amount
       : offer => offer.capacity >= targetTasks;
-    const minuteCost = offer => offer.pay / (byBudget ? outputMinutes(offer.periodCapacity) : generated * cycle[1]);
-    const reasonFor = offer => byBudget ? (offer.pay > amount ? '超预算' : '额度不足') : '未达用量';
+    const minuteCost = byBudget ? fullMinuteCost : offer => costForClips(offer, targetTasks * offer.months);
+    const reasonFor = offer => byBudget && offer.pay > amount ? '超预算'
+      : periodOnly(offer) ? '月均不足 1 条' : byBudget ? '额度不足' : '未达用量';
     if (workspace) {
       selectionBack.href = stateLink(false, true);
       if (returningToBudget) selectionBack.textContent = '返回按预算选会员';
@@ -1152,8 +1240,8 @@ COMPARE_JS = r"""
     const pageTitle = byBudget ? '预算产能榜' : '视频生成成本榜';
     title.textContent = pageTitle;
     document.getElementById('board-guidance').textContent = byBudget
-      ? '预算按所选周期一次支付的总额计算。每分钟成本按整期可生成时长折算。'
-      : '按完整任务向上取整，每分钟成本按目标用量折算。点击档位可查看同平台其他方案。';
+      ? '按整期实付筛选，每月至少能完成 1 条。每分钟成本按整期满产时长折算。'
+      : '每条 ' + data.clipSeconds + ' 秒，可按时长或条数筛选。每个平台默认推荐满足用量、首期实付最低的档位。';
     const matchedCount = document.getElementById('matched-count');
     matchedCount.textContent = '';
     document.querySelector('[data-share=table]').disabled = Boolean(issue);
@@ -1236,11 +1324,12 @@ COMPARE_JS = r"""
       const caption = document.createElement('small');
       caption.textContent = nameOf(best.plan.platform) + ' ' + best.plan.tier
         + (byBudget ? ' · 实付 ' + upfrontMoney.format(best.pay) : '')
+        + (best.priceNote ? ' · ' + best.priceNote : '')
         + (best.sourceLabel ? ' · ' + best.sourceLabel : '');
       const usage = document.createElement('small');
       usage.className = 'compare-answer-credits';
       usage.textContent = perClip.format(minuteCost(best)) + '/分钟 · ' + minuteCreditsText(best.creditsPerClip) + ' · '
-        + (byBudget ? '做满用 ' + pointsText(best.spent) : countText(targetTasks) + ' 次需 ' + pointsText(targetTasks * best.creditsPerClip))
+        + (byBudget ? '做满用 ' + pointsText(best.spent) : countText(targetTasks) + ' 条需 ' + pointsText(targetTasks * best.creditsPerClip))
         + '/月';
       context.append(scope, caption, usage);
       result.append(lead, context);
@@ -1250,7 +1339,7 @@ COMPARE_JS = r"""
       result.textContent = '没有匹配的平台。';
       suggest('清除搜索', () => { search.value = ''; });
     } else {
-      const paidPlans = offers.filter(offer => offer.capacity > 0);
+      const paidPlans = offers.filter(monthlyViable);
       if (paidPlans.length && byBudget) {
         const entryPrice = Math.min(...paidPlans.map(offer => offer.pay));
         result.textContent = '当前预算内暂无可出片的档位。';
@@ -1283,11 +1372,8 @@ COMPARE_JS = r"""
       ? (a, b) => (valueOf(a) - valueOf(b)) * direction || rankBy(a, b)
       : rankBy;
     const sortedMatched = sort ? matched.slice().sort(tableCompare) : matched;
-    const tableLeaders = new Map();
-    for (const offer of sortedMatched) {
-      if (!tableLeaders.has(offer.plan.platform)) tableLeaders.set(offer.plan.platform, offer);
-    }
-    const shortList = [...tableLeaders.values()].map(leader =>
+    // 排序只调整展示顺序，不改变同一平台满足用量的最低价选择。
+    const shortList = [...platformLeaders.values()].map(leader =>
       platformOffers.get(leader.plan.platform).find(offer => offer.plan.id === rowPlans.get(leader.plan.platform)) || leader);
     const ranked = includeAll ? sortedMatched : shortList.filter(fits).sort(tableCompare);
     showAll.hidden = byChart || offers.length === platformLeaders.size;
@@ -1346,11 +1432,22 @@ COMPARE_JS = r"""
         summary.textContent = '积分明细';
         const value = document.createElement('small');
         value.textContent = allowanceText(offer) + ' · ' + data.clipSeconds + ' 秒扣 '
-          + pointsText(offer.creditsPerClip) + ' · 满产用 ' + pointsText(offer.spent) + ' · 余 ' + pointsText(offer.remaining);
+          + pointsText(offer.creditsPerClip)
+          + (byBudget ? '' : ' · 目标 ' + countText(targetTasks) + ' 条需 ' + pointsText(targetTasks * offer.creditsPerClip)
+            + ' · ' + targetBalance(offer, targetTasks)) + ' · 满产用 ' + pointsText(offer.spent) + ' · 余 ' + pointsText(offer.remaining);
+        const renewal = renewalText(offer.plan, period.value);
+        value.textContent += ' · ' + offer.plan.quoteDates[period.value] + ' 报价' + (renewal ? ' · 续费 ' + renewal : '');
         breakdown.append(summary, value);
         detail.append(breakdown);
       }
       provider.append(name);
+      if (offer.priceNote) {
+        const note = document.createElement('span');
+        note.className = 'compare-archive-detail';
+        note.textContent = offer.priceNote;
+        note.title = offer.plan.quoteDates[period.value] + ' 的历史报价，当前结算价格待复核';
+        provider.append(note);
+      }
       if (offer.sourceDate) {
         const archive = document.createElement('span');
         archive.className = 'compare-archive-detail';
@@ -1381,18 +1478,21 @@ COMPARE_JS = r"""
       pickCell.className = 'compare-pick-column';
       pickCell.append(planPick(offer));
       if (hasChoices) {
-        appendTierPanel(offer, related, panelId, option => fits(option) ? perClip.format(minuteCost(option)) : reasonFor(option));
+        appendTierPanel(offer, related, panelId, option => fits(option) ? perClip.format(minuteCost(option)) : reasonFor(option), targetTasks);
       }
     });
     table.hidden = byChart || !displayed.length;
     syncPicks();
     const short = [...providers].filter(name => !matched.some(offer => offer.plan.platform === name));
     const notes = [];
-    if (short.length) notes.push(short.map(nameOf).join('、') + (byBudget ? ' 在当前预算内暂无可用档位' : ' 的单账号档位未达用量'));
+    if (short.length) notes.push(short.map(nameOf).join('、') + (byBudget ? ' 在当前预算内暂无每月可出片档位' : ' 的单账号档位未达用量'));
+    for (const offer of offers.filter(periodOnly)) {
+      if (!byBudget || offer.pay <= amount) notes.push(planName(offer) + ' ' + periodOnlyText(offer));
+    }
     if (excluded.length) notes.push('当前未计入：' + excluded.join('、'));
     coverage.textContent = notes.join('。') + (notes.length ? '。' : '');
     drawOverview(offers, platformLeaders, rankBy, byBudget, {spec, specName, cycle, amount, targetTasks});
-    renderCharts(offers, ranked, byBudget);
+    renderCharts(offers, ranked, byBudget, targetTasks);
   }
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('change', event => {
@@ -1417,7 +1517,6 @@ COMPARE_JS = r"""
     const option = event.target.closest('[data-order]');
     if (!option) return;
     sort = {key:option.dataset.order, descending:option.dataset.direction === 'desc'};
-    rowPlans.clear();
     sortMenu.open = false;
     render();
     sortMenu.querySelector('summary').focus({preventScroll:true});
@@ -1428,7 +1527,6 @@ COMPARE_JS = r"""
     const key = button.dataset.sort;
     const current = button.closest('th').getAttribute('aria-sort');
     sort = {key, descending: current ? current === 'ascending' : key === 'capacity'};
-    rowPlans.clear();
     render();
   });
   root.addEventListener('click', event => {
@@ -1499,7 +1597,14 @@ COMPARE_JS = r"""
     expandedTierPlatform = '';
     render();
   });
+  clips.addEventListener('input', () => {
+    invalidClips = !clips.validity.valid;
+    target.value = invalidClips ? '' : String(outputMinutes(clips.valueAsNumber));
+    rowPlans.clear();
+    render();
+  });
   [target, budget, search].filter(Boolean).forEach(input => input.addEventListener('input', () => {
+    if (input === target) invalidClips = false;
     if (input !== search) rowPlans.clear();
     render();
   }));

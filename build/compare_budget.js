@@ -35,7 +35,8 @@
   });
 
   const nameOf = key => data.names[key] || key;
-  const unit = offer => offer.pay / outputMinutes(offer.periodCapacity);
+  const unit = fullMinuteCost;
+  let periodOnlyOffers = [];
   const order = (a,b) => metric.value === 'unit'
     ? Math.round(a.pay * 100) * b.periodCapacity - Math.round(b.pay * 100) * a.periodCapacity || b.capacity - a.capacity
     : b.capacity - a.capacity || a.pay - b.pay;
@@ -160,13 +161,21 @@
       ? money.format(amount.valueAsNumber) + ' 以内 · ' + (platform ? nameOf(platform) + ' · ' + visible.length + ' 档'
         : provided.length + ' 家平台 · ' + all.length + ' 档可选')
       : '请输入 ¥1 至 ¥1,000,000 以内的有效预算。';
+    if (amount.validity.valid) {
+      for (const offer of periodOnlyOffers) {
+        if (offer.pay <= amount.valueAsNumber && (!platform || offer.plan.platform === platform)) {
+          status.textContent += '。' + nameOf(offer.plan.platform) + ' ' + offer.plan.tier + ' ' + periodOnlyText(offer);
+        }
+      }
+    }
     rows.replaceChildren(...visible.map(offer => {
       const key = offer.plan.platform;
       const row = element('article', 'member-plan');
       row.dataset.memberPlan = offer.plan.id;
       const info = element('div', 'member-identity');
       const name = element('strong', '', nameOf(key) + ' · ' + offer.plan.tier);
-      const price = element('span', '', upfrontMoney.format(offer.pay) + ' / ' + data.periods[period.value][0]);
+      const price = element('span', '', upfrontMoney.format(offer.pay) + ' / ' + data.periods[period.value][0]
+        + (offer.priceNote ? ' · ' + offer.priceNote : ''));
       const copy = element('div');
       copy.append(name, price);
       info.append(logoFor(key), copy);
@@ -221,7 +230,9 @@
     const modelLabel = controls.querySelector('[name=model]:checked + span').textContent;
     const resolutionLabel = controls.querySelector('[name=res]:checked + span').textContent;
     document.getElementById('member-reference').textContent = referenceText(modelLabel + ' · ' + resolutionLabel);
-    offers = data.plans.map(plan => offerAt(plan, spec, period.value)).filter(offer => offer && offer.periodCapacity > 0);
+    const priced = data.plans.map(plan => offerAt(plan, spec, period.value)).filter(Boolean);
+    offers = priced.filter(monthlyViable);
+    periodOnlyOffers = priced.filter(periodOnly);
     drawChart();
     drawPicker();
     renderMembershipCredits(spec, period.value);

@@ -103,14 +103,13 @@ for plan in C["plans"]:
             mo = MONTHS[key]
             price_fen = (Decimal(str(raw)) * Decimal(str(fx)) * 100).to_integral_value(rounding=ROUND_HALF_UP)
             pay_cny = int(price_fen) / 100            # USD × RATE，再按人民币分入账
-            per_clip = float(price_fen * CPV[plat] / (100 * credit * mo))
-            # ⚠ 月产能必须用【该周期自己的积分】→ 买月付拿到的是 mCr，
-            #   买季付拿到的是 qCr。用年付月积分套所有周期是错的：
-            #   即梦标准会员月付 4,000 / 年付 2,210，两者产能差近一倍。
-            cap_month = credit / CPV[plat]
-            cap_period = cap_month * mo
+            # 此处由独立的分批发放模型计算，不能跨月凑整条。
+            batches = [credit * mo] if key in P[plat].get("upfrontCreditPeriods", []) else [credit] * mo
+            cap_period = sum(divmod(batch, CPV[plat])[0] for batch in batches)
+            cap_month = cap_period // mo
+            per_clip = pay_cny / cap_period
             recs.append({
-                "plat": plat, "tier": plan["tier"], "label": c.get("label") or "",
+                "plat": plat, "tier": plan["tier"], "label": c.get("label") or f"{m_credit:,} 分",
                 "key": key, "credits": credit, "months": mo, "raw": raw,
                 "pay": pay_cny, "per": per_clip, "cap": cap_month,
                 "capp": cap_period, "persec": per_clip / SEC,
@@ -154,6 +153,7 @@ chk("标准版 480p · 进阶对比" in cost_h and "Seedance 2.5 · 480p · 16:9
     "进阶对比或详细排名未标明 480p 基准")
 
 quotes_expected = {}
+quote_notes = {}
 for plan in C["plans"]:
     plat, tier = plan["platform"], plan["tier"]
     rate = Decimal(str(RATE)) if P[plat]["currency"] == "USD" else Decimal(1)
@@ -167,7 +167,12 @@ for plan in C["plans"]:
             if raw is not None:
                 pay = (Decimal(str(raw)) * rate).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
                 periods[key] = [float(pay), option.get(key + "Cr", monthly)]
-        quotes_expected[f"{plat}/{tier}/{monthly}"] = periods
+        plan_id = f"{plat}/{tier}/{monthly}"
+        quotes_expected[plan_id] = periods
+        dates = {k: option.get("priceDates", {}).get(k, C["platformReview"][plat]["priceDate"]) for k in periods}
+        renewals = {k: option[f] for k, f in (("m", "mRenewal"), ("q", "qRenewal"), ("y", "renewal"))
+                    if k in periods and option.get(f) is not None}
+        quote_notes[plan_id] = (dates, renewals, P[plat]["currency"])
 
 prices_expected = []
 credits_expected = []
@@ -189,9 +194,9 @@ for plat, cells in readings.items():
                       if plan.split("/")[0] == plat and key in periods
                       and plan.split("/")[1] == info.get("tier", plan.split("/")[1])]
             if offers:
-                unit = min(pay / (credits * MONTHS[key]) for pay, credits in offers)
-                prices_expected.append("%.2f" % (unit * info["credits"]))
-                minute_prices_expected.append("%.2f" % (unit * info["credits"] * (60 / SEC)))
+                clip = min(Decimal(str(pay)) * info["credits"] / (credits * MONTHS[key]) for pay, credits in offers)
+                prices_expected.append(str(clip.quantize(Decimal(".01"), rounding=ROUND_HALF_UP)))
+                minute_prices_expected.append(str((clip * 60 / SEC).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)))
 chk(re.findall(r'data-canvas-credit="(\d+)"', cost_h) == credits_expected, "画布积分与数据不一致")
 chk(re.findall(r'data-canvas-cost="([\d.]+)"', cost_h) == prices_expected, "分规格单条成本与重算不一致")
 chk(re.findall(r'data-canvas-minute-credit="([\d.]+)"', cost_h) == minute_credits_expected, "分钟积分与原始扣分换算不一致")
@@ -212,6 +217,8 @@ for filename in ("index.html", "compare.html", "cost.html"):
         quotes_actual = {p["key"]: p["periods"] for p in data["plans"]}
         chk(len(quotes_actual) == len(data["plans"]), f"{filename} 存在重复档位 ID")
         chk(quotes_actual == quotes_expected, f"{filename} 报价或周期积分不一致")
+        chk({p["key"]: (p["quoteDates"], p["renewals"], p["currency"]) for p in data["plans"]} == quote_notes,
+            f"{filename} 报价日期、续费价或币种不一致")
         chk(data["readings"] == readings, f"{filename} 画布状态或扣分不一致")
         chk(data["clipSeconds"] == SEC, f"{filename} 分钟换算所用的原始任务时长不一致")
         expected_upfront = {name: p["upfrontCreditPeriods"] for name, p in P.items() if "upfrontCreditPeriods" in p}
@@ -363,7 +370,8 @@ PN = {"y": "年付", "q": "季付", "m": "月付"}
 # 4-1 每张表里该周期全部档位的单条成本，必须与重算逐值一致
 for key in "yqm":
     cells = re.findall(r'data-rated="([\d.]+)"', SEG[key])
-    mine = sorted("%.2f" % r["per"] for r in recs if r["key"] == key)
+    mine = sorted(str((Decimal(str(r["pay"])) / r["capp"]).quantize(Decimal(".01"), rounding=ROUND_HALF_UP))
+                  for r in recs if r["key"] == key)
     chk(len(cells) == len(mine), "%s 表行数 %d ≠ 重算 %d" % (key, len(cells), len(mine)))
     chk(sorted(cells) == mine, "%s 表单条成本与重算不一致" % key,
         [a2 for a2, b2 in zip(sorted(cells), mine) if a2 != b2][:5])
@@ -400,7 +408,7 @@ for key, nm in (("m", "月付"), ("q", "季付"), ("y", "年付")):
     sub = sorted([r for r in recs if r["key"] == key], key=lambda r: r["per"])
     ties = {}
     for r in sub:
-        ties.setdefault("%.2f" % r["per"], []).append("%s %s" % (r["plat"], r["tier"]))
+        ties.setdefault(str((Decimal(str(r["pay"])) / r["capp"]).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)), []).append("%s %s" % (r["plat"], r["tier"]))
     dup = {k: v for k, v in ties.items() if len(v) > 1}
     if dup:
         for k, v in sorted(dup.items()):
@@ -408,7 +416,7 @@ for key, nm in (("m", "月付"), ("q", "季付"), ("y", "年付")):
 
 # ══ ⑥ 自洽性交叉检查 ══
 print("\n═══ ⑥ 交叉自洽 ═══")
-# 季付应约为年付单价的 1.0~1.6 倍（季付无年付折扣，通常更贵或持平）
+# 逐积分档检查异常比值。折扣可使年度价格明显降低，保留提醒供人工复核。
 for plat in sorted(set(r["plat"] for r in recs)):
     d = {}
     for r in recs:
@@ -417,10 +425,10 @@ for plat in sorted(set(r["plat"] for r in recs)):
     for k, v in d.items():
         if "y" in v and "m" in v:
             if v["m"] > 0 and not (0.3 <= v["y"] / v["m"] <= 2.5):
-                warns.append("%s %s：年付/月付 单价比 %.2f 异常" % (plat, k[0], v["y"] / v["m"]))
+                warns.append("%s %s：年付/月付 单价比 %.2f 异常" % (plat, " ".join(k), v["y"] / v["m"]))
         if "y" in v and "q" in v:
             if v["q"] > 0 and not (0.5 <= v["y"] / v["q"] <= 2.5):
-                warns.append("%s %s：年付/季付 单价比 %.2f 异常" % (plat, k[0], v["y"] / v["q"]))
+                warns.append("%s %s：年付/季付 单价比 %.2f 异常" % (plat, " ".join(k), v["y"] / v["q"]))
 
 # ══ 结论 ══
 print("\n" + "=" * 68)

@@ -418,7 +418,7 @@ def promotions_view(data, platforms, canvas, plogo, cash, source_link, table, pe
   <header class="compare-heading">
     <div><h1>限时活动</h1>
       <p>比较活动实付、每分钟成本和月产能。截止时间为北京时间。</p>
-      <p class="compare-snapshot">核对于 <time datetime="{checked}">{checked}</time></p></div>
+      <p class="compare-snapshot">最近更新 <time datetime="{checked}">{checked}</time></p></div>
     <nav class="compare-jump-links" aria-label="活动页导航">
       <a href="cost.html#membership-prices">查看常规会员报价</a>
     </nav>

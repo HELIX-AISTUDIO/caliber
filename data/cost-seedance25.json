@@ -3,7 +3,7 @@
   "type": "cost",
   "title": "平台成本对比",
   "eyebrow": "Cost Benchmark · Seedance 2.5",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-12",
   "spec": {
     "text": "Seedance 2.5 · 480p · 16:9 · 30s · 全能参考",
     "secondsPerClip": 30,
@@ -11,10 +11,10 @@
   },
   "fx": {
     "pair": "USD_CNY",
-    "rate": 6.7131,
-    "asOf": "2026-11-20",
+    "rate": 6.7088,
+    "asOf": "2026-12-11",
     "source": "中国外汇交易中心（CFETS）人民币对美元中间价",
-    "note": "统一沿用 2026-11-20 人民币中间价。支付时的实际汇率、税费和手续费以付款渠道为准。"
+    "note": "美元报价统一按 2026-12-11 人民币中间价换算。实际汇率、税费和手续费以付款渠道为准。"
   },
   "creditsPerVideo": {
     "libtv": 1380,
@@ -31,9 +31,9 @@
     "libtv": "画布生成按钮预估扣分",
     "Neowow": "画布生成按钮预估扣分",
     "即梦": "2026-09-21 站内留档的标准版 720p 画布扣分，本轮会员锁定待复测。",
-    "小云雀": "画布生成按钮预估扣分",
-    "Higgsfield": "画布生成按钮预估扣分",
-    "Tapnow": "标准版 720p 沿用 2026-09-21 用户记录。480p 标准版、Flash 采用 2026-12-04 官网公开费率，分别为 20、13 Tapies/秒。",
+    "小云雀": "标准版 480p 按 30 秒 360 分核算。11 月 20 日画布截图与第三方记录的 12 分/秒相符。",
+    "Higgsfield": "全能参考沿用 11 月 27 日未附素材的询价。12 月 12 日无素材文生视频询价与标准版留档相符，实际带参扣分待复测。",
+    "Tapnow": "标准版 720p 沿用 2026-09-21 用户记录。480p 标准版、Flash 采用 2026-12-12 官网公开费率，分别为 20、13 Tapies/秒。",
     "Seko": "画布生成按钮预估扣分",
     "updream": "标准版 720p 用会员卡月积分与对应秒数估算约 195 分/秒。480p 暂按 Ultra 年付历史用户费率。",
     "RunningHub RHTV": "画布全能参考，16:9、30 秒、开启音频。标准 720p 两次预估均为 5,670 分。此处取画布基础价，会员折扣与限时优惠另见官方活动。",
@@ -46,12 +46,17 @@
       "credits": [
         {
           "credits": 1500,
-          "price": 569,
+          "price": 599,
           "m": 66,
-          "q": 179,
+          "q": 189,
           "renewal": 599,
           "qRenewal": 189,
-          "mRenewal": 66
+          "mRenewal": 66,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         }
       ]
     },
@@ -61,12 +66,17 @@
       "credits": [
         {
           "credits": 4600,
-          "price": 1199,
+          "price": 1799,
           "m": 199,
-          "q": 499,
+          "q": 559,
           "renewal": 1799,
           "qRenewal": 559,
-          "mRenewal": 199
+          "mRenewal": 199,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         }
       ]
     },
@@ -76,21 +86,31 @@
       "credits": [
         {
           "credits": 11700,
-          "price": 2999,
-          "m": 469,
-          "q": 1159,
+          "price": 3799,
+          "m": 489,
+          "q": 1399,
           "renewal": 3799,
           "qRenewal": 1399,
-          "mRenewal": 489
+          "mRenewal": 489,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         },
         {
           "credits": 16300,
-          "price": 3999,
-          "m": 649,
-          "q": 1599,
+          "price": 4999,
+          "m": 669,
+          "q": 1899,
           "renewal": 5099,
           "qRenewal": 1899,
-          "mRenewal": 669
+          "mRenewal": 669,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         }
       ]
     },
@@ -100,12 +120,17 @@
       "credits": [
         {
           "credits": 32800,
-          "price": 6999,
-          "m": 1199,
-          "q": 2699,
+          "price": 7099,
+          "m": 1299,
+          "q": 3499,
           "renewal": 7399,
           "qRenewal": 3499,
-          "mRenewal": 1299
+          "mRenewal": 1299,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         }
       ]
     },
@@ -116,31 +141,46 @@
         {
           "credits": 50500,
           "price": 10299,
-          "m": 1799,
-          "q": 3899,
+          "m": 1999,
+          "q": 5099,
           "renewal": 10999,
           "qRenewal": 5099,
-          "mRenewal": 1999
+          "mRenewal": 1999,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         },
         {
           "credits": 66000,
-          "price": 13499,
-          "m": 2299,
-          "q": 4999,
+          "price": 12999,
+          "m": 2599,
+          "q": 6599,
           "renewal": null,
           "qRenewal": 6599,
           "mRenewal": 2599,
-          "yearOneOff": true
+          "yearOneOff": true,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         },
         {
           "credits": 92000,
-          "price": 18299,
+          "price": 16999,
           "renewal": null,
-          "q": 6699,
+          "q": 8999,
           "qRenewal": 8999,
-          "m": 3099,
+          "m": 3569,
           "mRenewal": 3569,
-          "yearOneOff": true
+          "yearOneOff": true,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         }
       ]
     },
@@ -292,11 +332,16 @@
           "renewal": 659,
           "m": 33,
           "mRenewal": 69,
-          "q": 113,
-          "qRenewal": 188,
+          "q": 188,
+          "qRenewal": null,
           "accountPrice": {
             "m": 69,
             "y": 659
+          },
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
           }
         }
       ]
@@ -311,11 +356,16 @@
           "renewal": 1899,
           "m": 100,
           "mRenewal": 199,
-          "q": 341,
-          "qRenewal": 568,
+          "q": 568,
+          "qRenewal": null,
           "accountPrice": {
             "m": 199,
             "y": 1899
+          },
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
           }
         }
       ]
@@ -331,7 +381,12 @@
           "m": 199,
           "mRenewal": 499,
           "q": 658,
-          "qRenewal": 1399
+          "qRenewal": 1399,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         },
         {
           "credits": 12320,
@@ -345,7 +400,9 @@
             "m": 998
           },
           "priceDates": {
-            "y": "2026-12-04"
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
           }
         },
         {
@@ -357,7 +414,9 @@
           "q": 1799,
           "qRenewal": 4199,
           "priceDates": {
-            "y": "2026-12-04"
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
           }
         },
         {
@@ -369,7 +428,9 @@
           "q": 2680,
           "qRenewal": 6298,
           "priceDates": {
-            "y": "2026-12-04"
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
           }
         }
       ]
@@ -390,7 +451,9 @@
             "m": 4299
           },
           "priceDates": {
-            "y": "2026-12-04"
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
           }
         }
       ]
@@ -406,7 +469,9 @@
           "m": 38,
           "mRenewal": 79,
           "priceDates": {
-            "y": "2026-12-04"
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
           }
         }
       ]
@@ -423,7 +488,9 @@
           "m": 100,
           "mRenewal": 209,
           "priceDates": {
-            "y": "2026-12-04"
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
           }
         }
       ]
@@ -439,7 +506,12 @@
           "q": 893,
           "qRenewal": 1488,
           "m": 273,
-          "mRenewal": 529
+          "mRenewal": 529,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         },
         {
           "credits": 8600,
@@ -448,7 +520,12 @@
           "q": 900,
           "qRenewal": 1999,
           "m": 374,
-          "mRenewal": 719
+          "mRenewal": 719,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         },
         {
           "credits": 10150,
@@ -459,7 +536,9 @@
           "m": 441,
           "mRenewal": 849,
           "priceDates": {
-            "y": "2026-12-04"
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
           }
         },
         {
@@ -469,7 +548,12 @@
           "q": 1260,
           "qRenewal": 2799,
           "m": 519,
-          "mRenewal": 999
+          "mRenewal": 999,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         },
         {
           "credits": 18480,
@@ -478,7 +562,12 @@
           "q": 1890,
           "qRenewal": 4199,
           "m": 779,
-          "mRenewal": 1498
+          "mRenewal": 1498,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         },
         {
           "credits": 27720,
@@ -487,7 +576,12 @@
           "q": 2834,
           "qRenewal": 6298,
           "m": 1168,
-          "mRenewal": 2246
+          "mRenewal": 2246,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         }
       ]
     },
@@ -504,7 +598,9 @@
           "m": 2235,
           "mRenewal": 4299,
           "priceDates": {
-            "y": "2026-12-04"
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
           }
         }
       ]
@@ -521,8 +617,8 @@
           "annualMonthlyRate": 19,
           "modelUnsupported": true,
           "priceDates": {
-            "m": "2026-12-04",
-            "y": "2026-12-04"
+            "m": "2026-12-12",
+            "y": "2026-12-12"
           }
         }
       ]
@@ -535,12 +631,12 @@
           "credits": 1200,
           "m": 59,
           "mRenewal": 59,
-          "price": 540,
-          "annualMonthlyRate": 45,
+          "price": 420,
+          "annualMonthlyRate": 35,
           "modelUnsupported": false,
           "priceDates": {
-            "m": "2026-12-04",
-            "y": "2026-12-01"
+            "m": "2026-12-12",
+            "y": "2026-12-12"
           }
         }
       ]
@@ -551,38 +647,38 @@
       "credits": [
         {
           "credits": 3000,
-          "m": 129,
+          "m": 89,
           "mRenewal": 129,
-          "price": 1080,
-          "annualMonthlyRate": 90,
+          "price": 708,
+          "annualMonthlyRate": 59,
           "modelUnsupported": false,
           "priceDates": {
-            "m": "2026-12-04",
-            "y": "2026-12-01"
+            "m": "2026-12-12",
+            "y": "2026-12-12"
           }
         },
         {
           "credits": 6000,
-          "m": 250,
+          "m": 160,
           "mRenewal": 250,
-          "price": 1944,
-          "annualMonthlyRate": 162,
+          "price": 1320,
+          "annualMonthlyRate": 110,
           "modelUnsupported": false,
           "priceDates": {
-            "m": "2026-12-04",
-            "y": "2026-12-01"
+            "m": "2026-12-12",
+            "y": "2026-12-12"
           }
         },
         {
           "credits": 9000,
-          "m": 375,
+          "m": 229,
           "mRenewal": 375,
-          "price": 2640,
-          "annualMonthlyRate": 220,
+          "price": 1800,
+          "annualMonthlyRate": 150,
           "modelUnsupported": false,
           "priceDates": {
-            "m": "2026-12-04",
-            "y": "2026-12-01"
+            "m": "2026-12-12",
+            "y": "2026-12-12"
           }
         }
       ]
@@ -598,8 +694,9 @@
           "q": 27,
           "price": 90,
           "priceDates": {
-            "q": "2026-12-04",
-            "y": "2026-12-04"
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
           }
         }
       ]
@@ -613,7 +710,12 @@
           "m": 30,
           "mRenewal": 30,
           "q": 84,
-          "price": 315
+          "price": 315,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         },
         {
           "credits": 6000,
@@ -622,8 +724,9 @@
           "q": 144,
           "price": 540,
           "priceDates": {
-            "q": "2026-12-04",
-            "y": "2026-12-04"
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
           }
         },
         {
@@ -631,14 +734,24 @@
           "m": 81,
           "mRenewal": 81,
           "q": 216,
-          "price": 798
+          "price": 798,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         },
         {
           "credits": 11500,
           "m": 98,
           "mRenewal": 98,
           "q": 261,
-          "price": 966
+          "price": 966,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         }
       ]
     },
@@ -651,7 +764,12 @@
           "m": 170,
           "mRenewal": 170,
           "q": 450,
-          "price": 1680
+          "price": 1680,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         },
         {
           "credits": 36000,
@@ -660,8 +778,9 @@
           "q": 756,
           "price": 2592,
           "priceDates": {
-            "q": "2026-12-04",
-            "y": "2026-12-04"
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
           }
         }
       ]
@@ -677,8 +796,9 @@
           "q": 1512,
           "price": 5184,
           "priceDates": {
-            "q": "2026-12-04",
-            "y": "2026-12-04"
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
           }
         },
         {
@@ -686,7 +806,12 @@
           "m": 850,
           "mRenewal": 850,
           "q": 2100,
-          "price": 7200
+          "price": 6000,
+          "priceDates": {
+            "m": "2026-12-12",
+            "q": "2026-12-12",
+            "y": "2026-12-12"
+          }
         }
       ]
     },
@@ -701,6 +826,10 @@
           "listPrice": {
             "m": 60,
             "y": 720
+          },
+          "priceDates": {
+            "m": "2026-12-12",
+            "y": "2026-12-12"
           }
         }
       ]
@@ -716,6 +845,10 @@
           "listPrice": {
             "m": 300,
             "y": 3600
+          },
+          "priceDates": {
+            "m": "2026-12-12",
+            "y": "2026-12-12"
           }
         }
       ]
@@ -731,6 +864,10 @@
           "listPrice": {
             "m": 875,
             "y": 10500
+          },
+          "priceDates": {
+            "m": "2026-12-12",
+            "y": "2026-12-12"
           }
         }
       ]
@@ -957,8 +1094,8 @@
           "m": 10,
           "price": 100,
           "priceDates": {
-            "m": "2026-12-04",
-            "y": "2026-12-04"
+            "m": "2026-12-12",
+            "y": "2026-12-12"
           },
           "videoExampleSeconds": 400
         }
@@ -976,8 +1113,8 @@
             "m": 60
           },
           "priceDates": {
-            "m": "2026-12-04",
-            "y": "2026-12-04"
+            "m": "2026-12-12",
+            "y": "2026-12-12"
           },
           "videoExampleSeconds": 2400
         }
@@ -995,8 +1132,8 @@
             "m": 245
           },
           "priceDates": {
-            "m": "2026-12-04",
-            "y": "2026-12-04"
+            "m": "2026-12-12",
+            "y": "2026-12-12"
           },
           "videoExampleSeconds": 9800
         }
@@ -1014,8 +1151,8 @@
             "m": 700
           },
           "priceDates": {
-            "m": "2026-12-04",
-            "y": "2026-12-04"
+            "m": "2026-12-12",
+            "y": "2026-12-12"
           },
           "videoExampleSeconds": 28000
         }
@@ -1028,8 +1165,8 @@
   "scope": {
     "current": "年费 / 季付 / 月付 三周期",
     "currentShort": "年付 · 季付 · 月付",
-    "impact": "覆盖十家平台的会员报价。updream 720p 使用三档会员示例折算，480p 仅有 Ultra 年付历史费率。美元沿用 11 月 20 日人民币中间价。",
-    "promoRule": "长期比较使用报价快照及基础积分。新收录的限时折扣、扣分优惠与赠送权益在限时活动页单独展示。",
+    "impact": "覆盖十家平台的会员报价。updream 720p 使用三档会员示例折算，480p 仅有 Ultra 年付历史费率。美元按 12 月 11 日人民币中间价。",
+    "promoRule": "首期报价按各档的采集日期列示，包含当时公开的首购价。限时赠分、扣分优惠及额外时长不计入基础榜。",
     "items": [
       {
         "label": "年付",
@@ -1057,7 +1194,7 @@
       }
     ]
   },
-  "priceRule": "单条成本按报价快照 ÷ 当期基础订阅积分 × 该规格单条积分折算。活动价、扣分优惠与赠送权益见独立活动页。",
+  "priceRule": "基础榜按所选周期的首期报价和基础积分计算。首购与续费分开列示。额外赠分、限时扣分折扣和赠送月份另见活动页。",
   "liveNote": "标准版 720p 的即梦、TapNow 使用 9 月 21 日留档。updream 720p 根据三档会员示例折算。PixTV 的官方 720p 限时秒价与最高视频示例各自列示。",
   "recurringNote": "连续订阅到期会自动续费。首期和续费是两次扣款，表内分别列出。一次性付费档到期后按平台规则处理。",
   "retryPolicy": [
@@ -1105,9 +1242,9 @@
   ],
   "sources": [
     {
-      "page": "LibTV 会员报价留档",
-      "url": "https://www.liblib.tv/",
-      "data": "会员报价和画布预估扣分采集于 2026-11-20。活动赠送及当前时段见限时活动页。"
+      "page": "LibTV 官方会员报价",
+      "url": "https://www.libtv.com/",
+      "data": "2026-12-12 核对 8 档个人会员、24 个周期报价。720p 套餐举例与 46 分/秒相符，画布扣分沿用原测试。"
     },
     {
       "page": "Neowow 会员报价留档",
@@ -1117,12 +1254,12 @@
     {
       "page": "即梦会员订阅",
       "url": "https://jimeng.jianying.com/",
-      "data": "订阅表保留首购资格和已披露的续费金额。2026-12-04 复核指定高级／超级年档及 Seedance 2.5 活动。"
+      "data": "2026-12-12 核对 7 档月、季、年订阅报价。基础与标准档季付显示 ¥188 和 ¥568，未单列下季金额。首购资格以账号结算页为准。"
     },
     {
       "page": "小云雀会员订阅",
       "url": "https://xyq.jianying.com/pricing",
-      "data": "2026-12-04 复核指定年付档报价。标准 720p 和样片 480p 的画布留档分别为 600 分和 270 分。"
+      "data": "2026-12-12 核对全部 27 项订阅报价和对应月积分。画布扣分保留原采集日期。"
     },
     {
       "page": "Seko 官方会员或活动入口",
@@ -1132,22 +1269,22 @@
     {
       "page": "Higgsfield 官方美元价格表",
       "url": "https://higgsfield.ai/pricing.md",
-      "data": "2026-12-04 核对常规月费与当前活动金额。Starter 缺少 Seedance 2.5 使用权。"
+      "data": "2026-12-12 核对美国区首月价、次月价和年付总额。Ultra 三档首月分别为 $89、$160、$229，随后为 $129、$250、$375。Starter 不计入 Seedance 2.5 榜单。"
     },
     {
       "page": "Higgsfield 非活动年付留档",
       "url": "https://vidfare.com/changes/",
-      "data": "2026-12-01 上一轮活动结束后的公开年付报价。Plus 为 $540，Ultra 3K、6K、9K 分别为 $1,080、$1,944、$2,640。此记录作为榜单年付计算基准。"
+      "data": "2026-12-01 年付历史记录，仅供溯源。榜单已更新至 12 月 12 日官方报价。"
     },
     {
       "page": "TapNow 官方会员与费率",
       "url": "https://app.tapnow.ai/pricing",
-      "data": "2026-12-04 复核 480p 标准版 20 Tapies/秒及 Flash 13 Tapies/秒。美元会员报价和活动权益分别列示。"
+      "data": "2026-12-12 核对美元银行卡报价及 480p 标准版 20 Tapies/秒、Flash 13 Tapies/秒。基础榜不计赠分。"
     },
     {
-      "page": "中国外汇交易中心",
-      "url": "https://www.chinamoney.com.cn/chinese/bkccpr/",
-      "data": "11 月 20 日人民币对美元汇率中间价 6.7131。"
+      "page": "中国外汇交易中心中间价（新华社）",
+      "url": "https://www.xinhuanet.com/20261211/0aa5d2d9d9244505baf45c057951ba9c/c.html",
+      "data": "2026-12-11，100 美元兑 670.88 元人民币。"
     },
     {
       "page": "即梦与 TapNow 扣分留档",
@@ -1161,74 +1298,77 @@
     },
     {
       "page": "RunningHub RHTV 官方会员方案",
-      "url": "https://www.runninghub.cn/vip-rights",
-      "data": "已核九个积分档的月费和年付。入门、初创、畅享档的月费自动续订，专家和大师月费为一次性购买。年付按月发积分，部分年卡活动多送 1 至 3 个月。 画布全能参考，16:9、30 秒、开启音频。标准 720p 两次预估均为 5,670 分。此处取画布基础价，会员折扣与限时优惠另见官方活动。"
+      "url": "https://rhtv.runninghub.cn/",
+      "data": "2026-11-25 报价留档。已核九个积分档的月费和年付。入门、初创、畅享档的月费自动续订，专家和大师月费为一次性购买。年付按月发积分，部分年卡活动多送 1 至 3 个月。 画布全能参考，16:9、30 秒、开启音频。标准 720p 两次预估均为 5,670 分。此处取画布基础价，会员折扣与限时优惠另见官方活动。"
     },
     {
       "page": "PixTV 官方会员方案",
-      "url": "https://www.pixtv.ai/zh-CN/ai-marketing-video-generator",
-      "data": "2026-12-04 复核四档月费、年费和月积分。官网 720p 限时最低价约 $0.048/秒。最高视频时长示例单列，所用模型待核实。"
+      "url": "https://www.pixtv.ai/zh-CN",
+      "data": "2026-12-12 复核四档月费、年费和月积分。官网 720p 限时最低价约 $0.048/秒。最高视频时长示例单列，所用模型待核实。"
+    },
+    {
+      "page": "小云雀标准版 480p 第三方交叉核对",
+      "url": "https://radar.guuguo.top/cn/video-credit-rates.html",
+      "data": "标准版 480p 按 30 秒 360 分核算。11 月 20 日画布截图与第三方记录的 12 分/秒相符。"
     }
   ],
   "platformReview": {
     "libtv": {
-      "url": "https://www.liblib.tv/",
-      "priceDate": "2026-11-20",
+      "url": "https://www.libtv.com/",
+      "priceDate": "2026-12-12",
       "creditDate": "2026-11-20",
       "creditPending": false,
-      "pricingNote": "保留 11 月 20 日的档位报价快照。当前限时折扣与赠送权益见活动页。"
+      "pricingNote": "按官网个人会员 8 个积分档核对月、季、年实付及续费。年卡首 3 个月额外赠分另列。"
     },
     "Neowow": {
       "url": "https://neowow.cn/neo-tv",
       "priceDate": "2026-11-20",
       "creditDate": "2026-11-20",
       "creditPending": false,
-      "pricingNote": "11 月 20 日首购报价留档，含当时页面显示的会员券。结算价按账号和续费条件确认。"
+      "pricingNote": "11 月 20 日首购报价留档，含当时页面显示的会员券。当前价目需要登录，未能再次确认。"
     },
     "即梦": {
       "url": "https://jimeng.jianying.com/",
-      "priceDate": "2026-11-20",
+      "priceDate": "2026-12-12",
       "creditDate": "2026-09-21",
       "creditPending": true,
-      "pricingNote": "采集时的首购价与续费价分别列示。2026-12-04 核对了官方 720p 消耗活动，权益条款见限时活动页。"
+      "pricingNote": "核对 7 档月、季、年订阅报价。基础与标准档季付显示 ¥188 和 ¥568，未单列下季金额。首购资格以账号结算页为准。"
     },
     "小云雀": {
       "url": "https://xyq.jianying.com/pricing",
-      "priceDate": "2026-11-20",
+      "priceDate": "2026-12-12",
       "creditDate": "2026-11-20",
       "creditPending": false,
-      "pricingNote": "首购金额、已公示续费和基础月积分见会员价格表。2026-12-04 核对了官方消耗折扣及指定年档加赠。"
+      "pricingNote": "已核对 9 档月付、季付、年付的首期价格和月积分。只列官方明确公布的续费金额。",
+      "creditNote": "标准版 480p 按 30 秒 360 分核算。11 月 20 日画布截图与第三方记录的 12 分/秒相符。"
     },
     "Seko": {
       "url": "https://seko.sensetime.com/pricing",
-      "priceDate": "2026-11-20",
+      "priceDate": "2026-12-12",
       "creditDate": "2026-11-20",
       "creditPending": false,
       "pricingNote": "连续包月和包年自动续费。年卡积分一次到账，页面未单列续费金额。"
     },
     "Higgsfield": {
       "url": "https://higgsfield.ai/zh/pricing",
-      "priceDate": "2026-12-04",
-      "creditDate": "2026-11-20",
+      "priceDate": "2026-12-12",
+      "creditDate": "2026-11-27",
       "creditPending": false,
-      "pricingNote": "美国区美元报价。月付用官网常规月费，年付用 12 月 1 日上一轮活动结束后的公开报价留档。该年付价格为比较基准，续费金额以订单为准。",
+      "pricingNote": "美国区美元报价。Ultra 月付按首月价比较，次月起按续费价扣款。年付按全年总额比较。首购资格及其他地区的实际金额以结算页为准。",
       "priceSources": [
         {
-          "label": "官方常规月费",
+          "label": "官方美元价格表",
           "url": "https://higgsfield.ai/pricing.md"
-        },
-        {
-          "label": "12 月 1 日年付报价留档",
-          "url": "https://vidfare.com/changes/"
         }
-      ]
+      ],
+      "creditNote": "全能参考沿用 11 月 27 日未附素材的询价。12 月 12 日无素材文生视频询价与标准版留档相符，实际带参扣分待复测。"
     },
     "Tapnow": {
       "url": "https://app.tapnow.ai/pricing",
-      "priceDate": "2026-11-20",
+      "priceDate": "2026-12-12",
       "creditDate": "2026-09-21",
       "creditPending": true,
-      "pricingNote": "会员价格仍按 11 月报价快照列示。12 月 4 日复核了公开生成费率和四个代表档位的限时价格。"
+      "pricingNote": "12 月 12 日逐档核对美元银行卡渠道的月付、季付、年付及公开的标准版和 Flash 480p 费率。"
     },
     "updream": {
       "url": "https://www.updream.cn/",
@@ -1236,19 +1376,19 @@
       "creditDate": "2026-12-04",
       "creditPending": true,
       "creditNote": "Pro、Max、Ultra 月积分分别为 19,800、64,800、131,400。会员卡依次列约 102、332、674 秒 Seedance 2.5 720p。按约 195 分/秒折算，素材条件待核实。",
-      "pricingNote": "已核个人会员的连续包月、按月一次性购买和年付。双十二前 3 个月翻倍及邀请码积分见限时活动。"
+      "pricingNote": "12 月 4 日会员卡截图，含连续包月、单月和年付。当前报价需登录查看。积分按基础月额度计算，不含首购及活动赠分。"
     },
     "RunningHub RHTV": {
-      "url": "https://www.runninghub.cn/vip-rights",
+      "url": "https://rhtv.runninghub.cn/",
       "priceDate": "2026-11-25",
       "creditDate": "2026-11-25",
       "creditPending": false,
       "creditNote": "画布全能参考，16:9、30 秒、开启音频。标准 720p 两次预估均为 5,670 分。此处取画布基础价，会员折扣与限时优惠另见官方活动。",
-      "pricingNote": "保留九个积分档的会员报价。入门、初创、畅享档月付自动续订，专家和大师档月付为一次性购买。"
+      "pricingNote": "11 月 25 日九档报价留档。本轮公开页需登录，未能重新核价。入门、初创、畅享档月付自动续订，专家和大师档月付为一次性购买。"
     },
     "PixTV": {
-      "url": "https://www.pixtv.ai/zh-CN/ai-marketing-video-generator",
-      "priceDate": "2026-12-04",
+      "url": "https://www.pixtv.ai/zh-CN",
+      "priceDate": "2026-12-12",
       "creditDate": "2026-11-25",
       "creditPending": true,
       "creditNote": "官网 720p 限时低至 $0.048/秒。各档最高视频秒数为 400、2,400、9,800、28,000，官网未标对应模型。",
@@ -1256,7 +1396,7 @@
     }
   },
   "canvasTests": {
-    "date": "2026-12-04",
+    "date": "2026-12-12",
     "columns": [
       "标准版 480p",
       "标准版 720p",
@@ -1300,7 +1440,13 @@
         "仅 480p"
       ],
       "小云雀": [
-        300,
+        {
+          "credits": 360,
+          "label": "画布留档",
+          "date": "2026-11-20",
+          "url": "https://radar.guuguo.top/cn/video-credit-rates.html",
+          "detail": "标准版 480p 按 30 秒 360 分核算。11 月 20 日画布截图与第三方记录的 12 分/秒相符。"
+        },
         {
           "credits": 600,
           "original": 780
@@ -1316,35 +1462,35 @@
       "Higgsfield": [
         {
           "credits": 90,
-          "label": "官方询价",
+          "label": "询价留档",
           "date": "2026-11-27",
           "url": "https://higgsfield.ai/blog/higgsfield-cli",
           "detail": "30 秒、16:9、全能参考、标准码率；询价未附素材。"
         },
         {
           "credits": 210,
-          "label": "官方询价",
+          "label": "询价留档",
           "date": "2026-11-27",
           "url": "https://higgsfield.ai/blog/higgsfield-cli",
           "detail": "30 秒、16:9、全能参考、标准码率；询价未附素材。"
         },
         {
           "credits": 60,
-          "label": "官方询价",
+          "label": "询价留档",
           "date": "2026-11-27",
           "url": "https://higgsfield.ai/blog/higgsfield-cli",
           "detail": "30 秒、16:9、全能参考、标准码率；询价未附素材。"
         },
         {
           "credits": 150,
-          "label": "官方询价",
+          "label": "询价留档",
           "date": "2026-11-27",
           "url": "https://higgsfield.ai/blog/higgsfield-cli",
           "detail": "30 秒、16:9、全能参考、标准码率；询价未附素材。"
         },
         {
           "credits": 90,
-          "label": "官方询价",
+          "label": "询价留档",
           "date": "2026-11-27",
           "url": "https://higgsfield.ai/blog/higgsfield-cli",
           "detail": "30 秒、16:9、全能参考、标准码率；询价未附素材。"
@@ -1355,7 +1501,7 @@
         {
           "credits": 600,
           "label": "官方费率折算",
-          "date": "2026-12-04",
+          "date": "2026-12-12",
           "url": "https://app.tapnow.ai/pricing",
           "detail": "20 Tapies/秒 × 30 秒。需会员；价目表未区分参考素材。"
         },
@@ -1366,7 +1512,7 @@
         {
           "credits": 390,
           "label": "官方费率折算",
-          "date": "2026-12-04",
+          "date": "2026-12-12",
           "url": "https://app.tapnow.ai/pricing",
           "detail": "13 Tapies/秒 × 30 秒；官网公开费率未区分参考素材。"
         },
@@ -1539,9 +1685,9 @@
         "relatedSpecs": [
           "标准版 720p"
         ],
-        "kind": "官方限时秒价 · 2026-12-04",
+        "kind": "官方限时秒价 · 2026-12-12",
         "detail": "采用官网低至 $0.048/秒的活动示例。价格随条件变化。",
-        "url": "https://www.pixtv.ai/zh-CN/ai-marketing-video-generator"
+        "url": "https://www.pixtv.ai/zh-CN"
       }
     ]
   },

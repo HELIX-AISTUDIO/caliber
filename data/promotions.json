@@ -1,6 +1,53 @@
 {
-  "checkedAt": "2026-12-04",
+  "checkedAt": "2026-12-12",
   "campaigns": [
+    {
+      "id": "libtv-dec12-year",
+      "platform": "libtv",
+      "title": "双十二年卡与首三月赠分",
+      "summary": "8 档年卡按首年实付比较，符合条件的前 3 个月赠分按月计入。",
+      "endsAt": "2026-12-15T00:00:00+08:00",
+      "deadlineBasis": "countdown",
+      "quotes": [
+        {"tier": "标准版", "monthlyCredits": 1500, "annual": 599},
+        {"tier": "进阶版", "monthlyCredits": 4600, "annual": 1799},
+        {"tier": "高级版 11.7K", "monthlyCredits": 11700, "annual": 3799},
+        {"tier": "高级版 16.3K", "monthlyCredits": 16300, "annual": 4999, "annualCreditBonuses": [{"startMonth": 1, "months": 3, "credits": 1500}]},
+        {"tier": "豪华版", "monthlyCredits": 32800, "annual": 7099, "annualCreditBonuses": [{"startMonth": 1, "months": 3, "credits": 5000}]},
+        {"tier": "至尊版 50.5K", "monthlyCredits": 50500, "annual": 10299, "annualCreditBonuses": [{"startMonth": 1, "months": 3, "credits": 10000}]},
+        {"tier": "至尊版 66K", "monthlyCredits": 66000, "annual": 12999, "annualCreditBonuses": [{"startMonth": 1, "months": 3, "credits": 15000}]},
+        {"tier": "至尊版 92K", "monthlyCredits": 92000, "annual": 16999, "annualCreditBonuses": [{"startMonth": 1, "months": 3, "credits": 67000}]}
+      ],
+      "terms": [
+        "高级 16.3K、豪华 32.8K 和至尊 50.5K、66K、92K 前 3 个月分别每月加赠 1,500、5,000、10,000、15,000、67,000 积分。",
+        "66K 和 92K 另赠 1 个月和 3 个月会员，未并入首年产能。HappyWan 条数和指定场景消耗优惠另计。"
+      ],
+      "sources": [{"label":"LibTV 官方会员页","url":"https://www.libtv.com/"}]
+    },
+    {
+      "id": "tapnow-dec12-membership",
+      "platform": "Tapnow",
+      "title": "双十二季付、年付与限时赠分",
+      "summary": "美元银行卡渠道，按季付或年付实付比较。年卡指定档前 3 个月另有赠分。",
+      "endsAt": "2026-12-15T00:00:00+08:00",
+      "deadlineBasis": "day",
+      "quotes": [
+        {"tier": "Basic", "monthlyCredits": 1500, "annual": 90, "quarterly": 27},
+        {"tier": "Pro 3.5K", "monthlyCredits": 3500, "annual": 315, "quarterly": 84},
+        {"tier": "Pro 6K", "monthlyCredits": 6000, "annual": 540, "quarterly": 144},
+        {"tier": "Pro 9.5K", "monthlyCredits": 9500, "annual": 798, "quarterly": 216},
+        {"tier": "Pro 11.5K", "monthlyCredits": 11500, "annual": 966, "quarterly": 261},
+        {"tier": "Ultimate 20K", "monthlyCredits": 20000, "annual": 1680, "quarterly": 450},
+        {"tier": "Ultimate 36K", "monthlyCredits": 36000, "annual": 2592, "quarterly": 756, "annualCreditBonuses": [{"startMonth": 1, "months": 3, "credits": 26280}]},
+        {"tier": "Max 72K", "monthlyCredits": 72000, "annual": 5184, "quarterly": 1512, "annualCreditBonuses": [{"startMonth": 1, "months": 3, "credits": 52560}]},
+        {"tier": "Max 100K", "monthlyCredits": 100000, "annual": 6000, "quarterly": 2100, "annualCreditBonuses": [{"startMonth": 1, "months": 3, "credits": 73000}]}
+      ],
+      "terms": [
+        "年付 Ultimate 36K、Max 72K、Max 100K 首 3 个月每月分别加赠 26,280、52,560 和 73,000 积分。季付不计年付赠分。",
+        "使用对应分辨率的站内参考扣分。官网另列限时消耗优惠，未重复叠加；720p 仍为历史扣分估算。"
+      ],
+      "sources": [{"label":"TapNow 官方报价","url":"https://app.tapnow.ai/pricing"}]
+    },
     {
       "id": "higgsfield-ultra-dec",
       "platform": "Higgsfield",
@@ -92,7 +139,7 @@
       "id": "xiaoyunque-credits-dec",
       "platform": "小云雀",
       "quoteDeadlineUnconfirmed": true,
-      "quoteCheckedAt": "2026-12-04",
+      "quoteCheckedAt": "2026-12-12",
       "rankingUseListCredits": true,
       "title": "标准版 720p 带参扣分与年付加赠",
       "summary": "11 月 30 日至 12 月 14 日，购买指定档位可获 14 天消耗优惠。高级 6.2 折，超级 5 折。",
@@ -139,10 +186,10 @@
       "rankingNote": "现有记录为 720p 宣传最低秒价，适用套餐、任务扣分和截止时间待确认。",
       "minimumUsdPerSecond": 0.048,
       "terms": [
-        "将官网最低秒价按 Ultra 年付单位积分倒算，约 8 分/秒，即约 240 分/30 秒。依此估算，基础月额度 70,000 分可做约 291 条，用约 69,840 分，余约 160 分。",
+        "若 Ultra 年付可用该秒价，按每月 70,000 分和年付 $5,000 倒算，每秒约 8.064 分。每条 30 秒约 241.92 分，理论上每月可完成 289 条。这一示例未纳入常规榜。",
         "倒算取 Ultra 年付 $5,000 ÷ 12 ÷ 70,000 分为基准。官方未明确最低秒价适用档位与任务条件，积分以生成确认页为准。"
       ],
-      "sources": [{"label": "PixTV 官方会员价目", "url": "https://www.pixtv.ai/zh-CN/ai-marketing-video-generator"}]
+      "sources": [{"label": "PixTV 官方会员价目", "url": "https://www.pixtv.ai/zh-CN"}]
     },
     {
       "id": "rhtv-flash-nov",

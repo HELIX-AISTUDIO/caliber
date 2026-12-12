@@ -21,7 +21,8 @@
       : '每月 ' + minuteDuration(scope.amount) + ' 的首期实付';
     const rounding = !byBudget && !scope.issue && outputMinutes(scope.targetTasks) > scope.amount
       ? ' · 按 ' + minutesText(scope.targetTasks) + ' 计' : '';
-    document.getElementById('profile-scope').textContent = scope.specName + ' · ' + scope.cycle[0] + rounding;
+    document.getElementById('profile-scope').textContent = scope.specName + ' · ' + scope.cycle[0]
+      + (!byBudget && !scope.issue ? ' · ' + countText(scope.targetTasks) + ' 条' : '') + rounding;
     const evidence = document.getElementById('profile-evidence');
     const first = sample[0];
     profileToggle.hidden = evidence.hidden = !first;
@@ -68,7 +69,7 @@
       name.className = 'profile-name';
       name.append(platformLogo(offer), nameOf(offer.plan.platform));
       const tier = document.createElement('small');
-      tier.textContent = offer.plan.tier + (offer.sourceLabel ? ' · ' + offer.sourceLabel : '');
+      tier.textContent = [offer.plan.tier, offer.priceNote, offer.sourceLabel].filter(Boolean).join(' · ');
       identity.append(name, tier);
       const amount = document.createElement('strong');
       amount.textContent = value;
@@ -113,7 +114,7 @@
       const minuteCost = document.createElement('span');
       minuteCost.className = 'profile-minute-cost';
       const delivered = byBudget ? offer.periodCapacity : scope.targetTasks * offer.months;
-      minuteCost.textContent = perClip.format(offer.pay / outputMinutes(delivered)) + '/分钟';
+      minuteCost.textContent = perClip.format(costForClips(offer, delivered)) + '/分钟';
       credits.append(minuteCost, rate, consumed, granted);
       button.setAttribute('aria-label', label + '，' + percentage.textContent + '，' + minuteCost.textContent);
       button.append(gauge, credits, identity);
@@ -170,7 +171,7 @@
       item.setAttribute('aria-pressed', String(scope.amount === amount));
       const header = document.createElement('span');
       header.className = 'overview-case-label';
-      header.textContent = byBudget ? money.format(amount) + ' 以内' : '每月 ' + minuteDuration(amount);
+      header.textContent = byBudget ? money.format(amount) + ' 以内' : minuteDuration(amount) + ' · ' + countText(tasksForMinutes(amount)) + ' 条/月';
       const metric = document.createElement('strong');
       if (!best) metric.className = 'overview-case-empty';
       metric.textContent = best ? resultFor(best) : '暂无档位';
@@ -208,7 +209,7 @@
       heading.append(platformLogo({plan: {platform}}), nameOf(platform));
       const detail = document.createElement('small');
       detail.textContent = leader
-        ? leader.plan.tier + (leader.sourceLabel ? ' · ' + leader.sourceLabel : '')
+        ? [leader.plan.tier, leader.priceNote, leader.sourceLabel].filter(Boolean).join(' · ')
         : (typeof reading === 'string' ? reading : available.length
           ? (scope.issue ? '请输入有效' + measure : byBudget ? '预算内暂无可出片档位' : '暂无达标档位')
           : reading.period ? '仅' + data.periods[reading.period][0] + '有参考价' : '无此周期');

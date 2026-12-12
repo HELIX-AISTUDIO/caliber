@@ -20,7 +20,14 @@
       controls.hidden = false;
       if (back) {
         const query = new URLSearchParams({model:spec - spec % 2, res:spec % 2, period});
-        back.href = 'index.html?' + query + '#compare-results';
+        const previous = new URLSearchParams(location.search);
+        const byBudget = previous.get('mode') === 'budget';
+        const key = byBudget ? 'amount' : 'minutes';
+        if (previous.has(key)) {
+          query.set('mode', byBudget ? 'budget' : 'target');
+          query.set(key, previous.get(key));
+        }
+        back.href = 'index.html?' + query + '#benchmark-board';
       }
       for (const cell of cells) {
         const plan = plans.get(cell.dataset.membershipCredits);
@@ -62,7 +69,8 @@
           line(cell, '一次到账 ' + pointsText(offer.periodCredits) + ' · ' + minuteCreditsText(offer.creditsPerClip), 'strong');
           line(cell, '整期 ' + minutesText(offer.periodCapacity) + ' · 用 ' + pointsText(offer.periodSpent)
             + ' · 余 ' + pointsText(offer.periodRemaining));
-          line(cell, allowanceText(offer) + ' · 折算 ' + minutesText(offer.capacity) + '/月');
+          line(cell, allowanceText(offer) + (periodOnly(offer) ? ' · ' + periodOnlyText(offer)
+            : ' · 每月可持续生成 ' + minutesText(offer.capacity)));
           continue;
         }
         const approx = offer.sourceLabel === '会员示例折算' ? '约 ' : '';

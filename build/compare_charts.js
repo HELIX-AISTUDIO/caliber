@@ -12,6 +12,7 @@
   const barHelp = barFeedback?.textContent;
   const frontierHelp = frontierFeedback?.textContent;
   let currentPoints = [];
+  let chartTarget = null;
   let selected = null;
   let chartPlatform = '';
   const coincidentPoints = new Map();
@@ -136,8 +137,11 @@
     const name = document.createElement('strong');
     name.append(platformLogo(offer), planName(offer));
     const summary = document.createElement('small');
-    summary.textContent = upfrontMoney.format(offer.pay) + ' 首期 · 约 ' + minutesText(offer.capacity) + '/月 · '
-      + perClip.format(offer.pay / outputMinutes(offer.periodCapacity)) + '/分钟'
+    const useCost = chartTarget === null ? '' : offer.capacity < chartTarget
+      ? ' · 未达每月 ' + countText(chartTarget) + ' 条'
+      : ' · 按目标 ' + perClip.format(costForClips(offer, chartTarget * offer.months)) + '/分钟';
+    summary.textContent = upfrontMoney.format(offer.pay) + ' 首期 · ' + minutesText(offer.capacity) + '/月'
+      + useCost + ' · 满产 ' + perClip.format(fullMinuteCost(offer)) + '/分钟'
       + ' · ' + allowanceText(offer)
       + ' · ' + minuteCreditsText(offer.creditsPerClip)
       + ' · 做满用 ' + pointsText(offer.spent) + ' · 余 ' + pointsText(offer.remaining)
@@ -200,7 +204,7 @@
       return button;
     }));
     const byUnit = frontier.querySelector('[name=frontier-metric]:checked').value === 'unit';
-    const xValue = offer => byUnit ? offer.pay / outputMinutes(offer.periodCapacity) : offer.pay;
+    const xValue = byUnit ? fullMinuteCost : offer => offer.pay;
     const shown = chartPlatform ? currentPoints.filter(offer => offer.plan.platform === chartPlatform) : currentPoints;
     const sorted = shown.slice().sort((a,b) => xValue(a) - xValue(b) || b.capacity - a.capacity);
     const least = xValue(sorted[0]);
@@ -215,9 +219,10 @@
     for (const offer of sorted) {
       if (!leaders.length || offer.capacity > leaders[leaders.length - 1].capacity) leaders.push(offer);
     }
-    note.textContent = '比较相同规格下各档位的价格和月产能，阶梯线标出同等支出或单价下的最高产能。';
+    note.textContent = '阶梯线表示同等支出或单价下的最高月产能。' + (chartTarget === null
+      ? '单价按整期满产时长折算。' : '图中单价按满产计算，点选可对照每月 ' + countText(chartTarget) + ' 条的实际用量成本。');
     document.getElementById('compare-frontier-axis').textContent =
-      (byUnit ? '用满积分时的每分钟成本（人民币）' : '首期实付（人民币）') + (isLog ? ' · 对数刻度' : '');
+      (byUnit ? '满产每分钟成本（人民币）' : '首期实付（人民币）') + (isLog ? ' · 对数刻度' : '');
     document.getElementById('compare-frontier-count').textContent = '图中档位 · ' + sorted.length;
     document.getElementById('compare-frontier-y').textContent = [1, .75, .5, .25, 0].map(fraction => maxVolume * fraction).join('|');
     document.getElementById('compare-frontier-x').textContent = [0, .25, .5, .75, 1].map(fraction => {
@@ -293,8 +298,9 @@
     drawPointDetail(shown.find(offer => offer.plan.id === selected?.plan.id) || null);
   }
 
-  function renderCharts(offers, ranked, byBudget) {
-    currentPoints = offers.filter(offer => offer.capacity > 0);
+  function renderCharts(offers, ranked, byBudget, targetCount) {
+    chartTarget = targetCount;
+    currentPoints = offers.filter(monthlyViable);
     if (chartView.checked) drawBars(ranked, byBudget);
     drawFrontier();
   }
